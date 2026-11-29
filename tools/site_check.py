@@ -44,7 +44,8 @@ for page in sorted(pages):
     noindex = re.search(r'<meta[^>]+name="robots"[^>]+noindex', src, re.I)
     if rel == GSC_FILE:
         continue
-    for ref in re.findall(r'(?:href|src|poster)="([^"]+)"', src):
+    markup = re.sub(r"(<script\b[^>]*>).*?</script>", r"\1</script>", src, flags=re.S | re.I)  # inline JS builds URLs from variables; only check real markup
+    for ref in re.findall(r'(?:href|src|poster)="([^"]+)"', markup):
         u = urlparse(ref)
         if u.scheme in ("mailto", "tel", "data", "javascript", "whatsapp") or ref.startswith("#"):
             continue
