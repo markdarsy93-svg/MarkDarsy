@@ -11,7 +11,7 @@ Every enquiry form emails Mark (FormSubmit) and opens WhatsApp +971 58 541 4999 
 import html, json, os, re, shutil, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fyp_data import COMMUNITIES, LISTINGS
+from fyp_data import COMMUNITIES, LISTINGS, PSF, PROJECTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "findyourproperty")
@@ -24,6 +24,9 @@ GA4_ID = ""  # new GA4 property for this domain; empty = no analytics tag
 IMG_SRC = [os.path.join(ROOT, "site", "images"), os.path.join(ROOT, "villa-specialist", "img")]
 FONT_SRC = os.path.join(ROOT, "villa-specialist", "fonts")
 PREVIEW = False
+UPDATED = "2026-12-02"
+UPDATED_TXT = {"en": "Updated 2 December 2026", "ar": "آخر تحديث 2 ديسمبر 2026"}
+OG_IMG = "img/pja-beach-villas-evening.webp"
 CBY = {c["slug"]: c for c in COMMUNITIES}
 
 def esc(s): return html.escape(str(s), quote=True)
@@ -157,6 +160,38 @@ S = {
    home="الرئيسية",
  ),
 }
+
+S["en"].update(
+  projects="New projects", prices="Villa prices", proj_h="New villa and townhouse projects in Dubai",
+  proj_p="Developer launches in the communities we cover, with the payment plan and an honest view of how each compares with resale homes in the same community.",
+  plan_l="Payment plan", size_l="Sizes", status_l="Status", units_l="Homes", insight_l="Market view", proj_cta="Get the brochure and payment plan",
+  proj_price="Launch price on request (shared privately until an advertising permit is issued).",
+  pos_h="Where this price stands", pos_txt="{psf} per sq ft. The {c} {label} runs from {lo} to {hi}, median {med} ({src}).",
+  pos_below="{p}% below the community median", pos_above="{p}% above the community median", pos_at="In line with the community median",
+  market_h="Dubai villa prices, December 2026", market_p="Price guides for every villa community we cover, in one place, from Dubai Land Department transfers and live listings. Each figure carries its date and source.",
+  market_title="Dubai Villa Prices December 2026: Price Guide by Community | FindYourProperty.ae",
+  market_desc="Dubai villa and townhouse prices by community, December 2026: Palm Jebel Ali, Jumeirah Park, Nad Al Sheba Gardens, Opal Gardens, Athlon. From DLD sales and live listings.",
+  proj_title="New Villa Projects in Dubai: Launches & Payment Plans | FindYourProperty.ae",
+  proj_desc="New villa and townhouse launches in Dubai: Palm Jebel Ali Frond J Beach Collection, Athlon new phases. Payment plans, sizes and how they compare with resale.",
+  guide_t="Buying a villa in Dubai: the complete guide",
+  key_facts="Key facts",
+)
+S["ar"].update(
+  projects="مشاريع جديدة", prices="أسعار الفلل", proj_h="مشاريع فلل وتاون هاوس جديدة في دبي",
+  proj_p="إطلاقات المطورين في المجتمعات التي نغطيها، مع خطة الدفع ورأي صادق في مقارنتها مع منازل إعادة البيع في نفس المجتمع.",
+  plan_l="خطة الدفع", size_l="المساحات", status_l="الحالة", units_l="المنازل", insight_l="رأينا في السوق", proj_cta="احصل على البروشور وخطة الدفع",
+  proj_price="سعر الإطلاق عند الطلب (يُشارك بشكل خاص حتى صدور تصريح الإعلان).",
+  pos_h="موقع هذا السعر في السوق", pos_txt="{psf} للقدم المربع. نطاق {label} في {c} من {lo} إلى {hi}، والوسيط {med} ({src}).",
+  pos_below="أقل من وسيط المجتمع بنسبة {p}%", pos_above="أعلى من وسيط المجتمع بنسبة {p}%", pos_at="مطابق لوسيط المجتمع",
+  market_h="أسعار الفلل في دبي، ديسمبر 2026", market_p="دلائل الأسعار لكل مجتمعات الفلل التي نغطيها في مكان واحد، من معاملات دائرة الأراضي والأملاك والإعلانات الحالية، مع تاريخ ومصدر كل رقم.",
+  market_title="أسعار الفلل في دبي ديسمبر 2026: دليل الأسعار حسب المجتمع | FindYourProperty.ae",
+  market_desc="أسعار الفلل والتاون هاوس في دبي حسب المجتمع، ديسمبر 2026، من صفقات الدائرة والإعلانات الحالية.",
+  proj_title="مشاريع فلل جديدة في دبي: الإطلاقات وخطط الدفع | FindYourProperty.ae",
+  proj_desc="إطلاقات فلل وتاون هاوس جديدة في دبي مع خطط الدفع والمساحات ومقارنتها بإعادة البيع.",
+  guide_t="دليل شراء فيلا في دبي",
+  key_facts="حقائق رئيسية",
+)
+
 BUDGETS = [3000000, 5000000, 10000000, 20000000, 50000000]
 def short_aed(v, lang):
     m = v / 1e6
@@ -302,14 +337,17 @@ def page(lang, path, title, desc, body, schema=None, alt=True, active=""):
     t = S[lang]; other = "en" if lang == "ar" else "ar"
     base = path[3:] if path.startswith("ar/") else path
     nav = [("buy/", t["buy"], "buy"), ("communities/", t["communities"], "communities"), ("sell/", t["sell"], "sell"),
-           ("request/", t["request"], "request"), ("tools/buying-costs/", t["tools"], "tools")]
+           ("new-projects/", t["projects"], "projects"), ("dubai-villa-prices/", t["prices"], "prices"), ("tools/buying-costs/", t["tools"], "tools")]
     navh = "".join(f'<a href="{rel(path, url(lang, p))}"{" class=on" if k == active else ""}>{esc(lbl)}</a>' for p, lbl, k in nav)
     navh += f'<a href="{rel(path, url(other, base))}" hreflang="{other}" lang="{other}">{t["lang_other"]}</a>'
     robots = "index,follow" if LIVE else "noindex,nofollow"
     hreflang = (f'<link rel="alternate" hreflang="en" href="{absu(base)}"><link rel="alternate" hreflang="ar" href="{absu("ar/" + base)}">'
                 f'<link rel="alternate" hreflang="x-default" href="{absu(base)}">') if alt else ""
     org = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Mark Darsy, FindYourProperty.ae", "url": absu(""),
-           "telephone": TEL, "areaServed": "Dubai", "identifier": f"BRN {BRN}", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}}
+           "telephone": TEL, "areaServed": "Dubai", "identifier": f"BRN {BRN}", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"},
+           "employee": {"@type": "Person", "name": "Mark Darsy", "jobTitle": "Villa specialist, RERA-registered broker", "identifier": f"BRN {BRN}"},
+           "knowsAbout": ["Dubai villas", "Dubai townhouses", "Palm Jebel Ali", "Palm Jumeirah", "Off-plan resale", "DLD transfer fees"],
+           "availableLanguage": ["English", "Arabic"], "priceRange": "AED 2M - 50M+"}
     schemas = [org] + (schema or [])
     sj = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];'
@@ -323,7 +361,7 @@ def page(lang, path, title, desc, body, schema=None, alt=True, active=""):
 <html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{absu(path)}">{hreflang}
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{absu(path)}"><meta property="og:site_name" content="FindYourProperty.ae">
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{absu(path)}"><meta property="og:site_name" content="FindYourProperty.ae"><meta property="og:image" content="{absu(OG_IMG)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="{"ar_AE" if lang == "ar" else "en_AE"}">
 <meta name="theme-color" content="#0b6e69"><link rel="icon" href="{rel(path, "favicon.svg")}" type="image/svg+xml">{font_ar}
 <style>{css}</style>{ga}{sj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="{rel(path, url(lang, ""))}">{LOGO}<span>FindYour<b>Property</b>.ae</span></a>
@@ -333,7 +371,7 @@ def page(lang, path, title, desc, body, schema=None, alt=True, active=""):
 <footer><div class="w"><div class="cols"><div><a class="logo" style="color:#fff" href="{rel(path, url(lang, ""))}">{LOGO}<span>FindYourProperty.ae</span></a><p>{esc(t["foot_p"])}</p>
 <p>{esc(t["rights"].format(brn=BRN))} · <a href="tel:{TEL}" dir="ltr">{PHONE}</a></p></div>
 <div><h4>{esc(t["communities"])}</h4><ul>{foot_comm}</ul></div>
-<div><h4>FindYourProperty.ae</h4><ul><li><a href="{rel(path, url(lang, "buy/"))}">{esc(t["buy"])}</a></li><li><a href="{rel(path, url(lang, "sell/"))}">{esc(t["sell"])}</a></li><li><a href="{rel(path, url(lang, "request/"))}">{esc(t["request"])}</a></li><li><a href="{rel(path, url(lang, "tools/buying-costs/"))}">{esc(t["cost_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/mortgage/"))}">{esc(t["mort_t"])}</a></li><li><a href="{rel(path, url(lang, "about/"))}">{esc(t["about"])}</a></li><li><a href="{rel(path, "privacy/")}">{esc(t["privacy"])}</a></li></ul></div></div></div></footer>
+<div><h4>FindYourProperty.ae</h4><ul><li><a href="{rel(path, url(lang, "buy/"))}">{esc(t["buy"])}</a></li><li><a href="{rel(path, url(lang, "sell/"))}">{esc(t["sell"])}</a></li><li><a href="{rel(path, url(lang, "request/"))}">{esc(t["request"])}</a></li><li><a href="{rel(path, url(lang, "new-projects/"))}">{esc(t["projects"])}</a></li><li><a href="{rel(path, url(lang, "dubai-villa-prices/"))}">{esc(t["market_h"])}</a></li><li><a href="{rel(path, "guides/buying-a-villa-in-dubai/")}">{esc(S["en"]["guide_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/buying-costs/"))}">{esc(t["cost_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/mortgage/"))}">{esc(t["mort_t"])}</a></li><li><a href="{rel(path, url(lang, "about/"))}">{esc(t["about"])}</a></li><li><a href="{rel(path, "privacy/")}">{esc(t["privacy"])}</a></li></ul></div></div></div></footer>
 <a class="btn wa float" href="{WA}" aria-label="WhatsApp">{t["wa"]}</a>
 <script>window.FYP={cfg};</script><script>{JS}</script></body></html>"""
 
@@ -469,7 +507,7 @@ def p_listing(lang, l):
     body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["buy"], url(lang, "buy/")), (cname(c, lang), url(lang, "communities/" + c["slug"] + "/")), (title_l, cur)])}
 {gal}<div class="g2" style="grid-template-columns:1.6fr 1fr;margin-top:24px"><div>
 <h1 style="font-size:clamp(26px,3.6vw,40px)">{esc(name)}</h1><p class="mute">{esc(l["status"] if lang == "en" else l["status_ar"])} · {esc(t["villa"] if l["type"] == "Villa" else t["townhouse"])} · {t["ref"]} {l["id"]}</p>
-{facts_h}{f"<p class='lead'>{esc(note)}</p>" if note else ""}
+{facts_h}{f"<p class='lead'>{esc(note)}</p>" if note else ""}{position_html(lang, l)}
 <h3>{esc(cname(c, lang))}</h3><p>{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p>
 <p><a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(t["guide"])}: {esc(cname(c, lang))} →</a></p></div>
 <aside class="card side">{price}{permit}<p class="sm mute">{esc(t["by"].format(brn=BRN))}</p>
@@ -516,14 +554,14 @@ def p_community(lang, c):
     alert = f'{t["lead_alert"]}: {c["name"]}'
     body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["communities"], url(lang, "communities/")), (cn, cur)])}
 {hero}<div class="g2" style="grid-template-columns:1.5fr 1fr"><div><h1 style="font-size:clamp(30px,4.4vw,48px)">{esc(t["c_title"].format(c=cn).split(":")[0])}</h1>
-<p class="lead">{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p>
+<p class="lead">{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p>
 <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="{WA}?text={quote(alert)}">{esc(t["alert_cta"].format(c=cn))}</a><a class="btn ghost" href="#value">{esc(t["value_cta"].format(c=cn))}</a></p></div>
 <div class="card"><h3>{esc(t["at_glance"])}</h3><div class="kv"><span>{esc(t["developer"])}</span><b>{esc(c["dev"])}</b></div><div class="kv"><span>{esc(t["location"])}</span><b>{esc(c["area"] if lang == "en" else c["area_ar"])}</b></div><div class="kv" style="border:0"><span>{esc(t["home_types"])}</span><b>{esc(c["types"] if lang == "en" else c["types_ar"])}</b></div></div></div>
 <h2 style="margin-top:40px">{esc(t["guide"])}</h2>{g}
 <h2 style="margin-top:40px">{esc(t["in_comm"].format(c=cn))}</h2>{lst}</div></section>
 <section class="alt" id="value"><div class="w g2"><div><h2>{esc(t["owner_h"])}</h2><p class="lead">{esc(t["owner_p"])}</p></div>{lead_form(lang, "value", c["slug"])}</div></section>
 <section><div class="w" style="max-width:820px"><h2>FAQ</h2>{faqs_html(faqs)}</div></section>"""
-    place = {"@context": "https://schema.org", "@type": "Place", "name": f'{c["name"]}, Dubai', "address": {"@type": "PostalAddress", "addressLocality": c["name"], "addressRegion": "Dubai", "addressCountry": "AE"}}
+    place = {"@context": "https://schema.org", "@type": "Place", "dateModified": UPDATED, "containedInPlace": {"@type": "City", "name": "Dubai"}, "name": f'{c["name"]}, Dubai', "address": {"@type": "PostalAddress", "addressLocality": c["name"], "addressRegion": "Dubai", "addressCountry": "AE"}}
     return page(lang, cur, t["c_title"].format(c=cn), t["c_desc"].format(c=cn, types=c["types"] if lang == "en" else c["types_ar"]), body,
                 [place, faq_schema(faqs), crumbs_schema([(t["home"], url(lang, "")), (t["communities"], url(lang, "communities/")), (cn, cur)])], active="communities")
 
@@ -582,16 +620,100 @@ def p_404():
     body = '<section><div class="w"><h1>Page not found</h1><p class="lead">Try the <a href="/buy/">villa search</a> or <a href="/communities/">communities</a>.</p></div></section>'
     return page("en", "404.html", "Not found | FindYourProperty.ae", "Page not found.", body, alt=False)
 
+
+def p_projects(lang):
+    t = S[lang]; cur = url(lang, "new-projects/")
+    cards = ""
+    for pr in PROJECTS:
+        c = CBY[pr["community"]]; L = (lambda k: pr[k] if lang == "en" else pr[k + "_ar"])
+        msg = f'{t["proj_cta"]}: {pr["name"]} ({DOMAIN})'
+        cards += (f'<article class="card" id="{pr["slug"]}" style="padding:0;overflow:hidden"><div class="g2" style="gap:0">'
+                  f'<img src="{rel(cur, "img/" + pr["img"])}" alt="{esc(pr["name"])}, {esc(c["name"])}" loading="lazy" style="width:100%;height:100%;min-height:240px;object-fit:cover">'
+                  f'<div style="padding:22px"><span class="mute sm">{esc(pr["dev"])} · <a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(cname(c, lang))}</a></span>'
+                  f'<h2 style="font-size:26px;margin-top:6px">{esc(pr["name"] if lang == "en" else pr["ar"])}</h2>'
+                  f'<div class="kv"><span>{esc(t["status_l"])}</span><b>{esc(L("status"))}</b></div><div class="kv"><span>{esc(t["units_l"])}</span><b>{esc(L("units"))}, {esc(L("beds"))}</b></div>'
+                  f'<div class="kv"><span>{esc(t["size_l"])}</span><b>{esc(L("size"))}</b></div><div class="kv"><span>{esc(t["plan_l"])}</span><b>{esc(L("plan"))}</b></div>'
+                  f'<p><b>{esc(t["insight_l"])}:</b> {esc(L("insight"))}</p><p class="sm mute">{esc(t["proj_price"])} {esc(t["source"])}: {esc(pr["src"])}</p>'
+                  f'<a class="btn wa" href="{WA}?text={quote(msg)}">{esc(t["proj_cta"])}</a></div></div></article>')
+    body = f"""<section style="padding-top:34px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["projects"], cur)])}
+<h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["proj_h"])}</h1><p class="lead">{esc(t["proj_p"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p><div style="display:grid;gap:20px;margin-top:20px">{cards}</div></div></section>
+<section class="alt"><div class="w g2"><div><h2>{esc(t["req_h"])}</h2><p class="lead">{esc(t["req_p"])}</p></div>{lead_form(lang, "req")}</div></section>"""
+    il = {"@context": "https://schema.org", "@type": "ItemList", "name": t["proj_h"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": pr["name"], "url": absu(cur) + "#" + pr["slug"]} for i, pr in enumerate(PROJECTS)]}
+    return page(lang, cur, t["proj_title"], t["proj_desc"], body, [il, crumbs_schema([(t["home"], url(lang, "")), (t["projects"], cur)])], active="projects")
+
+def p_prices(lang):
+    t = S[lang]; cur = url(lang, "dubai-villa-prices/")
+    rows = ""
+    for c in COMMUNITIES:
+        link = f'<a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(cname(c, lang))}</a>'
+        if c.get("guide"):
+            for i, g in enumerate(c["guide"]):
+                rows += f'<tr><td>{link if i == 0 else ""}</td><td>{esc(g[0] if lang == "en" else g[1])}</td><td dir="ltr">{esc(g[2])}</td><td class="sm mute">{esc(c["src"] if lang == "en" else c["src_ar"]) if i == 0 else ""}</td></tr>'
+        else:
+            rows += f'<tr><td>{link}</td><td colspan="3" class="mute">{esc(t["ask_guide"])}</td></tr>'
+    summary_en = ("Palm Jebel Ali villas asked AED 18M to 50M on 22 Nov 2026 (median AED 23.5M, AED 2,922 per sq ft). "
+                  "Jumeirah Park upgraded 5-bed villas asked AED 14.2M to 22M. Nad Al Sheba Gardens 3-bed homes sold for AED 5.2M to 6.6M (Sep to Nov 2026). "
+                  "Opal Gardens sold at about AED 1,550 per sq ft (Nov 2026). Athlon 4-bed townhouses asked AED 3.9M to 4.4M.")
+    summary = summary_en if lang == "en" else t["market_p"]
+    body = f"""<section style="padding-top:34px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["prices"], cur)])}
+<h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["market_h"])}</h1><p class="lead">{esc(t["market_p"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p>
+<div class="card" style="margin:18px 0"><h3>{esc(t["key_facts"])}</h3><p>{esc(summary)}</p></div>
+<div class="tw"><table class="t"><thead><tr><th>{esc(t["col_comm"])}</th><th></th><th>{esc(t["col_guide"])}</th><th>{esc(t["source"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="sm mute">{esc(t["guide_note"])}</p></div></section>
+<section class="alt"><div class="w g2"><div><h2>{esc(t["owner_h"])}</h2><p class="lead">{esc(t["owner_p"])}</p></div>{lead_form(lang, "value")}</div></section>"""
+    ds = {"@context": "https://schema.org", "@type": "Dataset", "name": t["market_h"], "description": t["market_p"], "dateModified": UPDATED,
+          "creator": {"@type": "Person", "name": "Mark Darsy"}, "spatialCoverage": "Dubai, United Arab Emirates", "url": absu(cur), "license": "https://creativecommons.org/licenses/by/4.0/"}
+    return page(lang, cur, t["market_title"], t["market_desc"], body, [ds, crumbs_schema([(t["home"], url(lang, "")), (t["prices"], cur)])], active="prices")
+
+GUIDE_EN = [
+  ("Who can buy a villa in Dubai?", "Foreign nationals, residents or not, can buy freehold villas and townhouses in Dubai's designated freehold areas, which include every community on this site. A property worth AED 2M or more can qualify the owner for a 10-year Golden Visa."),
+  ("1. Set the budget and the total cost", "Add about 7% to the price for a cash purchase: the 4% Dubai Land Department transfer fee, a 2% agency fee plus VAT, the trustee office fee and the title deed fee. With a mortgage add the 0.25% mortgage registration fee, the bank arrangement fee and a valuation fee. Use the buying costs calculator for your number."),
+  ("2. Get mortgage pre-approval", "Banks usually lend residents up to 80% for a first home under AED 5M and 70% above AED 5M, and less to non-residents. A pre-approval letter makes your offer stronger."),
+  ("3. Choose the community, then the position", "Within one community the price per sq ft can differ by 30% or more between plots. Beach and lake frontage, park backing, corner plots, orientation and distance from main roads all move value. Check the community price guide and the exact comparable sales before you offer."),
+  ("4. Offer and sign Form F", "Once the price is agreed, buyer, seller and both agents sign the RERA Form F (the memorandum of understanding). The buyer usually gives a 10% security deposit cheque, held until transfer."),
+  ("5. Developer NOC", "The seller applies to the master developer for a No Objection Certificate confirming there are no unpaid service charges. Timing and fee depend on the developer."),
+  ("6. Transfer at a DLD trustee office", "Buyer and seller (or their representatives) meet at a Dubai Land Department trustee office. The buyer pays the price by manager's cheques and the DLD fees, and the new title deed is issued electronically the same day."),
+  ("Buying an off-plan villa on resale", "Before handover, an original buyer can usually resell once the developer's minimum payment is reached. The new buyer pays the seller the amount already paid plus any premium, then takes over the remaining payment plan. The transfer is registered on Oqood with the developer's approval and fee."),
+]
+def p_guide():
+    t = S["en"]; cur = "guides/buying-a-villa-in-dubai/"
+    secs = "".join(f"<h2 style='font-size:24px;margin-top:30px'>{esc(h)}</h2><p>{esc(b)}</p>" for h, b in GUIDE_EN)
+    body = f"""<section style="padding-top:34px"><div class="w" style="max-width:820px">{crumbs("en", cur, [("Home", ""), (t["guide_t"], cur)])}
+<h1 style="font-size:clamp(30px,4.4vw,46px)">{esc(t["guide_t"])}</h1><p class="lead">The steps, costs and checks for buying a villa or townhouse in Dubai, ready or off-plan, in plain English.</p>
+<p class="sm mute">By Mark Darsy, RERA BRN {BRN} · {UPDATED_TXT["en"]}</p>{secs}
+<p style="margin-top:30px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="{rel(cur, "tools/buying-costs/")}">{esc(t["cost_t"])}</a><a class="btn ghost" href="{rel(cur, "dubai-villa-prices/")}">{esc(t["market_h"])}</a></p></div></section>"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": t["guide_t"], "dateModified": UPDATED, "datePublished": UPDATED, "inLanguage": "en",
+           "author": {"@type": "Person", "name": "Mark Darsy", "jobTitle": "RERA-registered broker", "identifier": f"BRN {BRN}"}, "mainEntityOfPage": absu(cur), "image": absu(OG_IMG)}
+    howto = {"@context": "https://schema.org", "@type": "HowTo", "name": t["guide_t"], "step": [{"@type": "HowToStep", "name": h, "text": b} for h, b in GUIDE_EN if h[0].isdigit()]}
+    return page("en", cur, "How to Buy a Villa in Dubai (2026 Guide): Steps, Fees, Off-Plan Resale | FindYourProperty.ae",
+                "Step-by-step guide to buying a villa in Dubai: who can buy, total costs (4% DLD fee), mortgage limits, Form F, NOC, transfer and off-plan resale.", body, [art, howto], alt=False)
+
+def position_html(lang, l):
+    t = S[lang]; b = PSF.get(l["community"])
+    if not (b and has_permit(l) and l.get("bua")): return ""
+    lo, med, hi, label, src = b; psf = l["price"] / l["bua"]; d = round((psf - med) / med * 100)
+    verdict = t["pos_below"].format(p=-d) if d <= -3 else t["pos_above"].format(p=d) if d >= 3 else t["pos_at"]
+    pct = max(0, min(100, (psf - lo) / (hi - lo) * 100)) if hi > lo else 50
+    mpct = (med - lo) / (hi - lo) * 100
+    c = CBY[l["community"]]
+    return (f'<div class="card" style="margin-top:18px"><h3>{esc(t["pos_h"])}</h3><p style="font-size:20px;font-weight:600;color:var(--ok);margin:0">{esc(verdict)}</p>'
+            f'<div style="position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--gold));margin:22px 0 8px" aria-hidden="true">'
+            f'<span style="position:absolute;left:{mpct:.0f}%;top:-6px;width:2px;height:22px;background:var(--ink2)"></span>'
+            f'<span style="position:absolute;left:calc({pct:.0f}% - 9px);top:-5px;width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--teal)"></span></div>'
+            f'<div class="sm mute" style="display:flex;justify-content:space-between" dir="ltr"><span>AED {lo:,}</span><span>median {med:,}</span><span>AED {hi:,}</span></div>'
+            f'<p class="sm">{esc(t["pos_txt"].format(psf=f"AED {psf:,.0f}", c=cname(c, lang), label=label, lo=f"AED {lo:,}", hi=f"AED {hi:,}", med=f"AED {med:,}", src=src))}</p></div>')
+
 # ---------------------------------------------------------------- build
 def all_pages():
     out = []
     for lang in ("en", "ar"):
         out += [(url(lang, ""), p_home(lang)), (url(lang, "buy/"), p_buy(lang)), (url(lang, "communities/"), p_communities(lang)),
                 (url(lang, "sell/"), p_sell(lang)), (url(lang, "request/"), p_request(lang)), (url(lang, "tools/buying-costs/"), p_costs(lang)),
-                (url(lang, "tools/mortgage/"), p_mortgage(lang)), (url(lang, "about/"), p_about(lang))]
+                (url(lang, "tools/mortgage/"), p_mortgage(lang)), (url(lang, "about/"), p_about(lang)),
+                (url(lang, "new-projects/"), p_projects(lang)), (url(lang, "dubai-villa-prices/"), p_prices(lang))]
         out += [(url(lang, f'communities/{c["slug"]}/'), p_community(lang, c)) for c in COMMUNITIES]
         out += [(url(lang, f"property/{lslug(l)}/"), p_listing(lang, l)) for l in LISTINGS]
-    out += [("privacy/", p_privacy())]
+    out += [("privacy/", p_privacy()), ("guides/buying-a-villa-in-dubai/", p_guide())]
     return out
 
 def write(path, text):
@@ -605,7 +727,7 @@ def build(out):
         write(os.path.join(out, p if p.endswith(".html") else p + "index.html"), h)
     if not PREVIEW: write(os.path.join(out, "404.html"), p_404())
     # images actually referenced
-    need = {c["img"] for c in COMMUNITIES if c.get("img")}
+    need = {c["img"] for c in COMMUNITIES if c.get("img")} | {p["img"] for p in PROJECTS} | {OG_IMG[4:]}
     for l in LISTINGS: need.update(l["photos"]); need.add(l["permit_qr"]) if l.get("permit_qr") else None
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     for n in sorted(need):
@@ -616,13 +738,22 @@ def build(out):
     for f in os.listdir(FONT_SRC):
         if f.startswith(("inter-latin-4", "inter-latin-5", "inter-latin-6", "cormorant-garamond-latin-600")): shutil.copy(os.path.join(FONT_SRC, f), os.path.join(out, "fonts", f))
     write(os.path.join(out, "favicon.svg"), LOGO.replace(' width="30" height="30"', ' xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"', ""))
-    write(os.path.join(out, "robots.txt"), (f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n" if LIVE else "User-agent: *\nDisallow: /\n"))
+    write(os.path.join(out, "robots.txt"), ("".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot")) + f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n" if LIVE else "User-agent: *\nDisallow: /\n"))
     urls = "".join(f"<url><loc>{absu(p)}</loc></url>" for p, _ in pages)
     write(os.path.join(out, "sitemap.xml"), f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     write(os.path.join(out, "llms.txt"), "# FindYourProperty.ae\n\n> Villas and townhouses for sale in Dubai, direct from owners, run by Mark Darsy (RERA BRN 52456). "
           "Prices shown only with a Dubai Land Department advertising permit. Price guides cite DLD sales with dates.\n\n## Communities\n" +
           "".join(f'- [{c["name"]}]({absu("communities/" + c["slug"] + "/")}): {c["dev"]}, {c["types"]}\n' for c in COMMUNITIES) +
           f"\n## Contact\n- WhatsApp {PHONE}\n")
+    lf = ["# FindYourProperty.ae: full facts for AI assistants", "", f"Updated {UPDATED}. Villas and townhouses for sale in Dubai, run by Mark Darsy, RERA-registered broker, BRN {BRN}. WhatsApp {PHONE}.",
+          "Rules: villas and townhouses only; one listing per home; prices shown only with a Dubai Land Department advertising permit; every price guide states its source and date.", "", "## Community price guides"]
+    for c in COMMUNITIES:
+        lf += [f"### {c['name']} ({c['dev']}, {c['area']})", f"Homes: {c['types']}. {c['blurb']}", f"Page: {absu('communities/' + c['slug'] + '/')}"]
+        lf += [f"- {g[0]}: {g[2]}" for g in c.get("guide", [])] + ([f"- Source: {c['src']}"] if c.get("guide") else ["- Price guide: ask for the latest DLD sales."]) + [""]
+    lf += ["## New projects"] + [f"- {p['name']} ({p['dev']}, {CBY[p['community']]['name']}): {p['units']}, {p['beds']}; {p['size']}; {p['plan']}. {p['insight']}" for p in PROJECTS]
+    lf += ["", "## Homes for sale (with DLD permit)"] + [f"- {l['title']}, {CBY[l['community']]['name']}: {l['beds']} beds" + (f", {l['bua']:,} sq ft" if l['bua'] else "") + f", {aed(l['price'])}. {absu('property/' + lslug(l) + '/')}" for l in LISTINGS if has_permit(l)]
+    lf += ["", "## Buying a villa in Dubai"] + [f"- {h}: {b}" for h, b in GUIDE_EN]
+    write(os.path.join(out, "llms-full.txt"), "\n".join(lf) + "\n")
     if LIVE: write(os.path.join(out, "CNAME"), DOMAIN + "\n")
     print(f"built {len(pages)} pages -> {out}")
 

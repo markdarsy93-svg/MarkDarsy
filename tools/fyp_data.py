@@ -116,3 +116,30 @@ LISTINGS = [
        title="4-bed corner villa", title_ar="فيلا زاوية 4 غرف",
        price=10200000, permit="", permit_qr="", note="Standalone corner plot.", note_ar="فيلا مستقلة على قطعة زاوية.", photos=[]),
 ]
+
+# ---------------------------------------------------------------- per-sq-ft benchmarks (for "where this listing stands")
+# community slug -> (low, median, high, label, source). Only sourced figures.
+PSF = {
+  "palm-jebel-ali": (2327, 2922, 3564, "asking price per sq ft, all villas", "live portal listings, 22 Nov 2026"),
+}
+
+# ---------------------------------------------------------------- new projects (developer launches; villas/townhouses only)
+# Prices withheld on the site until an advertising permit is in hand (same rule as listings).
+PROJECTS = [
+  dict(slug="palm-jebel-ali-frond-j-beach-collection", name="Frond J Beach Collection", ar="مجموعة الشاطئ على السعفة J",
+       community="palm-jebel-ali", dev="Nakheel", units="20 villas", units_ar="20 فيلا", beds="5 and 6 bedrooms", beds_ar="5 و6 غرف",
+       size="Built-up about 7,723 sq ft, plots 7,373 – 8,553 sq ft", size_ar="مساحة مبنية حوالي 7,723 قدم، وقطع من 7,373 إلى 8,553 قدم",
+       plan="20% down payment, then instalments to 30% by March 2030", plan_ar="دفعة أولى 20%، ثم أقساط حتى 30% بحلول مارس 2030",
+       status="Developer release, Dec 2026", status_ar="طرح من المطور، ديسمبر 2026", img="palm-jebel-ali-beach-villas.webp",
+       insight="Resale beach villas on Palm Jebel Ali are currently asking less than this developer release, so compare both before you buy.",
+       insight_ar="فلل الشاطئ المعروضة لإعادة البيع في نخلة جبل علي تُطلب حالياً بأسعار أقل من هذا الطرح، لذا قارن بين الخيارين قبل الشراء.",
+       src="Developer sales announcements, 2 Dec 2026."),
+  dict(slug="athlon-new-phases", name="Athlon new phases", ar="المراحل الجديدة في أثلون",
+       community="athlon", dev="Aldar", units="Townhouses and villas", units_ar="تاون هاوس وفلل", beds="3 to 6 bedrooms", beds_ar="من 3 إلى 6 غرف",
+       size="Townhouses and standard and premium villas", size_ar="تاون هاوس وفلل عادية ومميزة",
+       plan="Launch payment plans from 5% down", plan_ar="خطط دفع عند الإطلاق تبدأ بدفعة 5%",
+       status="Developer release, Nov 2026", status_ar="طرح من المطور، نوفمبر 2026", img="athlon-premium-villa.webp",
+       insight="Resale townhouses in earlier Athlon phases compete directly with the new releases, often with more paid and earlier handover.",
+       insight_ar="التاون هاوس المعروضة لإعادة البيع في المراحل السابقة تنافس الطرح الجديد مباشرة، وغالباً بنسبة مدفوعة أعلى وتسليم أقرب.",
+       src="Portal and developer listings, 25 Nov 2026."),
+]
