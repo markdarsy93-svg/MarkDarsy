@@ -192,6 +192,36 @@ S["ar"].update(
   key_facts="حقائق رئيسية",
 )
 
+AGENT_IMG = "mark-darsy-authentic-advisor-v2.webp"
+S["en"].update(
+  agent="Your agent", agent_role="Villa Specialist", agent_name="Mark Darsy",
+  agent_h="One agent. Every villa.", agent_p="Property portals show you thousands of agents and the same villa listed five times. Here you deal with one villa specialist who knows every home, every owner and every recent sale in the communities he covers.",
+  agent_badges=["RERA-registered broker, BRN {brn}", "Villas and townhouses only", "English and Arabic"],
+  agent_stats=[("{nc}", "villa communities covered"), ("{nl}", "homes on this site"), ("Daily", "price and new-launch checks"), ("24h", "written valuation")],
+  agent_focus_h="Communities I cover", agent_serv_h="What I do for you",
+  agent_serv=[("Buyers", "Shortlist from listings and off-market owners, the exact comparable sales, and an honest view on where each price stands."),
+              ("Sellers", "Free written valuation from DLD sales, free premium listing, and buyers qualified before they view."),
+              ("Investors", "New launches compared with resale in the same community, payment plans and rental yields."),
+              ("Owners abroad", "Leasing, resale, furnishing and maintenance handled for you, with updates on WhatsApp.")],
+  agent_how_h="How I work", agent_how=["I only take homes I can price with real sales data.", "I show the price only when the DLD advertising permit is issued.", "I qualify every buyer: budget, cash or mortgage, timeline.", "One listing per home. No duplicates, no fake prices."],
+  agent_more="View full profile", agent_verify="Verify BRN {brn} on the DLD website",
+  about_title="Mark Darsy, Villa Specialist in Dubai (BRN 52456) | FindYourProperty.ae",
+)
+S["ar"].update(
+  agent="وكيلك", agent_role="متخصص الفلل", agent_name="مارك دارسي",
+  agent_h="وكيل واحد. كل الفلل.", agent_p="بوابات العقارات تعرض لك آلاف الوكلاء والفيلا نفسها معروضة خمس مرات. هنا تتعامل مع متخصص فلل واحد يعرف كل منزل وكل مالك وكل صفقة حديثة في المجتمعات التي يغطيها.",
+  agent_badges=["وسيط مسجل لدى ريرا، رقم الوسيط {brn}", "فلل وتاون هاوس فقط", "العربية والإنجليزية"],
+  agent_stats=[("{nc}", "مجتمع فلل نغطيه"), ("{nl}", "منزل على الموقع"), ("يومياً", "متابعة الأسعار والإطلاقات"), ("24 ساعة", "تقييم مكتوب")],
+  agent_focus_h="المجتمعات التي أغطيها", agent_serv_h="ماذا أقدم لك",
+  agent_serv=[("المشترون", "قائمة مختارة من الإعلانات والملاك غير المعلنين، مع الصفقات المقارنة ورأي صادق في كل سعر."),
+              ("البائعون", "تقييم مكتوب مجاني من صفقات الدائرة، وإعلان مميز مجاني، ومشترون مؤهلون قبل المعاينة."),
+              ("المستثمرون", "مقارنة الإطلاقات الجديدة مع إعادة البيع في المجتمع نفسه، وخطط الدفع والعائد الإيجاري."),
+              ("الملاك في الخارج", "التأجير وإعادة البيع والتأثيث والصيانة نيابة عنك، مع تحديثات على واتساب.")],
+  agent_how_h="طريقتي في العمل", agent_how=["أعرض فقط المنازل التي أستطيع تسعيرها بصفقات حقيقية.", "لا أعرض السعر إلا بعد صدور تصريح الإعلان من الدائرة.", "أؤهل كل مشترٍ: الميزانية، نقداً أو تمويل، والتوقيت.", "إعلان واحد لكل منزل. بلا تكرار وبلا أسعار وهمية."],
+  agent_more="عرض الملف الكامل", agent_verify="تحقق من رقم الوسيط {brn} على موقع الدائرة",
+  about_title="مارك دارسي، متخصص الفلل في دبي (52456) | FindYourProperty.ae",
+)
+
 BUDGETS = [3000000, 5000000, 10000000, 20000000, 50000000]
 def short_aed(v, lang):
     m = v / 1e6
@@ -210,7 +240,16 @@ def rel(cur, target):
 def absu(path): return f"https://{DOMAIN}/{path}"
 
 # ---------------------------------------------------------------- layout
-CSS = r"""
+CSS = r""".agent{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;margin-top:18px}.agent img{width:240px;height:320px;object-fit:cover;border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}.role{color:var(--gold);font-weight:600;margin:0}
+.badges{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.badges li{background:var(--sand);border-radius:999px;padding:6px 12px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center}.stats b{display:block;font-size:26px;color:var(--teal)}.stats span{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);background:var(--card)}.chip:hover{border-color:var(--teal)}
+.lay{grid-template-columns:1.6fr 1fr}@media(max-width:860px){.lay{grid-template-columns:1fr}}
+.how{padding-inline-start:20px}.how li{margin:8px 0}
+.amini{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding-top:14px;margin:14px 0}.amini img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top}.amini small{display:block;color:var(--mute)}
+@media(max-width:760px){.agent{grid-template-columns:1fr;gap:18px;text-align:center}.agent img{width:180px;height:240px;margin:0 auto}.badges{justify-content:center}.agent p[style*="flex"]{justify-content:center}.stats{grid-template-columns:1fr 1fr}}
+
 :root{--ink:#0f2329;--ink2:#3b4f55;--mute:#6b7c80;--line:#e3ddd2;--bg:#fbf8f3;--card:#fff;--sand:#f3ece0;--teal:#0b6e69;--teal2:#095a56;--gold:#b98a3e;--ok:#1d7a46;--r:14px;--sh:0 1px 2px rgba(15,35,41,.06),0 8px 24px rgba(15,35,41,.06)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef2f1;--ink2:#c3cdcc;--mute:#94a3a3;--line:#2a3a3e;--bg:#0d1a1e;--card:#13252a;--sand:#18302f;--teal:#3fb3a9;--teal2:#5cc6bc;--gold:#d8ae68}}
 :root[data-theme=dark]{--ink:#eef2f1;--ink2:#c3cdcc;--mute:#94a3a3;--line:#2a3a3e;--bg:#0d1a1e;--card:#13252a;--sand:#18302f;--teal:#3fb3a9;--teal2:#5cc6bc;--gold:#d8ae68}
@@ -337,7 +376,7 @@ def page(lang, path, title, desc, body, schema=None, alt=True, active=""):
     t = S[lang]; other = "en" if lang == "ar" else "ar"
     base = path[3:] if path.startswith("ar/") else path
     nav = [("buy/", t["buy"], "buy"), ("communities/", t["communities"], "communities"), ("sell/", t["sell"], "sell"),
-           ("new-projects/", t["projects"], "projects"), ("dubai-villa-prices/", t["prices"], "prices"), ("tools/buying-costs/", t["tools"], "tools")]
+           ("new-projects/", t["projects"], "projects"), ("dubai-villa-prices/", t["prices"], "prices"), ("tools/buying-costs/", t["tools"], "tools"), ("about/", t["agent"], "about")]
     navh = "".join(f'<a href="{rel(path, url(lang, p))}"{" class=on" if k == active else ""}>{esc(lbl)}</a>' for p, lbl, k in nav)
     navh += f'<a href="{rel(path, url(other, base))}" hreflang="{other}" lang="{other}">{t["lang_other"]}</a>'
     robots = "index,follow" if LIVE else "noindex,nofollow"
@@ -456,7 +495,8 @@ def p_home(lang):
 <button class="btn" type="submit">{esc(t["search"])}</button></form>
 <ul class="trust">{"".join(f"<li>{esc(x)}</li>" for x in t["trust"])}</ul></div></section>
 <section><div class="w"><h2>{esc(t["why_h"])}</h2><div class="g3" style="margin-top:20px">{why}</div></div></section>
-<section class="alt"><div class="w"><div class="hd"><h2 style="margin:0">{esc(t["featured"])}</h2><a class="btn ghost" href="{rel(cur, url(lang, "buy/"))}">{esc(t["see_all"])}</a></div><div class="lst">{feat}</div></div></section>
+<section class="alt"><div class="w">{agent_card(lang, cur)}{agent_stats(lang)}</div></section>
+<section><div class="w"><div class="hd"><h2 style="margin:0">{esc(t["featured"])}</h2><a class="btn ghost" href="{rel(cur, url(lang, "buy/"))}">{esc(t["see_all"])}</a></div><div class="lst">{feat}</div></div></section>
 <section><div class="w"><div class="hd"><div><h2 style="margin:0">{esc(t["comm_h"])}</h2><p class="mute" style="margin:6px 0 0">{esc(t["comm_p"])}</p></div><a class="btn ghost" href="{rel(cur, url(lang, "communities/"))}">{esc(t["communities"])}</a></div><div class="lst">{comms}</div></div></section>
 <section class="alt" id="owners"><div class="w g2"><div><h2>{esc(t["owner_h"])}</h2><p class="lead">{esc(t["owner_p"])}</p></div>{lead_form(lang, "value")}</div></section>
 <section><div class="w g2"><div><h2>{esc(t["req_h"])}</h2><p class="lead">{esc(t["req_p"])}</p></div>{lead_form(lang, "req")}</div></section>
@@ -505,12 +545,12 @@ def p_listing(lang, l):
     note = l["note"] if lang == "en" else l["note_ar"]
     others = [x for x in LISTINGS if x["community"] == l["community"] and x is not l]
     body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["buy"], url(lang, "buy/")), (cname(c, lang), url(lang, "communities/" + c["slug"] + "/")), (title_l, cur)])}
-{gal}<div class="g2" style="grid-template-columns:1.6fr 1fr;margin-top:24px"><div>
+{gal}<div class="g2 lay" style="margin-top:24px"><div>
 <h1 style="font-size:clamp(26px,3.6vw,40px)">{esc(name)}</h1><p class="mute">{esc(l["status"] if lang == "en" else l["status_ar"])} · {esc(t["villa"] if l["type"] == "Villa" else t["townhouse"])} · {t["ref"]} {l["id"]}</p>
 {facts_h}{f"<p class='lead'>{esc(note)}</p>" if note else ""}{position_html(lang, l)}
 <h3>{esc(cname(c, lang))}</h3><p>{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p>
 <p><a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(t["guide"])}: {esc(cname(c, lang))} →</a></p></div>
-<aside class="card side">{price}{permit}<p class="sm mute">{esc(t["by"].format(brn=BRN))}</p>
+<aside class="card side">{price}{permit}{agent_mini(lang, cur)}
 <p style="display:grid;gap:8px"><a class="btn wa" href="{WA}?text={quote(msg)}">{esc(t["ask_wa"])}</a><a class="btn ghost" href="tel:{TEL}">{esc(t["call"])} <span dir="ltr">{PHONE}</span></a></p></aside></div>
 {f'<h2 style="margin-top:40px">{esc(t["similar"].format(c=cname(c, lang)))}</h2><div class="lst">' + "".join(listing_card(lang, cur, x) for x in others) + "</div>" if others else ""}
 </div></section>"""
@@ -602,12 +642,40 @@ def p_mortgage(lang):
 <p style="margin-top:16px"><a class="btn ghost sm" href="{rel(cur, url(lang, "tools/buying-costs/"))}">{esc(t["cost_t"])} →</a></p></div></div></div></section>"""
     return page(lang, cur, t["mort_title"], t["mort_desc"], body, [crumbs_schema([(t["home"], url(lang, "")), (t["mort_t"], cur)])], active="tools")
 
+def agent_card(lang, cur, full=False):
+    t = S[lang]
+    badges = "".join(f'<li>✓ {esc(b.format(brn=BRN))}</li>' for b in t["agent_badges"])
+    more = "" if full else f'<a class="btn ghost" href="{rel(cur, url(lang, "about/"))}">{esc(t["agent_more"])}</a>'
+    return (f'<div class="agent"><img src="{rel(cur, "img/" + AGENT_IMG)}" alt="Mark Darsy, villa specialist, RERA BRN {BRN}" width="240" height="320" loading="lazy">'
+            f'<div><span class="eyebrow">{esc(t["agent"])}</span><h2 style="margin:4px 0 2px">{esc(t["agent_name"])}</h2><p class="role">{esc(t["agent_role"])} · BRN {BRN}</p>'
+            f'<p class="lead" style="margin-top:10px">{esc(t["agent_p"])}</p><ul class="badges">{badges}</ul>'
+            f'<p style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0"><a class="btn wa" href="{WA}">{esc(t["wa"])}</a><a class="btn ghost" href="tel:{TEL}" dir="ltr">{PHONE}</a>{more}</p></div></div>')
+
+def agent_stats(lang):
+    t = S[lang]
+    return '<div class="stats">' + "".join(f'<div><b>{esc(a.format(nc=len(COMMUNITIES), nl=len(LISTINGS)))}</b><span>{esc(b)}</span></div>' for a, b in t["agent_stats"]) + "</div>"
+
+def agent_mini(lang, cur):
+    t = S[lang]
+    return (f'<a class="amini" href="{rel(cur, url(lang, "about/"))}"><img src="{rel(cur, "img/" + AGENT_IMG)}" alt="Mark Darsy" width="52" height="52" loading="lazy">'
+            f'<span><b>{esc(t["agent_name"])}</b><small>{esc(t["agent_role"])} · BRN {BRN}</small></span></a>')
+
 def p_about(lang):
     t = S[lang]; cur = url(lang, "about/")
-    ps = "".join(f'<p class="lead">{esc(p)}</p>' for p in t["about_p"])
-    body = f"""<section style="padding-top:34px"><div class="w" style="max-width:820px">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["about"], cur)])}
-<h1 style="font-size:clamp(30px,4.4vw,48px)">{esc(t["about_h"])}</h1>{ps}<p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="{WA}">{esc(t["wa"])}</a><a class="btn ghost" href="tel:{TEL}" dir="ltr">{PHONE}</a></p></div></section>"""
-    return page(lang, cur, t["about_title"], t["about_desc"], body, [crumbs_schema([(t["home"], url(lang, "")), (t["about"], cur)])])
+    focus = "".join(f'<a class="chip" href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(cname(c, lang))}</a>' for c in COMMUNITIES)
+    serv = "".join(f'<div class="card"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in t["agent_serv"])
+    how = "".join(f"<li>{esc(x)}</li>" for x in t["agent_how"])
+    body = f"""<section style="padding-top:34px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["about"], cur)])}
+<h1 style="font-size:clamp(30px,4.4vw,48px)">{esc(t["agent_h"])}</h1>{agent_card(lang, cur, full=True)}{agent_stats(lang)}</div></section>
+<section class="alt"><div class="w"><h2>{esc(t["agent_serv_h"])}</h2><div class="g2" style="margin-top:18px">{serv}</div></div></section>
+<section><div class="w g2"><div><h2>{esc(t["agent_focus_h"])}</h2><div class="chips">{focus}</div></div><div><h2>{esc(t["agent_how_h"])}</h2><ul class="how">{how}</ul>
+<p class="sm"><a href="https://dubailand.gov.ae/en/eservices/licensed-real-estate-brokers/" rel="nofollow noopener" target="_blank">{esc(t["agent_verify"].format(brn=BRN))} ↗</a></p></div></div></section>
+<section class="alt"><div class="w g2"><div><h2>{esc(t["owner_h"])}</h2><p class="lead">{esc(t["owner_p"])}</p></div>{lead_form(lang, "value")}</div></section>"""
+    person = {"@context": "https://schema.org", "@type": "Person", "name": "Mark Darsy", "jobTitle": "Villa Specialist, RERA-registered real estate broker",
+              "identifier": f"BRN {BRN}", "image": absu("img/" + AGENT_IMG), "url": absu(cur), "telephone": TEL, "worksFor": {"@type": "RealEstateAgent", "name": "FindYourProperty.ae", "url": absu("")},
+              "knowsAbout": [c["name"] for c in COMMUNITIES] + ["Dubai villas", "Dubai townhouses", "Off-plan resale"], "knowsLanguage": ["en", "ar"],
+              "areaServed": {"@type": "City", "name": "Dubai"}}
+    return page(lang, cur, t["about_title"], t["about_desc"], body, [person, crumbs_schema([(t["home"], url(lang, "")), (t["about"], cur)])], active="about")
 
 def p_privacy():
     body = """<section><div class="w" style="max-width:820px"><h1 style="font-size:36px">Privacy</h1>
@@ -727,7 +795,7 @@ def build(out):
         write(os.path.join(out, p if p.endswith(".html") else p + "index.html"), h)
     if not PREVIEW: write(os.path.join(out, "404.html"), p_404())
     # images actually referenced
-    need = {c["img"] for c in COMMUNITIES if c.get("img")} | {p["img"] for p in PROJECTS} | {OG_IMG[4:]}
+    need = {c["img"] for c in COMMUNITIES if c.get("img")} | {p["img"] for p in PROJECTS} | {OG_IMG[4:], AGENT_IMG}
     for l in LISTINGS: need.update(l["photos"]); need.add(l["permit_qr"]) if l.get("permit_qr") else None
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     for n in sorted(need):
