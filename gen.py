@@ -37,8 +37,8 @@ NAV = [
 
 WA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 2 .9c-.2 1-1.2 1.8-2.3 1.7-3.5-.4-6.2-3.1-6.6-6.6-.1-1.1.7-2.1 1.7-2.3l.9 2-1.2 1Z" fill="currentColor" stroke="none"/></svg>'
 
-UPDATED = "2026-11-22"
-UPDATED_TXT = "22 November 2026"
+UPDATED = "2026-12-02"
+UPDATED_TXT = "2 December 2026"
 EMAIL = "mark@palmjebelali-resale.com"
 INSTAGRAM = "https://www.instagram.com/markdarsy_therealtor/"
 YOUTUBE = "https://www.youtube.com/@MarkDarsy_TheRealtor"
@@ -235,9 +235,8 @@ def continue_links(links):
 # ---------------------------------------------------------------- data
 LISTINGS = [
     # id, frond, beds, title, price, area_label, area, plot, orientation
-    # advertised asking prices; availability unconfirmed (last checked 22 Nov 2026)
-    ("n", "N", 6, "Six-bedroom sunset-facing villa", 18_000_000, "Advertised BUA", 7727, "7,429 sq ft", "Sunset"),
-    ("c", "C", 6, "Bluejay · high-number position", 23_750_000, "Built-up area", 8293, "7,374.46 sq ft", "Sunrise"),
+    # advertised asking prices; availability unconfirmed (last checked 2 Dec 2026)
+    ("c", "C", 6, "Bluejay · high-number position", 22_999_000, "Built-up area", 8293, "7,374.46 sq ft", "Sunrise"),
     ("p1", "P", 6, "Blue Horizon · six-bedroom villa", 25_000_000, "Built-up area", 7316, "7,390.72 sq ft", "To confirm"),
     ("l1", "L", 6, "Six-bedroom beach villa", 23_500_000, "Advertised area", 7373, "To confirm", "To confirm"),
     ("b2", "B", 6, "Six-bedroom contemporary villa", 18_600_000, "Advertised area", 7562, "To confirm", "To confirm"),
@@ -250,7 +249,6 @@ LISTINGS = [
     ("o2", "O", 5, "Five-bedroom beach villa", 21_799_999, "Built-up area", 7883, "7,562 sq ft", "To confirm"),
     ("o3", "O", 7, "Seven-bedroom Coral villa · high number", 32_500_000, "Built-up area", 12155, "13,086 sq ft", "To confirm"),
     ("m3", "M", 7, "Seven-bedroom Coral villa · sunset outlook", 40_000_000, "Built-up area", 11222, "13,465 sq ft", "Sunset"),
-    ("f2", "F", 6, "Bluejay · six-bedroom villa with lift", 23_329_000, "Built-up area", 8293, "To confirm", "To confirm"),
     # added 22 Nov 2026
     ("b3", "B", 5, "Baia Luna · mid-high number", 24_500_000, "Built-up area", 8205, "7,562 sq ft", "To confirm"),
     ("l4", "L", 7, "Coral Living · seven-bedroom beachfront villa", 34_000_000, "Built-up area", 11222, "13,423 sq ft", "To confirm"),
@@ -271,7 +269,7 @@ def arch(n): return f'<span class="small">Architect: {ARCH[n]}</span>' if n in A
 CORAL_MORE = ["Red Aurora", "Redwood", "Porcelain Roses", "Amber Reef"]
 
 
-FEATURED = [("n", "palm-jebel-ali-frond-villas.webp"), ("c", "pja-beach-villas-frontage.webp"), ("o3", "pja-beach-villas-evening.webp")]
+FEATURED = [("d1", "palm-jebel-ali-frond-villas.webp"), ("c", "pja-beach-villas-frontage.webp"), ("o3", "pja-beach-villas-evening.webp")]
 def featured():
     out = ""
     by = {l[0]: l for l in LISTINGS}
