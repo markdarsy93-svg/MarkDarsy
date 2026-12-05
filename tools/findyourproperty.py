@@ -24,8 +24,8 @@ GA4_ID = ""  # new GA4 property for this domain; empty = no analytics tag
 IMG_SRC = [os.path.join(ROOT, "site", "images"), os.path.join(ROOT, "villa-specialist", "img")]
 FONT_SRC = os.path.join(ROOT, "villa-specialist", "fonts")
 PREVIEW = False
-UPDATED = "2026-12-02"
-UPDATED_TXT = {"en": "Updated 2 December 2026", "ar": "آخر تحديث 2 ديسمبر 2026"}
+UPDATED = "2026-12-05"
+UPDATED_TXT = {"en": "Updated 5 December 2026", "ar": "آخر تحديث 5 ديسمبر 2026"}
 OG_IMG = "img/pja-beach-villas-evening.webp"
 CBY = {c["slug"]: c for c in COMMUNITIES}
 
