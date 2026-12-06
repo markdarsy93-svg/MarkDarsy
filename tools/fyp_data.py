@@ -46,6 +46,7 @@ COMMUNITIES = [
        blurb="Villas grouped on themed islands around lakes, close to JLT and Dubai Marina. Many lake-view and rebuilt homes.",
        blurb_ar="فلل موزعة على جزر حول البحيرات، قريبة من أبراج بحيرات جميرا ودبي مارينا. كثير منها بإطلالة على البحيرة أو معاد بناؤه."),
   dict(slug="nad-al-sheba-gardens", name="Nad Al Sheba Gardens", ar="حدائق ند الشبا", dev="Meraas", area="Nad Al Sheba", area_ar="ند الشبا",
+       img="nad-al-sheba-gardens-pool-render.webp",
        types="3–7 bed townhouses and villas", types_ar="تاون هاوس وفلل من 3 إلى 7 غرف",
        blurb="Meraas villas and townhouses near Meydan and Downtown, sold in phases, with parks and a central lagoon.",
        blurb_ar="فلل وتاون هاوس من مِراس قرب ميدان ووسط المدينة، تُطرح على مراحل، مع حدائق وبحيرة مركزية.",
@@ -86,6 +87,7 @@ COMMUNITIES = [
        blurb="Golf course, park and mall at the centre of Dubai. Townhouses in Maple and villas in Sidra, Fairway and the golf-front clusters.",
        blurb_ar="ملعب غولف وحديقة ومول في قلب دبي. تاون هاوس في مابل وفلل في سدرة وفيرواي والمجموعات المطلة على الغولف."),
   dict(slug="the-acres", name="The Acres", ar="ذا آكرز", dev="Meraas", area="Dubailand", area_ar="دبي لاند",
+       img="the-acres-estates-villa-dusk-render.webp",
        types="3–6 bed villas", types_ar="فلل من 3 إلى 6 غرف",
        blurb="Meraas villas on generous plots with lagoons and trails, a newer address for families in Dubailand.",
        blurb_ar="فلل من مِراس على قطع واسعة مع بحيرات ومسارات، عنوان جديد للعائلات في دبي لاند."),
@@ -143,3 +145,34 @@ PROJECTS = [
        insight_ar="التاون هاوس المعروضة لإعادة البيع في المراحل السابقة تنافس الطرح الجديد مباشرة، وغالباً بنسبة مدفوعة أعلى وتسليم أقرب.",
        src="Portal and developer listings, 25 Nov 2026."),
 ]
+
+# ---------------------------------------------------------------- official developer renders (community gallery)
+# From the developers' public broker toolkits (cloud.info.dhre.ae, Dec 2026). Renders, not photos of a listed home.
+GALLERY = {
+  "palm-jebel-ali": [("palm-jebel-ali-beach-villa-render.webp", "Beach villa render"), ("palm-jebel-ali-frond-villas-render.webp", "Frond villas render"),
+                     ("palm-jebel-ali-aerial-render.webp", "Palm Jebel Ali aerial render"), ("palm-jebel-ali-beach-render.webp", "Beach render"),
+                     ("palm-jebel-ali-beach-sunset-render.webp", "Sunset render")],
+  "nad-al-sheba-gardens": [("nad-al-sheba-gardens-pool-render.webp", "Community pool render"), ("nad-al-sheba-gardens-villa-render.webp", "Villa render"),
+                           ("nad-al-sheba-gardens-street-render.webp", "Townhouse street render"), ("nad-al-sheba-gardens-park-render.webp", "Park and sports render"), ("nad-al-sheba-gardens-living-render.webp", "Living room render")],
+  "the-acres": [("the-acres-estates-villa-dusk-render.webp", "The Acres Estates villa render"), ("the-acres-estates-villa-pool-render.webp", "Villa and pool render"),
+                ("the-acres-lagoon-render.webp", "Lagoon render"),
+                ("the-acres-beach-render.webp", "Lagoon beach render"), ("the-acres-aerial-render.webp", "Community aerial render")],
+}
+
+# ---------------------------------------------------------------- brochures (download after name + WhatsApp)
+# (file in brochures/, title EN, title AR, pages). Developer material, web-compressed. No price lists (permit rule).
+BROCHURES = {
+  "palm-jebel-ali": [("palm-jebel-ali-brochure.pdf", "Palm Jebel Ali brochure (Nakheel)", "كتيب نخلة جبل علي (نخيل)", 42),
+                     ("palm-jebel-ali-villa-collection-brochure.pdf", "Villa Collection brochure, Beach and Coral villas", "كتيب مجموعة الفلل، فلل الشاطئ والمرجان", 113),
+                     ("palm-jebel-ali-floor-plans.pdf", "Villa floor plans", "مخططات الفلل", 12),
+                     ("palm-jebel-ali-master-plan.pdf", "Master plan", "المخطط العام", 6)],
+  "nad-al-sheba-gardens": [("nad-al-sheba-gardens-phase-11-brochure.pdf", "Phase 11 brochure (Meraas)", "كتيب المرحلة 11 (مِراس)", 37),
+                           ("nad-al-sheba-gardens-phase-11-floor-plans.pdf", "Phase 11 floor plans", "مخططات المرحلة 11", 19),
+                           ("nad-al-sheba-gardens-phase-9-brochure.pdf", "Phase 9 brochure", "كتيب المرحلة 9", 54),
+                           ("nad-al-sheba-gardens-phase-9-floor-plans.pdf", "Phase 9 floor plans", "مخططات المرحلة 9", 20)],
+  "the-acres": [("the-acres-brochure.pdf", "The Acres brochure (Meraas)", "كتيب ذا آكرز (مِراس)", 60),
+                ("the-acres-floor-plans.pdf", "The Acres floor plans", "مخططات ذا آكرز", 17),
+                ("the-acres-estates-brochure.pdf", "The Acres Estates brochure", "كتيب ذا آكرز استيتس", 104),
+                ("the-acres-estates-floor-plans.pdf", "The Acres Estates floor plans", "مخططات ذا آكرز استيتس", 21),
+                ("the-acres-master-plans.pdf", "The Acres and The Acres Estates master plans", "المخططات العامة لذا آكرز وذا آكرز استيتس", 2)],
+}

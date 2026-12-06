@@ -11,7 +11,7 @@ Every enquiry form emails Mark (FormSubmit) and opens WhatsApp +971 58 541 4999 
 import html, json, os, re, shutil, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fyp_data import COMMUNITIES, LISTINGS, PSF, PROJECTS
+from fyp_data import COMMUNITIES, LISTINGS, PSF, PROJECTS, GALLERY, BROCHURES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "findyourproperty")
@@ -27,6 +27,7 @@ PREVIEW = False
 UPDATED = "2026-12-05"
 UPDATED_TXT = {"en": "Updated 5 December 2026", "ar": "آخر تحديث 5 ديسمبر 2026"}
 OG_IMG = "img/pja-beach-villas-evening.webp"
+BROCHURE_SRC = os.environ.get("FYP_BROCHURES", "/mnt/project-files/findyourproperty/brochures")
 CBY = {c["slug"]: c for c in COMMUNITIES}
 
 def esc(s): return html.escape(str(s), quote=True)
@@ -222,6 +223,27 @@ S["ar"].update(
   about_title="مارك دارسي، متخصص الفلل في دبي (52456) | FindYourProperty.ae",
 )
 
+S["en"].update(
+  gal_h="Official renders", gal_note="Developer renders from the official brochure, not photos of a specific home for sale.",
+  br_h="Brochures and floor plans", br_p="Official developer brochures, floor plans and master plans, made smaller for phones. Free download.",
+  br_dl="Download PDF", br_pages="{n} pages, {mb} MB", br_form_h="Get the brochure", br_form_p="Enter your name and WhatsApp number and the download starts straight away. I only use it to send you what you ask for.",
+  br_go="Download now", br_lead="Brochure download", brochures="Brochures",
+  br_title="Dubai villa brochures and floor plans (PDF) | FindYourProperty.ae",
+  br_desc="Download official brochures, villa floor plans and master plans for Palm Jebel Ali, Nad Al Sheba Gardens and The Acres. Free PDFs from Mark Darsy, BRN 52456.",
+  br_page_h="Villa brochures and floor plans", br_page_p="Official developer brochures for the villa communities I cover. Each one is compressed for phones. Ask me on WhatsApp for any brochure you can't find here.",
+  br_none="Need the brochure for {c}? Ask on WhatsApp and I'll send it.",
+)
+S["ar"].update(
+  gal_h="صور المطور الرسمية", gal_note="تصاميم من الكتيب الرسمي للمطور، وليست صوراً لمنزل معين معروض للبيع.",
+  br_h="الكتيبات والمخططات", br_p="كتيبات المطور الرسمية ومخططات الفلل والمخططات العامة، بحجم أصغر للهاتف. تحميل مجاني.",
+  br_dl="تحميل PDF", br_pages="{n} صفحة، {mb} ميغابايت", br_form_h="احصل على الكتيب", br_form_p="أدخل اسمك ورقم واتساب ويبدأ التحميل فوراً. أستخدمه فقط لإرسال ما تطلبه.",
+  br_go="حمّل الآن", br_lead="تحميل كتيب", brochures="الكتيبات",
+  br_title="كتيبات ومخططات فلل دبي (PDF) | FindYourProperty.ae",
+  br_desc="حمّل الكتيبات الرسمية ومخططات الفلل والمخططات العامة لنخلة جبل علي وحدائق ند الشبا وذا آكرز. ملفات مجانية من مارك دارسي، 52456.",
+  br_page_h="كتيبات ومخططات الفلل", br_page_p="كتيبات المطورين الرسمية لمجتمعات الفلل التي أغطيها، بحجم مناسب للهاتف. اطلب مني على واتساب أي كتيب لا تجده هنا.",
+  br_none="تحتاج كتيب {c}؟ اطلبه على واتساب وسأرسله لك.",
+)
+
 BUDGETS = [3000000, 5000000, 10000000, 20000000, 50000000]
 def short_aed(v, lang):
     m = v / 1e6
@@ -240,7 +262,12 @@ def rel(cur, target):
 def absu(path): return f"https://{DOMAIN}/{path}"
 
 # ---------------------------------------------------------------- layout
-CSS = r""".agent{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;margin-top:18px}.agent img{width:240px;height:320px;object-fit:cover;border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+CSS = r""".gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin:8px 0 6px}.gal a{display:block;overflow:hidden;border-radius:12px}.gal a:first-child{grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal a:hover img{transform:scale(1.04)}
+.brl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.br{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--sh);cursor:pointer}.br:hover{border-color:var(--teal)}.br .ic{flex:0 0 42px;height:52px;border-radius:6px;background:#fbe9e7;color:#c0392b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}.br b{display:block;line-height:1.3}.br small{color:var(--mute)}
+dialog.dl{border:0;border-radius:var(--r);padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}dialog.dl::backdrop{background:rgba(10,20,30,.55)}dialog.dl form{padding:24px;margin:0}dialog.dl .x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--mute)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}.lb img{max-width:96vw;max-height:92vh;border-radius:8px}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:120px}.gal a:first-child{grid-column:span 2;grid-row:span 2}}
+.agent{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;margin-top:18px}.agent img{width:240px;height:320px;object-fit:cover;border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}.role{color:var(--gold);font-weight:600;margin:0}
 .badges{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.badges li{background:var(--sand);border-radius:999px;padding:6px 12px;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center}.stats b{display:block;font-size:26px;color:var(--teal)}.stats span{font-size:14px;color:var(--mute)}
@@ -339,6 +366,19 @@ document.querySelectorAll('form[data-lead]').forEach(function(f){f.addEventListe
  if(window.gtag)gtag('event','generate_lead',{form:f.dataset.lead});
  window.open(wa(lines.join('\n')),'_blank');var ok=f.querySelector('.ok');if(ok)ok.hidden=false;
 })});
+
+// brochure download: name + WhatsApp once, then the file
+var dlg=document.getElementById('dlg'),pend=null;
+function getf(h){var a=document.createElement('a');a.href=h;a.download='';a.target='_blank';document.body.appendChild(a);a.click();a.remove();if(window.gtag)gtag('event','file_download',{file_name:h})}
+document.querySelectorAll('a[data-br]').forEach(function(a){a.addEventListener('click',function(e){
+ var ok=false;try{ok=localStorage.getItem('fyp_br')=='1'}catch(x){}
+ if(ok||!dlg||!dlg.showModal)return;e.preventDefault();pend=a;dlg.querySelector('[name=brochure]').value=a.dataset.br;dlg.showModal()})});
+if(dlg){dlg.querySelector('.x').onclick=function(){dlg.close()};dlg.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d={_subject:C.domain+': '+f.dataset.dl,_template:'table',page:location.href};
+ f.querySelectorAll('[name]').forEach(function(el){if(el.value)d[el.name]=el.value});
+ try{fetch(C.fs,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(x){}
+ try{localStorage.setItem('fyp_br','1')}catch(x){}if(window.gtag)gtag('event','generate_lead',{form:'brochure'});dlg.close();if(pend)getf(pend.href)})}
+// gallery lightbox
+document.querySelectorAll('.gal a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.createElement('div');d.className='lb';d.innerHTML='<img alt="">';d.firstChild.src=a.href;d.onclick=function(){d.remove()};document.body.appendChild(d)})});
 // search page
 var L=document.getElementById('lst');
 if(L){var sel={c:'fc',t:'ft',b:'fb',max:'fm'},q=new URLSearchParams(location.search);
@@ -410,8 +450,8 @@ def page(lang, path, title, desc, body, schema=None, alt=True, active=""):
 <footer><div class="w"><div class="cols"><div><a class="logo" style="color:#fff" href="{rel(path, url(lang, ""))}">{LOGO}<span>FindYourProperty.ae</span></a><p>{esc(t["foot_p"])}</p>
 <p>{esc(t["rights"].format(brn=BRN))} · <a href="tel:{TEL}" dir="ltr">{PHONE}</a></p></div>
 <div><h4>{esc(t["communities"])}</h4><ul>{foot_comm}</ul></div>
-<div><h4>FindYourProperty.ae</h4><ul><li><a href="{rel(path, url(lang, "buy/"))}">{esc(t["buy"])}</a></li><li><a href="{rel(path, url(lang, "sell/"))}">{esc(t["sell"])}</a></li><li><a href="{rel(path, url(lang, "request/"))}">{esc(t["request"])}</a></li><li><a href="{rel(path, url(lang, "new-projects/"))}">{esc(t["projects"])}</a></li><li><a href="{rel(path, url(lang, "dubai-villa-prices/"))}">{esc(t["market_h"])}</a></li><li><a href="{rel(path, "guides/buying-a-villa-in-dubai/")}">{esc(S["en"]["guide_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/buying-costs/"))}">{esc(t["cost_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/mortgage/"))}">{esc(t["mort_t"])}</a></li><li><a href="{rel(path, url(lang, "about/"))}">{esc(t["about"])}</a></li><li><a href="{rel(path, "privacy/")}">{esc(t["privacy"])}</a></li></ul></div></div></div></footer>
-<a class="btn wa float" href="{WA}" aria-label="WhatsApp">{t["wa"]}</a>
+<div><h4>FindYourProperty.ae</h4><ul><li><a href="{rel(path, url(lang, "buy/"))}">{esc(t["buy"])}</a></li><li><a href="{rel(path, url(lang, "sell/"))}">{esc(t["sell"])}</a></li><li><a href="{rel(path, url(lang, "request/"))}">{esc(t["request"])}</a></li><li><a href="{rel(path, url(lang, "new-projects/"))}">{esc(t["projects"])}</a></li><li><a href="{rel(path, url(lang, "brochures/"))}">{esc(t["brochures"])}</a></li><li><a href="{rel(path, url(lang, "dubai-villa-prices/"))}">{esc(t["market_h"])}</a></li><li><a href="{rel(path, "guides/buying-a-villa-in-dubai/")}">{esc(S["en"]["guide_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/buying-costs/"))}">{esc(t["cost_t"])}</a></li><li><a href="{rel(path, url(lang, "tools/mortgage/"))}">{esc(t["mort_t"])}</a></li><li><a href="{rel(path, url(lang, "about/"))}">{esc(t["about"])}</a></li><li><a href="{rel(path, "privacy/")}">{esc(t["privacy"])}</a></li></ul></div></div></div></footer>
+<a class="btn wa float" href="{WA}" aria-label="WhatsApp">{t["wa"]}</a>{dl_dialog(lang) if 'data-br=' in body else ""}
 <script>window.FYP={cfg};</script><script>{JS}</script></body></html>"""
 
 # ---------------------------------------------------------------- pieces
@@ -574,6 +614,41 @@ def p_communities(lang):
 <p class="sm mute">{esc(t["guide_note"])}</p></div></section>"""
     return page(lang, cur, t["comm_title"], t["comm_desc"], body, [crumbs_schema([(t["home"], url(lang, "")), (t["communities"], cur)])], active="communities")
 
+def dl_dialog(lang):
+    t = S[lang]
+    return (f'<dialog class="dl" id="dlg"><button class="x" type="button" aria-label="Close">×</button><form class="f" data-dl="{esc(t["br_lead"])}"><h3 style="margin-top:0">{esc(t["br_form_h"])}</h3>'
+            f'<p class="sm mute">{esc(t["br_form_p"])}</p><input type="hidden" name="brochure">'
+            f'<label>{esc(t["name"])}<input name="name" required autocomplete="name"></label><label>{esc(t["phone"])}<input name="phone" type="tel" required autocomplete="tel"></label>'
+            f'<button class="btn" type="submit" style="width:100%">{esc(t["br_go"])}</button><p class="sm mute" style="margin:8px 0 0">{esc(t["by"].format(brn=BRN))}</p></form></dialog>')
+
+def br_size(f):
+    p = os.path.join(BROCHURE_SRC, f)
+    return max(1, round(os.path.getsize(p) / 1e6)) if os.path.exists(p) else 0
+
+def brochure_list(lang, cur, slug):
+    t = S[lang]
+    return '<div class="brl">' + "".join(
+        f'<a class="br" href="{rel(cur, "brochures/" + f)}" data-br="{esc(f)}" download><span class="ic">PDF</span><span><b>{esc(en if lang == "en" else ar)}</b>'
+        f'<small>{esc(t["br_pages"].format(n=n, mb=br_size(f)))} · {esc(t["br_dl"])}</small></span></a>' for f, en, ar, n in BROCHURES.get(slug, [])) + "</div>"
+
+def gallery_html(lang, cur, slug):
+    g = GALLERY.get(slug)
+    if not g: return ""
+    t = S[lang]
+    return (f'<h2 style="margin-top:40px">{esc(t["gal_h"])}</h2><div class="gal">' + "".join(
+        f'<a href="{rel(cur, "img/" + f)}"><img src="{rel(cur, "img/" + f)}" alt="{esc(a)}" loading="lazy"></a>' for f, a in g) + f'</div><p class="sm mute">{esc(t["gal_note"])}</p>')
+
+def p_brochures(lang):
+    t = S[lang]; cur = url(lang, "brochures/")
+    secs = "".join(f'<h2 style="margin-top:34px"><a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}" style="color:inherit">{esc(cname(c, lang))}</a></h2>{brochure_list(lang, cur, c["slug"])}'
+                   for c in COMMUNITIES if c["slug"] in BROCHURES)
+    body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["brochures"], cur)])}
+<h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["br_page_h"])}</h1><p class="lead">{esc(t["br_page_p"])}</p>{secs}
+<p style="margin-top:30px"><a class="btn wa" href="{WA}?text={quote(t["brochures"])}">{esc(t["wa"])}</a></p></div></section>"""
+    docs = [{"@context": "https://schema.org", "@type": "DigitalDocument", "name": en, "encodingFormat": "application/pdf", "url": absu("brochures/" + f),
+             "about": {"@type": "Place", "name": CBY[s]["name"] + ", Dubai"}} for s, bl in BROCHURES.items() for f, en, ar, n in bl]
+    return page(lang, cur, t["br_title"], t["br_desc"], body, docs + [crumbs_schema([(t["home"], url(lang, "")), (t["brochures"], cur)])])
+
 def p_community(lang, c):
     t = S[lang]; cur = url(lang, f'communities/{c["slug"]}/'); cn = cname(c, lang)
     hero = f'<img src="{rel(cur, "img/" + c["img"])}" alt="{esc(c["name"])}" style="width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:var(--r);margin-bottom:22px">' if c.get("img") else ""
@@ -597,7 +672,9 @@ def p_community(lang, c):
 <p class="lead">{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p>
 <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="{WA}?text={quote(alert)}">{esc(t["alert_cta"].format(c=cn))}</a><a class="btn ghost" href="#value">{esc(t["value_cta"].format(c=cn))}</a></p></div>
 <div class="card"><h3>{esc(t["at_glance"])}</h3><div class="kv"><span>{esc(t["developer"])}</span><b>{esc(c["dev"])}</b></div><div class="kv"><span>{esc(t["location"])}</span><b>{esc(c["area"] if lang == "en" else c["area_ar"])}</b></div><div class="kv" style="border:0"><span>{esc(t["home_types"])}</span><b>{esc(c["types"] if lang == "en" else c["types_ar"])}</b></div></div></div>
+{gallery_html(lang, cur, c["slug"])}
 <h2 style="margin-top:40px">{esc(t["guide"])}</h2>{g}
+<h2 style="margin-top:40px" id="brochures">{esc(t["br_h"])}</h2>{('<p class="mute">' + esc(t["br_p"]) + '</p>' + brochure_list(lang, cur, c["slug"])) if c["slug"] in BROCHURES else ('<div class="card"><p>' + esc(t["br_none"].format(c=cn)) + '</p><p><a class="btn wa sm" href="' + WA + '?text=' + quote(t["br_none"].format(c=cn)) + '">' + esc(t["wa"]) + '</a></p></div>')}
 <h2 style="margin-top:40px">{esc(t["in_comm"].format(c=cn))}</h2>{lst}</div></section>
 <section class="alt" id="value"><div class="w g2"><div><h2>{esc(t["owner_h"])}</h2><p class="lead">{esc(t["owner_p"])}</p></div>{lead_form(lang, "value", c["slug"])}</div></section>
 <section><div class="w" style="max-width:820px"><h2>FAQ</h2>{faqs_html(faqs)}</div></section>"""
@@ -778,7 +855,7 @@ def all_pages():
         out += [(url(lang, ""), p_home(lang)), (url(lang, "buy/"), p_buy(lang)), (url(lang, "communities/"), p_communities(lang)),
                 (url(lang, "sell/"), p_sell(lang)), (url(lang, "request/"), p_request(lang)), (url(lang, "tools/buying-costs/"), p_costs(lang)),
                 (url(lang, "tools/mortgage/"), p_mortgage(lang)), (url(lang, "about/"), p_about(lang)),
-                (url(lang, "new-projects/"), p_projects(lang)), (url(lang, "dubai-villa-prices/"), p_prices(lang))]
+                (url(lang, "new-projects/"), p_projects(lang)), (url(lang, "dubai-villa-prices/"), p_prices(lang)), (url(lang, "brochures/"), p_brochures(lang))]
         out += [(url(lang, f'communities/{c["slug"]}/'), p_community(lang, c)) for c in COMMUNITIES]
         out += [(url(lang, f"property/{lslug(l)}/"), p_listing(lang, l)) for l in LISTINGS]
     out += [("privacy/", p_privacy()), ("guides/buying-a-villa-in-dubai/", p_guide())]
@@ -797,6 +874,13 @@ def build(out):
     # images actually referenced
     need = {c["img"] for c in COMMUNITIES if c.get("img")} | {p["img"] for p in PROJECTS} | {OG_IMG[4:], AGENT_IMG}
     for l in LISTINGS: need.update(l["photos"]); need.add(l["permit_qr"]) if l.get("permit_qr") else None
+    for g in GALLERY.values(): need.update(f for f, _ in g)
+    os.makedirs(os.path.join(out, "brochures"), exist_ok=True)
+    for bl in BROCHURES.values():
+        for f, *_ in bl:
+            src = os.path.join(BROCHURE_SRC, f)
+            if not os.path.exists(src): raise SystemExit(f"missing brochure {src}")
+            shutil.copy(src, os.path.join(out, "brochures", f))
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     for n in sorted(need):
         src = next((os.path.join(d, n) for d in IMG_SRC if os.path.exists(os.path.join(d, n))), None)
