@@ -8,7 +8,7 @@ OUT = os.path.join(os.path.dirname(__file__), "site")
 PHONE = "+971 58 541 4999"
 TEL = "+971585414999"
 WA = "https://wa.me/971585414999"
-VER = "22"
+VER = "24"
 ADDRESS = "Regalia Tower, 1st Floor, Business Bay, Dubai, UAE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Regalia+Tower+Business+Bay+Dubai"
 
@@ -348,6 +348,13 @@ def design_table(coll):
 <tbody>{rows}</tbody></table></div>
 <p class="small" style="margin-top:12px">Tap a column heading to sort. Every brochure design shown is ground plus two floors with a lift, private pool, roof lounge and terrace, maid's and driver's rooms and a covered tandem garage. "Listed now" counts current advertised villas whose advert names the design or whose stated area matches the brochure exactly.</p>'''
 
+# ---------------------------------------------------------------- SECTION LOOPS
+# Short silent loops cut from the official DHRE broker toolkit films (Beach + Coral Collection).
+def loop(name, label, cls="loop"):
+    return (f'<video class="{cls}" muted loop playsinline preload="none" poster="/videos/loops/{name}.webp" '
+            + (f'aria-label="{label}" ' if label else 'aria-hidden="true" tabindex="-1" ') + 'data-inview>'
+            + f'<source src="/videos/loops/{name}.mp4" type="video/mp4"></video>')
+
 # ---------------------------------------------------------------- HOME
 def home():
     body = f'''
@@ -400,8 +407,8 @@ def home():
 <section class="sec-cream"><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">The collections</span><h2>Two villa collections. <em>One shoreline.</em></h2></div>
  <div class="coll">
-  <a class="reveal" href="/beach-collection-resale"><div class="ph">{img("palm-jebel-ali-beach-villas.webp", "Palm Jebel Ali Beach Collection villas on the shoreline")}</div><div class="body"><span class="tag">Beach Collection</span><h3>Beach Villas</h3><div class="meta"><span>5–6 bedrooms</span><span>approx. 7,300–8,500 sq ft</span><span>10 designs</span></div><span class="link">Compare Beach designs</span></div></a>
-  <a class="reveal" href="/coral-collection-resale"><div class="ph">{img("pja-beach-villas-evening.webp", "Palm Jebel Ali Coral Collection villa at evening")}</div><div class="body"><span class="tag">Coral Collection</span><h3>Coral Villas</h3><div class="meta"><span>6–7 bedrooms</span><span>approx. 11,500–12,500 sq ft</span><span>6 designs</span></div><span class="link">Compare Coral designs</span></div></a>
+  <a class="reveal" href="/beach-collection-resale"><div class="ph">{loop("loop-beach-villa", "Beach Collection villa on the sand at Palm Jebel Ali, official developer film")}</div><div class="body"><span class="tag">Beach Collection</span><h3>Beach Villas</h3><div class="meta"><span>5–6 bedrooms</span><span>approx. 7,300–8,500 sq ft</span><span>10 designs</span></div><span class="link">Compare Beach designs</span></div></a>
+  <a class="reveal" href="/coral-collection-resale"><div class="ph">{loop("loop-coral-villa", "Coral Collection villa at sunset on Palm Jebel Ali, official developer film")}</div><div class="body"><span class="tag">Coral Collection</span><h3>Coral Villas</h3><div class="meta"><span>6–7 bedrooms</span><span>approx. 11,500–12,500 sq ft</span><span>6 designs</span></div><span class="link">Compare Coral designs</span></div></a>
  </div>
 </div></section>
 
@@ -445,13 +452,13 @@ def home():
 </div></section>
 
 <section style="padding:0"><div class="strip">
- <div class="ph">{img("palm-jebel-ali-frond-villas.webp", "Villa-lined fronds on Palm Jebel Ali")}</div>
- <div class="ph">{img("pja-beach-villas-frontage.webp", "Contemporary villas opening towards the beach")}</div>
- <div class="ph">{img("palm-jebel-ali-beach-villas.webp", "Beachfront villas on Palm Jebel Ali")}</div>
- <div class="ph">{img("pja-beach-villas-evening.webp", "Palm Jebel Ali villa at evening")}</div>
+ <div class="ph">{loop("loop-beach-pool", "Beach villa pool and garden from above")}</div>
+ <div class="ph">{loop("loop-coral-pool", "Coral villa pool at sunset")}</div>
+ <div class="ph">{loop("loop-beach-terrace", "Sunken lounge terrace opening onto the beach")}</div>
+ <div class="ph">{loop("loop-coral-firepit", "Fire-pit terrace beside the water at dusk")}</div>
 </div></section>
 
-<section class="sec-dark"><div class="wrap">
+<section class="sec-dark sec-bgv">{loop("loop-coral-living", "", "bgv")}<div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">From brief to transfer</span><h2>A clear, protected transaction.</h2></div>
  <div class="process reveal">
   <div><span class="num">I</span><h3>Private consultation</h3><p>Position, budget, payment preference and non-negotiables.</p></div>
