@@ -29,10 +29,23 @@ UPDATED_TXT = {"en": "Updated 5 December 2026", "ar": "آخر تحديث 5 دي�
 OG_IMG = "img/pja-beach-villas-evening.webp"
 BROCHURE_SRC = os.environ.get("FYP_BROCHURES", "/mnt/project-files/findyourproperty/brochures")
 CBY = {c["slug"]: c for c in COMMUNITIES}
+_STOCK_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fyp_stock.json")
+STOCK = json.load(open(_STOCK_F, encoding="utf-8")) if os.path.exists(_STOCK_F) else []
+for _l in STOCK:
+    if not _l.get("op_date"): _l["op"] = None  # OP without a date = unclear, leave it out
+LISTINGS = [l for l in LISTINGS if l["id"] == "FYP-1001"] + STOCK
+EXTRA_AREAS = {}
+for _l in STOCK:
+    if _l["community"].startswith("x-") and _l["community"] not in CBY:
+        CBY[_l["community"]] = {"slug": _l["community"], "name": _l["area"], "ar": _l.get("area_ar") or _l["area"], "page": False}
+        EXTRA_AREAS[_l["community"]] = CBY[_l["community"]]
+PERMIT_ONLY = os.environ.get("FYP_PERMIT_ONLY") == "1"
+def is_page(c): return c.get("page", True)
 
 def esc(s): return html.escape(str(s), quote=True)
 def aed(n): return "AED " + f"{n:,.0f}"
 def has_permit(l): return bool(l.get("permit") or l.get("permit_qr"))
+def show_price(l): return has_permit(l) or (not PERMIT_ONLY and l.get("src") == "crm")
 
 # ---------------------------------------------------------------- strings
 S = {
@@ -65,7 +78,7 @@ S = {
    timeline="Timeline", t_now="Now", t_3m="Within 3 months", t_later="Later", pay="Cash or mortgage", cash="Cash", mortgage="Mortgage",
    notes="Anything else (optional)", sent="Thank you. WhatsApp is opening with your message. Mark Darsy will reply shortly.",
    results="{n} homes", none="No homes match yet. Send this search as a request and we will ask owners in the community.",
-   reset="Clear filters", por="Price on request", permit_pending="Permit pending", permit_ok="DLD permit", bed_s="beds", bath_s="baths",
+   reset="Clear filters", por="Price on request", permit_pending="Permit pending", permit_ok="DLD permit", bed_s="beds", bath_s="baths", op_h="Original price", apartment="Apartment", size_s="sq ft total size", other_areas="Other areas", with_agent="Through Mark Darsy, BRN {brn}",
    sqft="sq ft BUA", plot_s="sq ft plot", ask_wa="Ask on WhatsApp", call="Call", ref="Ref", details="Details", photos_req="Photos on request",
    by="Listed by Mark Darsy, BRN {brn}", scan="Scan to verify the advertising permit.",
    similar="More in {c}", in_comm="Homes for sale in {c}", no_in_comm="No public listings in {c} right now. Owners here often sell privately: send a request.",
@@ -127,7 +140,7 @@ S = {
    timeline="التوقيت", t_now="الآن", t_3m="خلال 3 أشهر", t_later="لاحقاً", pay="نقداً أو تمويل", cash="نقداً", mortgage="تمويل عقاري",
    notes="ملاحظات أخرى (اختياري)", sent="شكراً لك. يفتح واتساب الآن برسالتك. سيرد مارك دارسي قريباً.",
    results="{n} منازل", none="لا توجد منازل مطابقة بعد. أرسل هذا البحث كطلب وسنسأل الملاك في المجتمع.",
-   reset="مسح الفلاتر", por="السعر عند الطلب", permit_pending="التصريح قيد الإصدار", permit_ok="تصريح الدائرة", bed_s="غرف", bath_s="حمامات",
+   reset="مسح الفلاتر", por="السعر عند الطلب", permit_pending="التصريح قيد الإصدار", permit_ok="تصريح الدائرة", bed_s="غرف", bath_s="حمامات", op_h="السعر الأصلي", apartment="شقة", size_s="قدم مربع المساحة الكاملة", other_areas="مناطق أخرى", with_agent="عبر مارك دارسي، رقم الوسيط {brn}",
    sqft="قدم² مبني", plot_s="قدم² أرض", ask_wa="اسأل عبر واتساب", call="اتصال", ref="المرجع", details="التفاصيل", photos_req="الصور عند الطلب",
    by="معروض من مارك دارسي، رقم الوسيط {brn}", scan="امسح الرمز للتحقق من تصريح الإعلان.",
    similar="المزيد في {c}", in_comm="منازل للبيع في {c}", no_in_comm="لا توجد إعلانات عامة في {c} الآن. كثير من الملاك هنا يبيعون بشكل خاص: أرسل طلباً.",
@@ -262,7 +275,8 @@ def rel(cur, target):
 def absu(path): return f"https://{DOMAIN}/{path}"
 
 # ---------------------------------------------------------------- layout
-CSS = r""".gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin:8px 0 6px}.gal a{display:block;overflow:hidden;border-radius:12px}.gal a:first-child{grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal a:hover img{transform:scale(1.04)}
+CSS = r""".opl{font-size:13px;color:var(--ink2);margin:2px 0 4px}.opl b{color:var(--ink)}.opl.big{font-size:15px;margin:6px 0 2px}.gal.two{grid-template-columns:1fr 1fr!important}.gal.two img{grid-row:span 2!important;grid-column:auto!important}.hero1{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r);display:block}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin:8px 0 6px}.gal a{display:block;overflow:hidden;border-radius:12px}.gal a:first-child{grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal a:hover img{transform:scale(1.04)}
 .brl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.br{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--sh);cursor:pointer}.br:hover{border-color:var(--teal)}.br .ic{flex:0 0 42px;height:52px;border-radius:6px;background:#fbe9e7;color:#c0392b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}.br b{display:block;line-height:1.3}.br small{color:var(--mute)}
 dialog.dl{border:0;border-radius:var(--r);padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}dialog.dl::backdrop{background:rgba(10,20,30,.55)}dialog.dl form{padding:24px;margin:0}dialog.dl .x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--mute)}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}.lb img{max-width:96vw;max-height:92vh;border-radius:8px}
@@ -481,17 +495,34 @@ def lead_form(lang, kind, community="", extra_note=""):
             f'<p class="sm mute" style="margin:0">{esc(t["by"].format(brn=BRN))}</p></form>')
 
 def lslug(l): return l["id"].lower()
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+def tlabel(t, typ): return {"Villa": t["villa"], "Townhouse": t["townhouse"], "Apartment": t["apartment"]}.get(typ, typ)
+def fdate(d, lang):
+    y, m = int(d[:4]), int(d[5:7])
+    return f'{["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} {y}' if lang == "en" else f"{MONTHS_AR[m-1]} {y}"
+def op_line(lang, l, big=False):
+    if not (l.get("op") and l.get("op_date")): return ""
+    t = S[lang]
+    return f'<div class="opl{" big" if big else ""}">{esc(t["op_h"])} <b dir="ltr">{aed(l["op"])}</b> <small>({esc(fdate(l["op_date"], lang))})</small></div>'
+def lmeta(t, l):
+    apt = l["type"] == "Apartment"; m = []
+    if l.get("beds"): m.append(f'{l["beds"]} {t["bed_s"]}')
+    if l.get("baths"): m.append(f'{l["baths"]} {t["bath_s"]}')
+    if l.get("bua"): m.append(f'{l["bua"]:,} {t["size_s"] if apt else t["sqft"]}')
+    if l.get("plot") and not apt: m.append(f'{l["plot"]:,} {t["plot_s"]}')
+    return m
 def listing_card(lang, cur, l):
     t = S[lang]; c = CBY[l["community"]]
-    show = has_permit(l)
+    show = show_price(l)
     img = (f'<img src="{rel(cur, "img/" + l["photos"][0])}" alt="{esc(l["title"])}, {esc(c["name"])}" loading="lazy">' if l["photos"]
            else esc(t["photos_req"]))
     price = f'<div class="price">{aed(l["price"])}</div>' if show else f'<div class="price por">{esc(t["por"])}</div>'
-    permit = (f'<div class="permit">✓ {esc(t["permit_ok"])}</div>' if show else f'<div class="permit p">{esc(t["permit_pending"])}</div>')
-    meta = [f'{l["beds"]} {t["bed_s"]}', f'{l["baths"]} {t["bath_s"]}'] + ([f'{l["bua"]:,} {t["sqft"]}'] if l["bua"] else [])
-    typ = t["villa"] if l["type"] == "Villa" else t["townhouse"]
+    permit = (f'<div class="permit">✓ {esc(t["permit_ok"])}</div>' if has_permit(l) else f'<div class="permit p">{esc(t["permit_pending"])}</div>' if not show else "")
+    price += op_line(lang, l)
+    meta = lmeta(t, l)
+    typ = tlabel(t, l["type"])
     dp = f' data-p="{l["price"]}"' if show else ""
-    return (f'<a class="lc" href="{rel(cur, url(lang, "property/" + lslug(l) + "/"))}" data-c="{l["community"]}" data-t="{l["type"]}" data-b="{l["beds"]}"{dp}>'
+    return (f'<a class="lc" href="{rel(cur, url(lang, "property/" + lslug(l) + "/"))}" data-c="{l["community"]}" data-t="{l["type"]}" data-b="{l.get("beds") or ""}"{dp}>'
             f'<div class="ph"><span class="tag">{esc(l["status"] if lang == "en" else l["status_ar"])}</span>{img}</div>'
             f'<div class="b">{price}<strong>{esc(l["title"] if lang == "en" else l["title_ar"])}</strong>'
             f'<div class="meta"><span>{esc(typ)}</span>{"".join(f"<span>{esc(x)}</span>" for x in meta)}</div>'
@@ -522,7 +553,7 @@ def p_home(lang):
     t = S[lang]; cur = url(lang, "")
     budgets = "".join(f'<option value="{b}">{esc(t["up_to"].format(v=short_aed(b, lang)))}</option>' for b in BUDGETS)
     beds = "".join(f'<option value="{n}">{esc(t["beds_n"].format(n=n))}</option>' for n in (3, 4, 5, 6))
-    feat = "".join(listing_card(lang, cur, l) for l in LISTINGS[:3])
+    feat = "".join(listing_card(lang, cur, l) for l in sorted(LISTINGS, key=lambda l: (-len(l["photos"]), -l["price"]))[:6])
     comms = "".join(comm_card(lang, cur, c) for c in COMMUNITIES[:9])
     why = "".join(f'<div class="card"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in t["why"])
     body = f"""
@@ -552,11 +583,13 @@ def p_buy(lang):
     t = S[lang]; cur = url(lang, "buy/")
     budgets = "".join(f'<option value="{b}">{esc(t["up_to"].format(v=short_aed(b, lang)))}</option>' for b in BUDGETS)
     beds = "".join(f'<option value="{n}">{esc(t["beds_n"].format(n=n))}</option>' for n in (3, 4, 5, 6))
+    beds = "".join(f'<option value="{n}">{esc(t["beds_n"].format(n=n))}</option>' for n in (1, 2, 3, 4, 5, 6))
     cards = "".join(listing_card(lang, cur, l) for l in LISTINGS)
+    xopts = (f'<optgroup label="{esc(t["other_areas"])}">' + "".join(f'<option value="{k}">{esc(cname(v, lang))}</option>' for k, v in sorted(EXTRA_AREAS.items(), key=lambda kv: kv[1]["name"])) + "</optgroup>") if EXTRA_AREAS else ""
     body = f"""<section style="padding-top:34px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["buy"], cur)])}
 <h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["buy_title"].split(" | ")[0])}</h1>
-<div class="filters"><select id="fc"><option value="">{esc(t["any_comm"])}</option>{comm_opts(lang)}</select>
-<select id="ft"><option value="">{esc(t["any_type"])}</option><option value="Villa">{esc(t["villa"])}</option><option value="Townhouse">{esc(t["townhouse"])}</option></select>
+<div class="filters"><select id="fc"><option value="">{esc(t["any_comm"])}</option>{comm_opts(lang)}{xopts}</select>
+<select id="ft"><option value="">{esc(t["any_type"])}</option><option value="Villa">{esc(t["villa"])}</option><option value="Townhouse">{esc(t["townhouse"])}</option><option value="Apartment">{esc(t["apartment"])}</option></select>
 <select id="fb"><option value="">{esc(t["any_beds"])}</option>{beds}</select><select id="fm"><option value="">{esc(t["any_budget"])}</option>{budgets}</select>
 <button class="btn ghost" id="freset" type="button">{esc(t["reset"])}</button></div>
 <p class="mute" id="cnt"></p><div class="lst" id="lst">{cards}</div>
@@ -570,36 +603,39 @@ def p_listing(lang, l):
     t = S[lang]; c = CBY[l["community"]]; cur = url(lang, f"property/{lslug(l)}/")
     title_l = l["title"] if lang == "en" else l["title_ar"]
     name = f'{title_l}, {cname(c, lang)}'
-    show = has_permit(l)
-    gal = ('<div class="gal">' + "".join(f'<img src="{rel(cur, "img/" + p)}" alt="{esc(l["title"])}, photo {i + 1}" loading="{"eager" if i == 0 else "lazy"}">' for i, p in enumerate(l["photos"][:5])) + "</div>") if l["photos"] else f'<div class="ph" style="border-radius:var(--r);aspect-ratio:21/9">{esc(t["photos_req"])}</div>'
-    facts = [(str(l["beds"]), t["bed_s"]), (str(l["baths"]), t["bath_s"])]
-    if l["bua"]: facts.append((f'{l["bua"]:,}', t["sqft"]))
-    if l["plot"]: facts.append((f'{l["plot"]:,}', t["plot_s"]))
+    show = show_price(l); apt = l["type"] == "Apartment"; cp = is_page(c)
+    gal = (f'<img class="hero1" src="{rel(cur, "img/" + l["photos"][0])}" alt="{esc(l["title"])}, {esc(c["name"])}">' if len(l["photos"]) == 1 else f'<div class="gal{" two" if len(l["photos"]) == 2 else ""}">' + "".join(f'<img src="{rel(cur, "img/" + p)}" alt="{esc(l["title"])}, photo {i + 1}" loading="{"eager" if i == 0 else "lazy"}">' for i, p in enumerate(l["photos"][:3 if len(l["photos"]) == 4 else 5])) + "</div>") if l["photos"] else f'<div class="ph" style="border-radius:var(--r);aspect-ratio:21/9">{esc(t["photos_req"])}</div>'
+    facts = []
+    if l.get("beds"): facts.append((str(l["beds"]), t["bed_s"]))
+    if l.get("baths"): facts.append((str(l["baths"]), t["bath_s"]))
+    if l.get("bua"): facts.append((f'{l["bua"]:,}', t["size_s"] if apt else t["sqft"]))
+    if l.get("plot") and not apt: facts.append((f'{l["plot"]:,}', t["plot_s"]))
     facts_h = '<div class="facts">' + "".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in facts) + "</div>"
-    price = f'<div class="price" style="font-size:30px">{aed(l["price"])}</div>' if show else f'<div class="price por" style="font-size:20px">{esc(t["por"])}</div>'
+    price = (f'<div class="price" style="font-size:30px">{aed(l["price"])}</div>' if show else f'<div class="price por" style="font-size:20px">{esc(t["por"])}</div>') + op_line(lang, l, True)
     permit = ""
     if l.get("permit_qr"): permit = f'<div style="display:flex;gap:12px;align-items:center;margin-top:12px"><img src="{rel(cur, "img/" + l["permit_qr"])}" alt="DLD advertising permit QR" width="76" height="76" style="background:#fff;padding:4px;border-radius:8px"><span class="sm">{esc(t["scan"])}</span></div>'
     elif l.get("permit"): permit = f'<p class="permit">✓ {esc(t["permit_ok"])}: {esc(l["permit"])}</p>'
-    else: permit = f'<p class="permit p">{esc(t["permit_pending"])}</p>'
+    elif not show: permit = f'<p class="permit p">{esc(t["permit_pending"])}</p>'
+    else: permit = f'<p class="sm mute">{esc(t["with_agent"].format(brn=BRN))}</p>'
     msg = f'{t["lead_listing"]} {l["id"]}: {l["title"]}, {c["name"]} ({DOMAIN})'
     note = l["note"] if lang == "en" else l["note_ar"]
-    others = [x for x in LISTINGS if x["community"] == l["community"] and x is not l]
-    body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["buy"], url(lang, "buy/")), (cname(c, lang), url(lang, "communities/" + c["slug"] + "/")), (title_l, cur)])}
+    others = [x for x in LISTINGS if x["community"] == l["community"] and x is not l][:6]
+    body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["buy"], url(lang, "buy/"))] + ([(cname(c, lang), url(lang, "communities/" + c["slug"] + "/"))] if cp else []) + [(title_l, cur)])}
 {gal}<div class="g2 lay" style="margin-top:24px"><div>
-<h1 style="font-size:clamp(26px,3.6vw,40px)">{esc(name)}</h1><p class="mute">{esc(l["status"] if lang == "en" else l["status_ar"])} · {esc(t["villa"] if l["type"] == "Villa" else t["townhouse"])} · {t["ref"]} {l["id"]}</p>
+<h1 style="font-size:clamp(26px,3.6vw,40px)">{esc(name)}</h1><p class="mute">{esc(l["status"] if lang == "en" else l["status_ar"])} · {esc(tlabel(t, l["type"]))} · {t["ref"]} {l["id"]}</p>
 {facts_h}{f"<p class='lead'>{esc(note)}</p>" if note else ""}{position_html(lang, l)}
-<h3>{esc(cname(c, lang))}</h3><p>{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p>
-<p><a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(t["guide"])}: {esc(cname(c, lang))} →</a></p></div>
+{f'<h3>{esc(cname(c, lang))}</h3><p>{esc(c["blurb"] if lang == "en" else c["blurb_ar"])}</p><p><a href="{rel(cur, url(lang, "communities/" + c["slug"] + "/"))}">{esc(t["guide"])}: {esc(cname(c, lang))} →</a></p>' if cp else ""}</div>
 <aside class="card side">{price}{permit}{agent_mini(lang, cur)}
 <p style="display:grid;gap:8px"><a class="btn wa" href="{WA}?text={quote(msg)}">{esc(t["ask_wa"])}</a><a class="btn ghost" href="tel:{TEL}">{esc(t["call"])} <span dir="ltr">{PHONE}</span></a></p></aside></div>
 {f'<h2 style="margin-top:40px">{esc(t["similar"].format(c=cname(c, lang)))}</h2><div class="lst">' + "".join(listing_card(lang, cur, x) for x in others) + "</div>" if others else ""}
 </div></section>"""
-    offer = {"@context": "https://schema.org", "@type": "SingleFamilyResidence", "name": f'{l["title"]}, {c["name"]}', "numberOfRooms": l["beds"],
+    offer = {"@context": "https://schema.org", "@type": "Apartment" if apt else "SingleFamilyResidence", "name": f'{l["title"]}, {c["name"]}',
              "address": {"@type": "PostalAddress", "addressLocality": c["name"], "addressRegion": "Dubai", "addressCountry": "AE"}}
+    if l.get("beds"): offer["numberOfRooms"] = l["beds"]
     if l["bua"]: offer["floorSize"] = {"@type": "QuantitativeValue", "value": l["bua"], "unitCode": "FTK"}
     if show: offer["offers"] = {"@type": "Offer", "price": l["price"], "priceCurrency": "AED", "availability": "https://schema.org/InStock"}
-    desc = f'{l["title"]} in {c["name"]}, Dubai. {l["beds"]} bedrooms' + (f', {l["bua"]:,} sq ft' if l["bua"] else "") + (f'. {aed(l["price"])}.' if show else ". Price on request.")
-    if lang == "ar": desc = f'{title_l} في {c["ar"]}، دبي. {l["beds"]} غرف نوم' + (f'، {l["bua"]:,} قدم مربع' if l["bua"] else "") + "."
+    desc = f'{l["title"]} in {c["name"]}, Dubai.' + (f' {l["beds"]} bedrooms' if l.get("beds") else "") + (f', {l["bua"]:,} sq ft' if l["bua"] else "") + (f'. {aed(l["price"])}.' if show else ". Price on request.")
+    if lang == "ar": desc = f'{title_l} في {c["ar"]}، دبي.' + (f' {l["beds"]} غرف نوم' if l.get("beds") else "") + (f'، {l["bua"]:,} قدم مربع' if l["bua"] else "") + "."
     ttl = f'{name}' + (f' · {aed(l["price"])}' if show else "") + " | FindYourProperty.ae"
     return page(lang, cur, ttl, desc, body, [offer, crumbs_schema([(t["home"], url(lang, "")), (t["buy"], url(lang, "buy/")), (title_l, cur)])], active="buy")
 
@@ -835,7 +871,7 @@ def p_guide():
 
 def position_html(lang, l):
     t = S[lang]; b = PSF.get(l["community"])
-    if not (b and has_permit(l) and l.get("bua")): return ""
+    if not (b and show_price(l) and l.get("bua") and l["type"] != "Apartment"): return ""
     lo, med, hi, label, src = b; psf = l["price"] / l["bua"]; d = round((psf - med) / med * 100)
     verdict = t["pos_below"].format(p=-d) if d <= -3 else t["pos_above"].format(p=d) if d >= 3 else t["pos_at"]
     pct = max(0, min(100, (psf - lo) / (hi - lo) * 100)) if hi > lo else 50
@@ -903,7 +939,7 @@ def build(out):
         lf += [f"### {c['name']} ({c['dev']}, {c['area']})", f"Homes: {c['types']}. {c['blurb']}", f"Page: {absu('communities/' + c['slug'] + '/')}"]
         lf += [f"- {g[0]}: {g[2]}" for g in c.get("guide", [])] + ([f"- Source: {c['src']}"] if c.get("guide") else ["- Price guide: ask for the latest DLD sales."]) + [""]
     lf += ["## New projects"] + [f"- {p['name']} ({p['dev']}, {CBY[p['community']]['name']}): {p['units']}, {p['beds']}; {p['size']}; {p['plan']}. {p['insight']}" for p in PROJECTS]
-    lf += ["", "## Homes for sale (with DLD permit)"] + [f"- {l['title']}, {CBY[l['community']]['name']}: {l['beds']} beds" + (f", {l['bua']:,} sq ft" if l['bua'] else "") + f", {aed(l['price'])}. {absu('property/' + lslug(l) + '/')}" for l in LISTINGS if has_permit(l)]
+    lf += ["", "## Homes for sale"] + [f"- {l['title']}, {CBY[l['community']]['name']}" + (f": {l['beds']} beds" if l.get('beds') else "") + (f", {l['bua']:,} sq ft" if l['bua'] else "") + f", {aed(l['price'])}. {absu('property/' + lslug(l) + '/')}" for l in LISTINGS if show_price(l)]
     lf += ["", "## Buying a villa in Dubai"] + [f"- {h}: {b}" for h, b in GUIDE_EN]
     write(os.path.join(out, "llms-full.txt"), "\n".join(lf) + "\n")
     if LIVE: write(os.path.join(out, "CNAME"), DOMAIN + "\n")
