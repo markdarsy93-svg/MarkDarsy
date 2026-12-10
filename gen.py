@@ -195,7 +195,35 @@ def page(path, title, desc, ogimg, body, home=False, extra="", faq=None, ld=None
         body = body.replace("<!--FAQ-->", fh) if "<!--FAQ-->" in body else body + fh
     return head(path, title, desc, ogimg, home, graph) + "\n" + header(path, home) + body + footer(extra)
 
+def _wa_rows(html):
+    """Pre-filled WhatsApp button on every row of a price/listing table (Mark 10 Dec)."""
+    import re as _re
+    from urllib.parse import quote as _q
+    def strip(x): return _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", x)).replace("&amp;", "&").strip()
+    def one(m):
+        t = m.group(0)
+        head = _re.search(r"<thead>(.*?)</thead>", t, _re.S)
+        if not head or "wa-row" in t or not _re.search(r"[Pp]rice|[Aa]sking", head.group(1)): return t
+        heads = [strip(x) for x in _re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), _re.S)]
+        t = t.replace("</tr></thead>", '<th class="wa-th"><span class="sr">WhatsApp</span></th></tr></thead>', 1)
+        def row(r):
+            cells = [strip(c) for c in _re.findall(r"<td[^>]*>(.*?)</td>", r.group(1), _re.S)]
+            if not any(cells): return r.group(0)
+            parts = []
+            for i, c in enumerate(cells):
+                h = heads[i] if i < len(heads) else ""
+                if not c or c in ("–", "-", "To confirm") or _re.search(r"sq ft|Listings|Change|What it means", h) and "Area" not in h: continue
+                parts.append(c if i == 0 or not h else f"{h.lower()} {c}")
+            msg = "Hi Mark, I saw this on your site: " + ", ".join(parts[:5]) + ". Please send me the current options."
+            return r.group(0)[:-5] + f'<td class="wa-cell"><a class="wa-row" href="{WA}?text={_q(msg)}" aria-label="WhatsApp Mark about this row">WhatsApp</a></td></tr>'
+        body = _re.search(r"<tbody[^>]*>(.*?)</tbody>", t, _re.S)
+        if not body: return t
+        nb = _re.sub(r"<tr>(.*?)</tr>", row, body.group(1), flags=_re.S)
+        return t.replace(body.group(1), nb, 1)
+    return _re.sub(r"<table(?![^>]*\bcmp\b)[^>]*>.*?</table>", one, html, flags=_re.S)
+
 def write(route, content):
+    content = _wa_rows(content)
     d = OUT if route == "/" else os.path.join(OUT, route.strip("/"))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
