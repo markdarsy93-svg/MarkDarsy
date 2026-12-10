@@ -33,6 +33,10 @@ _STOCK_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fyp_stock.j
 STOCK = json.load(open(_STOCK_F, encoding="utf-8")) if os.path.exists(_STOCK_F) else []
 for _l in STOCK:
     if not _l.get("op_date"): _l["op"] = None  # OP without a date = unclear, leave it out
+_HO_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fyp_handover.json")
+HANDOVER = json.load(open(_HO_F, encoding="utf-8")) if os.path.exists(_HO_F) else {}
+for _l in STOCK:
+    if _l["id"] in HANDOVER: _l.update(HANDOVER[_l["id"]])
 LISTINGS = [l for l in LISTINGS if l["id"] == "FYP-1001"] + STOCK
 EXTRA_AREAS = {}
 for _l in STOCK:
@@ -78,7 +82,7 @@ S = {
    timeline="Timeline", t_now="Now", t_3m="Within 3 months", t_later="Later", pay="Cash or mortgage", cash="Cash", mortgage="Mortgage",
    notes="Anything else (optional)", sent="Thank you. WhatsApp is opening with your message. Mark Darsy will reply shortly.",
    results="{n} homes", none="No homes match yet. Send this search as a request and we will ask owners in the community.",
-   reset="Clear filters", por="Price on request", permit_pending="Permit pending", permit_ok="DLD permit", bed_s="beds", bath_s="baths", op_h="Original price", apartment="Apartment", size_s="sq ft total size", other_areas="Other areas", with_agent="Through Mark Darsy, BRN {brn}",
+   reset="Clear filters", por="Price on request", permit_pending="Permit pending", permit_ok="DLD permit", bed_s="beds", bath_s="baths", op_h="Original price", ho_h="Handover", ho_est="est.", onho_h="On handover", of_op="of original price", apartment="Apartment", size_s="sq ft total size", other_areas="Other areas", with_agent="Through Mark Darsy, BRN {brn}",
    sqft="sq ft BUA", plot_s="sq ft plot", ask_wa="Ask on WhatsApp", call="Call", ref="Ref", details="Details", photos_req="Photos on request",
    by="Listed by Mark Darsy, BRN {brn}", scan="Scan to verify the advertising permit.",
    similar="More in {c}", in_comm="Homes for sale in {c}", no_in_comm="No public listings in {c} right now. Owners here often sell privately: send a request.",
@@ -140,7 +144,7 @@ S = {
    timeline="التوقيت", t_now="الآن", t_3m="خلال 3 أشهر", t_later="لاحقاً", pay="نقداً أو تمويل", cash="نقداً", mortgage="تمويل عقاري",
    notes="ملاحظات أخرى (اختياري)", sent="شكراً لك. يفتح واتساب الآن برسالتك. سيرد مارك دارسي قريباً.",
    results="{n} منازل", none="لا توجد منازل مطابقة بعد. أرسل هذا البحث كطلب وسنسأل الملاك في المجتمع.",
-   reset="مسح الفلاتر", por="السعر عند الطلب", permit_pending="التصريح قيد الإصدار", permit_ok="تصريح الدائرة", bed_s="غرف", bath_s="حمامات", op_h="السعر الأصلي", apartment="شقة", size_s="قدم مربع المساحة الكاملة", other_areas="مناطق أخرى", with_agent="عبر مارك دارسي، رقم الوسيط {brn}",
+   reset="مسح الفلاتر", por="السعر عند الطلب", permit_pending="التصريح قيد الإصدار", permit_ok="تصريح الدائرة", bed_s="غرف", bath_s="حمامات", op_h="السعر الأصلي", ho_h="التسليم", ho_est="تقديري", onho_h="عند التسليم", of_op="من السعر الأصلي", apartment="شقة", size_s="قدم مربع المساحة الكاملة", other_areas="مناطق أخرى", with_agent="عبر مارك دارسي، رقم الوسيط {brn}",
    sqft="قدم² مبني", plot_s="قدم² أرض", ask_wa="اسأل عبر واتساب", call="اتصال", ref="المرجع", details="التفاصيل", photos_req="الصور عند الطلب",
    by="معروض من مارك دارسي، رقم الوسيط {brn}", scan="امسح الرمز للتحقق من تصريح الإعلان.",
    similar="المزيد في {c}", in_comm="منازل للبيع في {c}", no_in_comm="لا توجد إعلانات عامة في {c} الآن. كثير من الملاك هنا يبيعون بشكل خاص: أرسل طلباً.",
@@ -504,6 +508,19 @@ def op_line(lang, l, big=False):
     if not (l.get("op") and l.get("op_date")): return ""
     t = S[lang]
     return f'<div class="opl{" big" if big else ""}">{esc(t["op_h"])} <b dir="ltr">{aed(l["op"])}</b> <small>({esc(fdate(l["op_date"], lang))})</small></div>'
+def ho_label(l, lang):
+    ym = l["ho_ym"]
+    if "-Q" in ym:
+        y, q = ym.split("-Q"); return f"Q{q} {y}" if lang == "en" else f"الربع {q} {y}"
+    return fdate(ym + "-01", lang)
+def ho_line(lang, l, big=False):
+    if not l.get("ho_ym"): return ""
+    t = S[lang]
+    h = f'<div class="opl ho{" big" if big else ""}">{esc(t["ho_h"])} <b>{esc(ho_label(l, lang))}</b> <small>({esc(t["ho_est"])})</small></div>'
+    if l.get("pct"):
+        amt = f' · <b dir="ltr">{aed(l["op"] * l["pct"] / 100)}</b>' if l.get("op") else ""
+        h += f'<div class="opl ho{" big" if big else ""}">{esc(t["onho_h"])} <b>{l["pct"]}%</b> <small>{esc(t["of_op"])}</small>{amt}</div>'
+    return h
 def lmeta(t, l):
     apt = l["type"] == "Apartment"; m = []
     if l.get("beds"): m.append(f'{l["beds"]} {t["bed_s"]}')
@@ -518,7 +535,7 @@ def listing_card(lang, cur, l):
            else esc(t["photos_req"]))
     price = f'<div class="price">{aed(l["price"])}</div>' if show else f'<div class="price por">{esc(t["por"])}</div>'
     permit = (f'<div class="permit">✓ {esc(t["permit_ok"])}</div>' if has_permit(l) else f'<div class="permit p">{esc(t["permit_pending"])}</div>' if not show else "")
-    price += op_line(lang, l)
+    price += op_line(lang, l) + ho_line(lang, l)
     meta = lmeta(t, l)
     typ = tlabel(t, l["type"])
     dp = f' data-p="{l["price"]}"' if show else ""
@@ -611,7 +628,7 @@ def p_listing(lang, l):
     if l.get("bua"): facts.append((f'{l["bua"]:,}', t["size_s"] if apt else t["sqft"]))
     if l.get("plot") and not apt: facts.append((f'{l["plot"]:,}', t["plot_s"]))
     facts_h = '<div class="facts">' + "".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in facts) + "</div>"
-    price = (f'<div class="price" style="font-size:30px">{aed(l["price"])}</div>' if show else f'<div class="price por" style="font-size:20px">{esc(t["por"])}</div>') + op_line(lang, l, True)
+    price = (f'<div class="price" style="font-size:30px">{aed(l["price"])}</div>' if show else f'<div class="price por" style="font-size:20px">{esc(t["por"])}</div>') + op_line(lang, l, True) + ho_line(lang, l, True)
     permit = ""
     if l.get("permit_qr"): permit = f'<div style="display:flex;gap:12px;align-items:center;margin-top:12px"><img src="{rel(cur, "img/" + l["permit_qr"])}" alt="DLD advertising permit QR" width="76" height="76" style="background:#fff;padding:4px;border-radius:8px"><span class="sm">{esc(t["scan"])}</span></div>'
     elif l.get("permit"): permit = f'<p class="permit">✓ {esc(t["permit_ok"])}: {esc(l["permit"])}</p>'
