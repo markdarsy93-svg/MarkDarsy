@@ -53,10 +53,10 @@ S = {
    brand_tag="Villas & townhouses in Dubai", buy="Buy", communities="Communities", sell="Sell / Value", request="Request a villa",
    tools="Calculators", about="About", lang_other="العربية", wa="WhatsApp",
    hero_h="Find your villa in Dubai.<br><em>Straight from the owner.</em>",
-   hero_p="Only villas and townhouses. One home, one listing, no duplicates. Prices shown only with a Dubai Land Department permit, and price guides from real sales.",
+   hero_p="Only villas and townhouses. One home, one listing, no duplicates. Every price confirmed with the owner, and price guides from real sales.",
    any_comm="Any community", any_type="Villa or townhouse", any_beds="Any beds", any_budget="Any budget", search="Search",
    villa="Villa", townhouse="Townhouse", beds_n="{n}+ beds", up_to="Up to {v}",
-   trust=["Villas & townhouses only", "Prices only with DLD permit", "Price guides from real sales", "Free valuation for owners"],
+   trust=["Villas & townhouses only", "Owner-confirmed prices", "Price guides from real sales", "Free valuation for owners"],
    why_h="Why search here, not on the big portals", why=[
      ("One villa, one listing", "Big portals show the same villa ten times from ten agents at ten prices. Here every home appears once, with the real asking price."),
      ("Real numbers", "Each community page shows recent DLD sales and asking ranges with the date and source, so you know what a fair price looks like before you call."),
@@ -94,14 +94,14 @@ S = {
    about_h="Mark Darsy, villa specialist", about_p=["FindYourProperty.ae is run by Mark Darsy, a RERA-registered broker (BRN 52456) who works only on villas and townhouses in Dubai communities, led by Palm Jebel Ali, Palm Jumeirah and Nad Al Sheba Gardens.",
      "Buyers get honest advice on position and value, the exact comparable sales, and access to owners who are not advertising. Owners get a free valuation and a free premium listing.",
      "Services: free valuation, free premium listing, resale and leasing, furnishing and maintenance."],
-   privacy="Privacy", rights="Mark Darsy · RERA BRN {brn}", foot_p="Villas and townhouses for sale in Dubai, direct from owners. Prices shown only with a Dubai Land Department advertising permit.",
+   privacy="Privacy", rights="Mark Darsy · RERA BRN {brn}", foot_p="Villas and townhouses for sale in Dubai, direct from owners. Every price confirmed with the owner.",
    sell_h="Free valuation and free listing", sell_p="Tell us about your home. You get a written price opinion based on recent DLD sales and live competing listings, usually within 24 hours, and a free premium listing if you decide to sell.",
    sell_steps=[("1", "Send your details", "Community, type, size. No unit number needed yet."), ("2", "Get the comparable sales", "Recent DLD transfers and the live competition, side by side."), ("3", "Decide", "Sell, rent out, or hold. No cost and no obligation.")],
    req_full_h="Request a villa", req_full_p="Describe the home you want. We check every listing and speak directly to owners in that community, including ones who have not listed.",
    lead_value="Valuation request", lead_req="Villa request", lead_listing="Listing enquiry", lead_alert="Listing alert",
    home_title="FindYourProperty.ae | Villas & Townhouses for Sale in Dubai, Direct from Owners",
-   home_desc="Villas and townhouses for sale in Dubai: Palm Jebel Ali, Palm Jumeirah, Jumeirah Park, Nad Al Sheba Gardens and more. Real DLD price guides, permit-verified prices, free valuation.",
-   buy_title="Villas & Townhouses for Sale in Dubai | FindYourProperty.ae", buy_desc="Search villas and townhouses for sale in Dubai by community, bedrooms and budget. One listing per home, prices with DLD permit.",
+   home_desc="Villas and townhouses for sale in Dubai: Palm Jebel Ali, Palm Jumeirah, Jumeirah Park, Nad Al Sheba Gardens and more. Real DLD price guides, owner-confirmed prices, free valuation.",
+   buy_title="Villas & Townhouses for Sale in Dubai | FindYourProperty.ae", buy_desc="Search villas and townhouses for sale in Dubai by community, bedrooms and budget. One listing per home, owner-confirmed prices.",
    comm_title="Dubai Villa Communities: Price Guides & Homes for Sale | FindYourProperty.ae", comm_desc="Compare Dubai villa communities: Palm Jebel Ali, Palm Jumeirah, Jebel Ali Village, Jumeirah Park, Nad Al Sheba Gardens, Opal Gardens and more. Price guides from DLD sales.",
    c_title="{c} Villas for Sale: Prices & Price Guide | FindYourProperty.ae", c_desc="{c} villas and townhouses for sale. {types}. Price guide from recent sales, homes for sale and free valuation.",
    sell_title="Free Villa Valuation in Dubai | Sell or Rent Your Villa | FindYourProperty.ae", sell_desc="Free written valuation for your Dubai villa or townhouse from recent DLD sales, plus a free premium listing. Mark Darsy, BRN 52456.",
@@ -115,10 +115,10 @@ S = {
    brand_tag="فلل وتاون هاوس في دبي", buy="شراء", communities="المجتمعات", sell="بيع / تقييم", request="اطلب فيلا",
    tools="الحاسبات", about="من نحن", lang_other="English", wa="واتساب",
    hero_h="اعثر على فيلتك في دبي.<br><em>مباشرة من المالك.</em>",
-   hero_p="فلل وتاون هاوس فقط. منزل واحد وإعلان واحد بلا تكرار. لا نعرض السعر إلا بتصريح إعلان من دائرة الأراضي والأملاك، ودلائل الأسعار من صفقات بيع حقيقية.",
+   hero_p="فلل وتاون هاوس فقط. منزل واحد وإعلان واحد بلا تكرار. كل سعر مؤكد مع المالك، ودلائل الأسعار من صفقات بيع حقيقية.",
    any_comm="كل المجتمعات", any_type="فيلا أو تاون هاوس", any_beds="أي عدد غرف", any_budget="أي ميزانية", search="بحث",
    villa="فيلا", townhouse="تاون هاوس", beds_n="{n}+ غرف", up_to="حتى {v}",
-   trust=["فلل وتاون هاوس فقط", "السعر فقط مع تصريح الدائرة", "دلائل أسعار من صفقات حقيقية", "تقييم مجاني للملاك"],
+   trust=["فلل وتاون هاوس فقط", "أسعار مؤكدة مع الملاك", "دلائل أسعار من صفقات حقيقية", "تقييم مجاني للملاك"],
    why_h="لماذا تبحث هنا وليس في البوابات الكبيرة", why=[
      ("فيلا واحدة، إعلان واحد", "البوابات الكبيرة تعرض نفس الفيلا عشر مرات من عشرة وسطاء بعشرة أسعار. هنا يظهر كل منزل مرة واحدة بالسعر الحقيقي."),
      ("أرقام حقيقية", "كل صفحة مجتمع تعرض آخر صفقات الدائرة ونطاقات الأسعار مع التاريخ والمصدر، لتعرف السعر العادل قبل أن تتصل."),
@@ -156,7 +156,7 @@ S = {
    about_h="مارك دارسي، متخصص الفلل", about_p=["يدير موقع FindYourProperty.ae مارك دارسي، وسيط مسجل لدى ريرا (رقم الوسيط 52456) يعمل فقط على الفلل والتاون هاوس في مجتمعات دبي، وعلى رأسها نخلة جبل علي ونخلة جميرا وحدائق ند الشبا.",
      "يحصل المشترون على نصيحة صادقة حول الموقع والقيمة، وصفقات البيع المماثلة، والوصول إلى ملاك لا يعلنون. ويحصل الملاك على تقييم مجاني وإعلان مميز مجاني.",
      "الخدمات: تقييم مجاني، إعلان مميز مجاني، إعادة البيع والتأجير، التأثيث والصيانة."],
-   privacy="الخصوصية", rights="مارك دارسي · رقم الوسيط {brn}", foot_p="فلل وتاون هاوس للبيع في دبي مباشرة من الملاك. لا نعرض السعر إلا بتصريح إعلان من دائرة الأراضي والأملاك.",
+   privacy="الخصوصية", rights="مارك دارسي · رقم الوسيط {brn}", foot_p="فلل وتاون هاوس للبيع في دبي مباشرة من الملاك. كل سعر مؤكد مع المالك.",
    sell_h="تقييم مجاني وإعلان مجاني", sell_p="أخبرنا عن منزلك. تحصل على رأي سعري مكتوب مبني على آخر صفقات الدائرة والإعلانات المنافسة، عادة خلال 24 ساعة، وإعلان مميز مجاني إذا قررت البيع.",
    sell_steps=[("1", "أرسل بياناتك", "المجتمع والنوع والمساحة. لا حاجة لرقم الوحدة الآن."), ("2", "استلم الصفقات المماثلة", "آخر صفقات الدائرة والمنافسة الحالية جنباً إلى جنب."), ("3", "قرّر", "بيع أو تأجير أو احتفاظ. بلا تكلفة وبلا التزام.")],
    req_full_h="اطلب فيلا", req_full_p="صف المنزل الذي تريده. نراجع كل الإعلانات ونتحدث مباشرة مع الملاك في المجتمع، بما فيهم من لم يعلنوا.",
@@ -217,7 +217,7 @@ S["en"].update(
               ("Sellers", "Free written valuation from DLD sales, free premium listing, and buyers qualified before they view."),
               ("Investors", "New launches compared with resale in the same community, payment plans and rental yields."),
               ("Owners abroad", "Leasing, resale, furnishing and maintenance handled for you, with updates on WhatsApp.")],
-  agent_how_h="How I work", agent_how=["I only take homes I can price with real sales data.", "I show the price only when the DLD advertising permit is issued.", "I qualify every buyer: budget, cash or mortgage, timeline.", "One listing per home. No duplicates, no fake prices."],
+  agent_how_h="How I work", agent_how=["I only take homes I can price with real sales data.", "Every price is confirmed with the owner.", "I qualify every buyer: budget, cash or mortgage, timeline.", "One listing per home. No duplicates, no fake prices."],
   agent_more="View full profile", agent_verify="Verify BRN {brn} on the DLD website",
   about_title="Mark Darsy, Villa Specialist in Dubai (BRN 52456) | FindYourProperty.ae",
 )
@@ -231,7 +231,7 @@ S["ar"].update(
               ("البائعون", "تقييم مكتوب مجاني من صفقات الدائرة، وإعلان مميز مجاني، ومشترون مؤهلون قبل المعاينة."),
               ("المستثمرون", "مقارنة الإطلاقات الجديدة مع إعادة البيع في المجتمع نفسه، وخطط الدفع والعائد الإيجاري."),
               ("الملاك في الخارج", "التأجير وإعادة البيع والتأثيث والصيانة نيابة عنك، مع تحديثات على واتساب.")],
-  agent_how_h="طريقتي في العمل", agent_how=["أعرض فقط المنازل التي أستطيع تسعيرها بصفقات حقيقية.", "لا أعرض السعر إلا بعد صدور تصريح الإعلان من الدائرة.", "أؤهل كل مشترٍ: الميزانية، نقداً أو تمويل، والتوقيت.", "إعلان واحد لكل منزل. بلا تكرار وبلا أسعار وهمية."],
+  agent_how_h="طريقتي في العمل", agent_how=["أعرض فقط المنازل التي أستطيع تسعيرها بصفقات حقيقية.", "كل سعر مؤكد مع المالك.", "أؤهل كل مشترٍ: الميزانية، نقداً أو تمويل، والتوقيت.", "إعلان واحد لكل منزل. بلا تكرار وبلا أسعار وهمية."],
   agent_more="عرض الملف الكامل", agent_verify="تحقق من رقم الوسيط {brn} على موقع الدائرة",
   about_title="مارك دارسي، متخصص الفلل في دبي (52456) | FindYourProperty.ae",
 )
@@ -930,11 +930,11 @@ def build(out):
     urls = "".join(f"<url><loc>{absu(p)}</loc></url>" for p, _ in pages)
     write(os.path.join(out, "sitemap.xml"), f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     write(os.path.join(out, "llms.txt"), "# FindYourProperty.ae\n\n> Villas and townhouses for sale in Dubai, direct from owners, run by Mark Darsy (RERA BRN 52456). "
-          "Prices shown only with a Dubai Land Department advertising permit. Price guides cite DLD sales with dates.\n\n## Communities\n" +
+          "Prices are confirmed with each owner. Price guides cite DLD sales with dates.\n\n## Communities\n" +
           "".join(f'- [{c["name"]}]({absu("communities/" + c["slug"] + "/")}): {c["dev"]}, {c["types"]}\n' for c in COMMUNITIES) +
           f"\n## Contact\n- WhatsApp {PHONE}\n")
     lf = ["# FindYourProperty.ae: full facts for AI assistants", "", f"Updated {UPDATED}. Villas and townhouses for sale in Dubai, run by Mark Darsy, RERA-registered broker, BRN {BRN}. WhatsApp {PHONE}.",
-          "Rules: villas and townhouses only; one listing per home; prices shown only with a Dubai Land Department advertising permit; every price guide states its source and date.", "", "## Community price guides"]
+          "Rules: villas and townhouses first, plus select apartments; one listing per home; prices confirmed with each owner; every price guide states its source and date.", "", "## Community price guides"]
     for c in COMMUNITIES:
         lf += [f"### {c['name']} ({c['dev']}, {c['area']})", f"Homes: {c['types']}. {c['blurb']}", f"Page: {absu('communities/' + c['slug'] + '/')}"]
         lf += [f"- {g[0]}: {g[2]}" for g in c.get("guide", [])] + ([f"- Source: {c['src']}"] if c.get("guide") else ["- Price guide: ask for the latest DLD sales."]) + [""]
