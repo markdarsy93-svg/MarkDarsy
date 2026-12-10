@@ -116,3 +116,25 @@
       t.push('','Please also compare layout, asking price, outstanding developer balance, instalment dates and transfer requirements.');openWA(t.join('\n'))});
   }
 })();
+
+/* Google Ads click id: keep gclid for 90 days, add it to WhatsApp messages as a reference
+   so a qualified buyer can be uploaded back to Google Ads as an offline conversion. */
+(function(){
+  var K='md_gclid',now=Date.now(),id=null;
+  try{
+    var q=new URLSearchParams(location.search),g=q.get('gclid')||q.get('gbraid')||q.get('wbraid');
+    if(g){localStorage.setItem(K,JSON.stringify({id:g,t:now}))}
+    var s=JSON.parse(localStorage.getItem(K)||'null');
+    if(s&&now-s.t<90*864e5)id=s.id;
+  }catch(e){}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a)return;
+    if(typeof gtag==='function')gtag('event','whatsapp_click',{link_url:a.href,page_path:location.pathname,gclid:id||''});
+    if(!id)return;
+    var h=a.href,i=h.indexOf('text='),t='';
+    if(i>-1){t=decodeURIComponent(h.slice(i+5).split('&')[0].replace(/\+/g,' '));h=h.slice(0,i-1)}
+    if(t.indexOf('Ref: '+id)>-1)return;
+    t=t+(t?'\n\n':'')+'Ref: '+id;
+    a.href=h+(h.indexOf('?')>-1?'&':'?')+'text='+encodeURIComponent(t);
+  },true);
+})();
