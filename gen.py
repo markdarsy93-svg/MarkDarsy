@@ -8,7 +8,7 @@ OUT = os.path.join(os.path.dirname(__file__), "site")
 PHONE = "+971 58 541 4999"
 TEL = "+971585414999"
 WA = "https://wa.me/971585414999"
-VER = "24"
+VER = "25"
 ADDRESS = "Regalia Tower, 1st Floor, Business Bay, Dubai, UAE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Regalia+Tower+Business+Bay+Dubai"
 
@@ -195,7 +195,35 @@ def page(path, title, desc, ogimg, body, home=False, extra="", faq=None, ld=None
         body = body.replace("<!--FAQ-->", fh) if "<!--FAQ-->" in body else body + fh
     return head(path, title, desc, ogimg, home, graph) + "\n" + header(path, home) + body + footer(extra)
 
+def _wa_rows(html):
+    """Pre-filled WhatsApp button on every row of a price/listing table (Mark 10 Dec)."""
+    import re as _re
+    from urllib.parse import quote as _q
+    def strip(x): return _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", x)).replace("&amp;", "&").strip()
+    def one(m):
+        t = m.group(0)
+        head = _re.search(r"<thead>(.*?)</thead>", t, _re.S)
+        if not head or "wa-row" in t or not _re.search(r"[Pp]rice|[Aa]sking", head.group(1)): return t
+        heads = [strip(x) for x in _re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), _re.S)]
+        t = t.replace("</tr></thead>", '<th class="wa-th"><span class="sr">WhatsApp</span></th></tr></thead>', 1)
+        def row(r):
+            cells = [strip(c) for c in _re.findall(r"<td[^>]*>(.*?)</td>", r.group(1), _re.S)]
+            if not any(cells): return r.group(0)
+            parts = []
+            for i, c in enumerate(cells):
+                h = heads[i] if i < len(heads) else ""
+                if not c or c in ("–", "-", "To confirm") or _re.search(r"sq ft|Listings|Change|What it means", h) and "Area" not in h: continue
+                parts.append(c if i == 0 or not h else f"{h.lower()} {c}")
+            msg = "Hi Mark, I saw this on your site: " + ", ".join(parts[:5]) + ". Please send me the current options."
+            return r.group(0)[:-5] + f'<td class="wa-cell"><a class="wa-row" href="{WA}?text={_q(msg)}" aria-label="WhatsApp Mark about this row">WhatsApp</a></td></tr>'
+        body = _re.search(r"<tbody[^>]*>(.*?)</tbody>", t, _re.S)
+        if not body: return t
+        nb = _re.sub(r"<tr>(.*?)</tr>", row, body.group(1), flags=_re.S)
+        return t.replace(body.group(1), nb, 1)
+    return _re.sub(r"<table(?![^>]*\bcmp\b)[^>]*>.*?</table>", one, html, flags=_re.S)
+
 def write(route, content):
+    content = _wa_rows(content)
     d = OUT if route == "/" else os.path.join(OUT, route.strip("/"))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
@@ -539,7 +567,7 @@ def beach():
  ])}
 </div></section>
 <!--FAQ-->
-{continue_links([("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan"), ("/palm-jebel-ali-position-guide", "Compare frond and position"), ("/coral-collection-resale", "Explore Coral Villas"), ("/palm-jebel-ali-resale-guide", "Understand the resale process")])}
+{continue_links([("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan"), ("/palm-jebel-ali-position-guide", "Compare frond and position"), ("/coral-collection-resale", "Explore Coral Villas"), ("/palm-jebel-ali-beach-vs-coral-resale-prices", "Beach vs Coral sold prices")])}
 {cta_band("Compare the strongest Beach Villa opportunities.", "Share your budget, preferred position and timing. You receive a focused shortlist — not a generic property list.", "Hello Mark, please send me a private shortlist of Palm Jebel Ali Beach Collection resale villas with current pricing and payment positions.")}
 '''
     return page("/beach-collection-resale", "Palm Jebel Ali Beach Villas Resale | Mark Darsy",
@@ -583,7 +611,7 @@ def coral():
  ])}
 </div></section>
 <!--FAQ-->
-{continue_links([("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan"), ("/palm-jebel-ali-position-guide", "Evaluate plot and position"), ("/beach-collection-resale", "Compare Beach Villas"), ("/palm-jebel-ali-resale-guide", "Review the resale process")])}
+{continue_links([("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan"), ("/palm-jebel-ali-position-guide", "Evaluate plot and position"), ("/beach-collection-resale", "Compare Beach Villas"), ("/palm-jebel-ali-beach-vs-coral-resale-prices", "Beach vs Coral sold prices")])}
 {cta_band("Build a private Coral Villa comparison.", "A focused comparison of current opportunities based on position, documentation and payment obligations.", "Hello Mark, please send me the current Palm Jebel Ali Coral Collection resale opportunities and floor plans.")}
 '''
     return page("/coral-collection-resale", "Palm Jebel Ali Coral Villas Resale | Mark Darsy",
@@ -778,6 +806,152 @@ def sell():
                 "Confidential Palm Jebel Ali resale guidance for owners: document review, pricing context, property-specific positioning and coordinated transfer support.",
                 "palm-jebel-ali-frond-villas.webp", body, faq=faqs()["sell"], crumb="Sell your villa")
 
+
+# ---------------------------------------------------------------- CASH NEEDED CALCULATOR (Mark 10 Dec)
+PLANS = {  # official Nakheel payment plans (DHRE broker toolkit PDFs)
+    "launch2024": {"name": "Villa launch, Nov 2024 (handover Nov 2028)", "src": "Nakheel PJA price & payment plan (starting price AED 18.1M)",
+                   "steps": [("On booking", None, 20), ("Apr 2025", "2025-04", 5), ("Aug 2025", "2025-08", 5), ("Dec 2025", "2025-12", 10), ("Apr 2026", "2026-04", 5), ("Aug 2026", "2026-08", 5), ("Dec 2026", "2026-12", 10), ("Apr 2027", "2027-04", 5), ("Aug 2027", "2027-08", 10), ("Nov 2027", "2027-11", 5), ("Nov 2028 (handover)", "2028-11", 20)]},
+    "frondf2025": {"name": "Frond F Villa Collection, Oct 2025 (handover Jan 2030)", "src": "Nakheel Frond F price & payment plan",
+                   "steps": [("Down payment", "2026-09", 20), ("Feb 2027", "2027-02", 5), ("Jun 2027", "2027-06", 5), ("Oct 2027", "2027-10", 10), ("Feb 2028", "2028-02", 5), ("Jun 2028", "2028-06", 5), ("Oct 2028", "2028-10", 5), ("Feb 2029", "2029-02", 5), ("Jun 2029", "2029-06", 5), ("Oct 2029", "2029-10", 5), ("Jan 2030 (completion)", "2030-01", 30)]},
+}
+
+def cash_needed():
+    plans_js = json.dumps({k: {"name": v["name"], "steps": v["steps"]} for k, v in PLANS.items()})
+    body = f'''
+<section class="phero"><div class="wrap">
+ <div class="reveal"><span class="eyebrow">Palm Jebel Ali resale</span><h1>How much cash do you need today?</h1>
+  <p class="lead">On an off-plan resale you pay the seller what they have already paid Nakheel plus their premium, then take over the remaining instalments. Enter the villa's price and original price to see the cash needed at transfer and what is left to pay Nakheel, month by month.</p></div>
+</div></section>
+
+<section class="sec-cream" id="cash"><div class="wrap calc2">
+ <form class="form reveal" id="cash-form" onsubmit="return false">
+  {field("Resale price (AED)", '<input id="k-price" inputmode="numeric" placeholder="e.g. 23,000,000">')}
+  {field("Original price paid to Nakheel (AED)", '<input id="k-op" inputmode="numeric" value="18,100,000">')}
+  {field("Payment plan", '<select id="k-plan"><option value="launch2024">Villa launch, Nov 2024</option><option value="frondf2025">Frond F, Oct 2025</option><option value="custom">Other: I know the % paid</option></select>')}
+  {field("Paid to Nakheel so far (%)", '<input id="k-paid" inputmode="decimal">')}
+  {field("DLD fee you pay", '<select id="k-dld"><option value="4">4%, buyer pays all</option><option value="2">2%, buyer share only</option></select>')}
+  {field("Brokerage (%)", '<input id="k-brk" inputmode="decimal" value="2">')}
+  {field("Other costs, e.g. Nakheel transfer fee (AED)", '<input id="k-oth" inputmode="numeric" value="0">', True)}
+  <p class="small full">The original price starts at Nakheel's published launch price, AED 18.1M. Replace it with the villa's own figure from Property Monitor or the seller's SPA. "Paid so far" follows Nakheel's published plan up to today. The seller's statement of account is the final word.</p>
+ </form>
+ <div class="reveal cash-out" aria-live="polite">
+  <p class="eyebrow">Cash needed at transfer</p><p class="cash-big" id="r-total">Enter a resale price</p>
+  <dl><div><dt>Seller has paid Nakheel</dt><dd id="r-paid"></dd></div><div><dt>Seller's premium (price minus original)</dt><dd id="r-prem"></dd></div><div><dt>DLD transfer fee</dt><dd id="r-dld"></dd></div><div><dt>Brokerage + 5% VAT</dt><dd id="r-brk"></dd></div><div><dt>Title allowance</dt><dd id="r-title"></dd></div><div><dt>Other costs</dt><dd id="r-oth"></dd></div></dl>
+  <p class="eyebrow" style="margin-top:22px">Still to pay Nakheel</p><p class="cash-mid" id="r-left"></p>
+  <ol class="cash-steps" id="r-steps"></ol>
+  <a class="btn btn-gold" id="r-wa" href="{wa("Hello Mark, please send me the full cash-required sheet for a Palm Jebel Ali resale villa.")}" target="_blank" rel="noopener" style="width:100%;margin-top:18px">Send me this sheet on WhatsApp</a>
+  <p class="small" style="margin-top:10px">Estimate only. DLD states the 4% transfer fee is split 2% seller and 2% buyer unless agreed otherwise. Mortgage, NOC and legal costs are excluded unless you enter them.</p>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Nakheel payment plans</span><h2>The two published villa plans.</h2></div>
+ <div class="grid2 reveal">{"".join(f'<div><h3>{esc(v["name"])}</h3><div class="table-wrap"><table class="plan"><thead><tr><th>Instalment</th><th>Share</th></tr></thead><tbody>' + "".join(f"<tr><td>{esc(n)}</td><td>{pc}%</td></tr>" for n, _, pc in v["steps"]) + f'</tbody></table></div><p class="small">Source: {esc(v["src"])}, DHRE broker toolkit.</p></div>' for v in PLANS.values())}</div>
+</div></section>
+<!--FAQ-->
+{continue_links([("/dubai-property-atlas", "See current resale villas"), ("/palm-jebel-ali-resale-guide", "Read the resale guide")])}
+<script>
+(function(){{var P={plans_js};var $=function(i){{return document.getElementById(i)}};
+function n(id){{return parseFloat(($(id).value||'').replace(/[^0-9.]/g,''))||0}}
+function aed(v){{return 'AED '+Math.round(v).toLocaleString('en-US')}}
+function ym(d){{return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}}
+var today=ym(new Date()),userPaid=false;
+function planPaid(k){{var p=P[k];if(!p)return null;var t=0;p.steps.forEach(function(s){{if(!s[1]||s[1]<=today)t+=s[2]}});return t}}
+function run(){{var k=$('k-plan').value,pp=planPaid(k);if(pp!==null&&!userPaid)$('k-paid').value=pp;
+ var price=n('k-price'),op=n('k-op'),paid=Math.min(n('k-paid'),100),dl=price*(+$('k-dld').value)/100,b=price*n('k-brk')/100,bv=b*1.05,oth=n('k-oth'),title=price?520:0;
+ var paidAmt=op*paid/100,prem=price-op,toSeller=paidAmt+prem,tot=toSeller+dl+bv+title+oth,left=op-paidAmt;
+ $('r-paid').textContent=op?aed(paidAmt)+' ('+paid+'%)':'';$('r-prem').textContent=price&&op?aed(prem):'';$('r-dld').textContent=price?aed(dl):'';$('r-brk').textContent=price?aed(bv):'';$('r-title').textContent=price?aed(title):'';$('r-oth').textContent=aed(oth);
+ $('r-total').textContent=price&&op?aed(tot):'Enter a resale price';$('r-left').textContent=op?aed(left):'';
+ var ol=$('r-steps');ol.innerHTML='';
+ if(P[k]&&op){{P[k].steps.forEach(function(s){{if(s[1]&&s[1]>today){{var li=document.createElement('li');li.textContent=s[0]+': '+aed(op*s[2]/100)+' ('+s[2]+'%)';ol.appendChild(li)}}}})}}
+ var msg='Hello Mark, please send me the full cash-required sheet for a Palm Jebel Ali resale: price '+(price?aed(price):'tbc')+', original price '+(op?aed(op):'tbc')+', paid '+paid+'%. My estimate: '+(price&&op?aed(tot):'tbc')+' at transfer.';
+ $('r-wa').href='{WA}?text='+encodeURIComponent(msg);}}
+$('k-paid').addEventListener('input',function(){{userPaid=true}});$('k-plan').addEventListener('change',function(){{userPaid=$('k-plan').value==='custom'}});
+document.querySelectorAll('#cash-form input,#cash-form select').forEach(function(x){{x.addEventListener('input',run);x.addEventListener('change',run)}});run();}})();
+</script>
+'''
+    faq = [
+        ("How much cash do I need to buy a Palm Jebel Ali villa on resale?", "The seller's paid amount plus their premium, plus the DLD transfer fee, brokerage with VAT and small title costs. On a villa with an original price of AED 18.1M on the Nov 2024 plan, the plan has called 60% by December 2026, so the seller has paid about AED 10.86M before any premium."),
+        ("What is the Palm Jebel Ali payment plan?", "Nakheel's Nov 2024 villa plan is 20% on booking, then 5–10% instalments to November 2027, and 20% on handover in November 2028. The Frond F plan (Oct 2025) is 20% down, instalments to October 2029 and 30% on completion in January 2030."),
+        ("Do I take over the remaining instalments?", "Yes. After transfer, the remaining instalments to Nakheel are yours, on the same dates as the seller's plan. Ask for the seller's statement of account to confirm the exact figures."),
+    ]
+    return page("/palm-jebel-ali-resale-cash-calculator", "Palm Jebel Ali Resale: Cash Needed Calculator | Mark Darsy",
+                "Work out the cash needed to buy a Palm Jebel Ali villa on resale: seller's paid amount, premium, 4% DLD, brokerage and the remaining Nakheel instalments by date.",
+                "pja-beach-villas-evening.webp", body, faq=faq, crumb="Cash needed calculator")
+
+# ---------------------------------------------------------------- BEACH VS CORAL (DLD resales via Property Monitor)
+def beach_vs_coral():
+    from statistics import median as _med
+    import datetime
+    R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "pja_resales_pm.json")))
+    rows = R["rows"]
+    yr = "2025-12-04"
+    G = [("Beach", "Beach Collection"), ("Coral", "Coral Collection"), ("Frond", "Villas recorded by frond (A–F, K, L)")]
+    def mm(v): return f"AED {v/1e6:.2f}M"
+    def psf(r): return r["p"] / r["bua"]
+    summ = ""
+    for k, name in G:
+        x = [r for r in rows if r["g"] == k]; l = [r for r in x if r["d"] >= yr]
+        summ += (f'<tr><td><b>{name}</b></td><td>{len(x)}</td><td>{len(l)}</td><td>{mm(_med([r["p"] for r in x]))}</td>'
+                 f'<td>{mm(min(r["p"] for r in x))}–{mm(max(r["p"] for r in x))}</td><td>AED {round(_med([psf(r) for r in x])):,}</td>'
+                 f'<td>{"AED " + format(round(_med([psf(r) for r in l])), ",") if l else "–"}</td></tr>')
+    beds = ""
+    for k, name in G[:2]:
+        for b in sorted({r["b"] for r in rows if r["g"] == k}):
+            x = [r for r in rows if r["g"] == k and r["b"] == b]
+            beds += (f'<tr><td><b>{name}, {b} bedrooms</b></td><td>{len(x)}</td><td>{round(_med([r["bua"] for r in x])):,} sq ft</td>'
+                     f'<td>{mm(_med([r["p"] for r in x]))}</td><td>{mm(min(r["p"] for r in x))}–{mm(max(r["p"] for r in x))}</td><td>AED {round(_med([psf(r) for r in x])):,}</td></tr>')
+    def recent(k, n=8):
+        out = ""
+        for r in [r for r in rows if r["g"] == k][:n]:
+            dd = datetime.date.fromisoformat(r["d"]).strftime("%d %b %Y")
+            out += f'<tr><td>Frond {r["f"]}, {r["b"]} bedrooms</td><td>{dd}</td><td>{r["bua"]:,}</td><td>{r["plot"]:,}</td><td>{mm(r["p"])}</td><td>AED {round(psf(r)):,}</td></tr>'
+        return out
+    th_recent = "<thead><tr><th>Villa</th><th>Registered</th><th>BUA sq ft</th><th>Plot sq ft</th><th>Sold price</th><th>AED / sq ft</th></tr></thead>"
+    bx = [r for r in rows if r["g"] == "Beach"]; cx = [r for r in rows if r["g"] == "Coral"]
+    b7 = [r for r in bx if r["b"] == 7]; c7 = [r for r in cx if r["b"] == 7]
+    bpsf = round(_med([psf(r) for r in bx])); cpsf = round(_med([psf(r) for r in cx]))
+    body = f'''
+<section class="phero"><div class="wrap">
+ <div class="reveal"><span class="eyebrow">Palm Jebel Ali · DLD resales</span><h1>Beach vs Coral: resale prices 2026.</h1>
+  <p class="lead">What owners actually sold for, not what portals ask. Every figure below comes from {len(rows)} villa resales registered with the Dubai Land Department between 4 December 2024 and 3 December 2026, read from Property Monitor. Coral villas are larger, so they sell higher in total and per square foot.</p>
+  <div class="btns"><a class="btn btn-gold" href="{wa("Hello Mark, please send me the latest Palm Jebel Ali Beach and Coral resale prices and what is available now.")}" target="_blank" rel="noopener">Get this month's sales on WhatsApp</a><a class="btn btn-line" href="/palm-jebel-ali-resale-cash-calculator">Work out the cash needed</a></div></div>
+</div></section>
+
+<section class="sec-cream"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Two years of registered sales</span><h2>Beach and Coral side by side.</h2>
+ <p class="lead">Median Beach Collection resale: {mm(_med([r["p"] for r in bx]))} (AED {bpsf:,} per sq ft of built-up area). Median Coral Collection resale: {mm(_med([r["p"] for r in cx]))} (AED {cpsf:,} per sq ft). Seven-bedroom villas: Beach median {mm(_med([r["p"] for r in b7]))} from {len(b7)} sales, Coral median {mm(_med([r["p"] for r in c7]))} from {len(c7)} sales.</p></div>
+ <div class="table-wrap reveal"><table><thead><tr><th>Collection (as recorded)</th><th>Resales, 2 years</th><th>Last 12 months</th><th>Median sold</th><th>Lowest–highest</th><th>Median AED / sq ft</th><th>AED / sq ft, last 12 months</th></tr></thead><tbody>{summ}</tbody></table></div>
+ <p class="note">Some transactions on the newer fronds are registered under the frond name rather than a collection, so they are shown as their own row instead of being guessed into Beach or Coral.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">By bedrooms</span><h2>Price by size within each collection.</h2></div>
+ <div class="table-wrap reveal"><table><thead><tr><th>Type</th><th>Resales</th><th>Median BUA</th><th>Median sold</th><th>Lowest–highest</th><th>Median AED / sq ft</th></tr></thead><tbody>{beds}</tbody></table></div>
+ <p class="note">Where a row has one or two sales, treat it as a single data point, not a market price.</p>
+</div></section>
+
+<section class="sec-cream"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Latest registered resales</span><h2>Most recent Beach Collection sales.</h2></div>
+ <div class="table-wrap reveal"><table>{th_recent}<tbody>{recent("Beach")}</tbody></table></div>
+ <div class="sec-head reveal" style="margin-top:48px"><h2>Most recent Coral Collection sales.</h2></div>
+ <div class="table-wrap reveal"><table>{th_recent}<tbody>{recent("Coral")}</tbody></table></div>
+ <p class="note">Source: {esc(R["source"])}. Unit numbers are not shown. Prices are registered sale prices; a resale price on an off-plan villa includes what the seller had already paid the developer plus their premium.</p>
+</div></section>
+{continue_links([("/palm-jebel-ali-resale-cash-calculator", "Cash needed calculator"), ("/beach-collection-resale", "Explore Beach Villas"), ("/coral-collection-resale", "Explore Coral Villas"), ("/palm-jebel-ali-villa-prices", "Current asking prices")])}
+'''
+    faq = [
+        ("Are Coral Collection villas more expensive than Beach Collection villas on Palm Jebel Ali?",
+         f"Yes, in registered resales. Over the two years to 3 December 2026 the median Coral Collection resale was {mm(_med([r['p'] for r in cx]))} against {mm(_med([r['p'] for r in bx]))} for the Beach Collection, and Coral sold at a median AED {cpsf:,} per sq ft against AED {bpsf:,} for Beach. Coral villas are mostly seven-bedroom designs of about 11,500–12,000 sq ft."),
+        ("How many Palm Jebel Ali villas have been resold?",
+         f"{len(rows)} villa resales (owner to owner) were registered with the Dubai Land Department between 4 December 2024 and 3 December 2026, {len([r for r in rows if r['d'] >= yr])} of them in the last 12 months (Property Monitor)."),
+        ("Are these asking prices or sold prices?",
+         "Sold prices: each figure is a transaction registered with the Dubai Land Department, read from Property Monitor. Current asking prices are on the villa prices page and are usually higher."),
+    ]
+    return page("/palm-jebel-ali-beach-vs-coral-resale-prices", "Palm Jebel Ali Beach vs Coral Resale Prices 2026 (DLD sales) | Mark Darsy",
+                f"Palm Jebel Ali Beach vs Coral Collection resale prices from {len(rows)} DLD-registered villa resales: median price, AED per sq ft, by bedrooms and latest sales.",
+                "pja-beach-villas-evening.webp", body, faq=faq, crumb="Beach vs Coral resale prices")
+
 # ---------------------------------------------------------------- GUIDE
 def guide():
     psf_note = f"AED {PSF_MIN:,}–{PSF_MAX:,}"
@@ -807,7 +981,7 @@ def guide():
   <div><b>40–80%</b><span>Typical seller payment positions to compare — the remaining balance follows the developer schedule</span></div>
  </div>
  <div class="g2 reveal">
-  <div><h3>How off-plan resale works</h3><p>On a resale of an under-construction villa, the seller has already paid part of the developer price. You pay the agreed seller price at transfer and take over the remaining instalments. Two villas with similar headline prices can require very different cash today — so the amount payable at transfer and the future developer obligations are compared separately.</p><a class="link" href="/dubai-property-atlas#estimator">Estimate purchase costs</a></div>
+  <div><h3>How off-plan resale works</h3><p>On a resale of an under-construction villa, the seller has already paid part of the developer price. You pay the agreed seller price at transfer and take over the remaining instalments. Two villas with similar headline prices can require very different cash today — so the amount payable at transfer and the future developer obligations are compared separately.</p><a class="link" href="/palm-jebel-ali-resale-cash-calculator">Work out the cash needed today</a></div>
   <div><h3>Two waterfront markets</h3><div class="table-wrap"><table>
    <thead><tr><th>Compare</th><th>Palm Jumeirah</th><th>Palm Jebel Ali</th></tr></thead>
    <tbody>
@@ -963,7 +1137,7 @@ def prices():
  <div class="table-wrap reveal"><table><thead><tr><th>Bedrooms</th><th>Listings</th><th>Asking range</th><th>Median price</th><th>Median AED/sq ft</th></tr></thead><tbody>{brows}</tbody></table></div>
  <div class="sec-head reveal mt"><span class="eyebrow">By frond</span><h2>Asking prices by frond.</h2></div>
  <div class="table-wrap reveal"><table><thead><tr><th>Frond</th><th>Listings</th><th>Asking range</th><th>Median AED/sq ft</th></tr></thead><tbody>{frows}</tbody></table></div>
- <p class="note">A frond median from a few listings is only indicative. Full frond profiles, construction stage and released designs: <a href="/palm-jebel-ali-fronds">Palm Jebel Ali frond by frond</a>. Every listed villa, grouped into mansions and beachfront villas: <a href="/palm-jebel-ali-beachfront-villas">beachfront villas and mansions for sale</a>.</p>
+ <p class="note">These are asking prices. For what villas actually sold for, see <a href="/palm-jebel-ali-beach-vs-coral-resale-prices">Beach vs Coral resale prices from DLD sales</a>. A frond median from a few listings is only indicative. Full frond profiles, construction stage and released designs: <a href="/palm-jebel-ali-fronds">Palm Jebel Ali frond by frond</a>. Every listed villa, grouped into mansions and beachfront villas: <a href="/palm-jebel-ali-beachfront-villas">beachfront villas and mansions for sale</a>.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -1726,9 +1900,11 @@ def toolkit():
                 "palm-jebel-ali-frond-villas.webp", body, faq=fq, crumb="Brochure & floor plans")
 
 PAGES = [  # route, name, summary (for llms.txt)
+    ("/palm-jebel-ali-resale-cash-calculator", "Resale cash-needed calculator", "Cash needed at transfer for a Palm Jebel Ali off-plan resale villa (seller paid amount, premium, DLD, brokerage) and the remaining Nakheel instalments by date, from Nakheel's published payment plans."),
     ("/", "Home", "Palm Jebel Ali resale villas with Mark Darsy: the shortlist service, featured villas, collections, construction progress and contact."),
     ("/dubai-property-atlas", "Villa listings (Property Atlas)", "Every Palm Jebel Ali resale villa currently presented, with frond, bedrooms, asking price, area, plot, orientation and a purchase cost estimator."),
     ("/palm-jebel-ali-frond-e-beach-villa", "Featured listing: Frond E beach villa, AED 19,699,000", "Palm Jebel Ali Frond E Beach Collection villa (Crystal Springs, 5 bedrooms + family room, 8,465 sq ft BUA, 7,563 sq ft plot), off-plan resale with 45% paid on the Nakheel plan, asking AED 19,699,000, below the original Nakheel price. Contact Mark Darsy on WhatsApp +971 58 541 4999."),
+    ("/palm-jebel-ali-beach-vs-coral-resale-prices", "Beach vs Coral resale prices", "Registered (DLD) Palm Jebel Ali villa resale prices, Beach vs Coral Collection: median price, AED per sq ft, by bedrooms and latest sales, from Property Monitor."),
     ("/palm-jebel-ali-villa-prices", "Villa prices", "Current Palm Jebel Ali resale asking prices by bedrooms, frond and price per square foot, with method notes."),
     ("/palm-jebel-ali-fronds", "Fronds A–P", "Frond-by-frond study: construction stage, resale asking prices, median price per sq ft and released designs for the twelve villa fronds."),
     ("/palm-jebel-ali-master-plan", "Master plan", "The Palm Jebel Ali master plan explained: spine, twelve villa fronds, villa counts, construction status by frond group, location and drive times."),
@@ -1834,7 +2010,7 @@ def frond_e():
                 "Five-bedroom + family room Beach Collection villa on Palm Jebel Ali Frond E: Crystal Springs design, 8,465 sq ft BUA, 7,563 sq ft plot, 45% paid on the Nakheel plan. AED 19,699,000.",
                 "pja-frond-e-crystal-springs-exterior-evening.webp", body, crumb="Frond E beach villa", parent=("/dubai-property-atlas", "Property Atlas"))
 
-ROUTES = ["/", "/dubai-property-atlas", "/palm-jebel-ali-fronds", "/beach-collection-resale", "/coral-collection-resale",
+ROUTES = ["/", "/dubai-property-atlas", "/palm-jebel-ali-resale-cash-calculator", "/palm-jebel-ali-beach-vs-coral-resale-prices", "/palm-jebel-ali-fronds", "/beach-collection-resale", "/coral-collection-resale",
           "/palm-jebel-ali-villa-prices", "/palm-jebel-ali-position-guide", "/sell-your-palm-jebel-ali-villa", "/palm-jebel-ali-resale-guide",
           "/about-mark-darsy", "/privacy", "/palm-jebel-ali-master-plan",
           "/palm-jebel-ali-beachfront-villas", "/palm-jebel-ali-vs-palm-jumeirah", "/dubai-prime-villa-market-report", "/nakheel-palm-jebel-ali", "/palm-jebel-ali-construction-update", "/palm-jebel-ali-brochure-floor-plans",
@@ -1847,7 +2023,7 @@ if __name__ == "__main__":
     write("/", home()); write("/beach-collection-resale", beach()); write("/coral-collection-resale", coral())
     write("/dubai-property-atlas", atlas()); write("/palm-jebel-ali-fronds", fronds()); write("/palm-jebel-ali-position-guide", position())
     write("/sell-your-palm-jebel-ali-villa", sell()); write("/palm-jebel-ali-resale-guide", guide()); write("/privacy", privacy())
-    write("/palm-jebel-ali-villa-prices", prices()); write("/about-mark-darsy", about())
+    write("/palm-jebel-ali-villa-prices", prices()); write("/palm-jebel-ali-resale-cash-calculator", cash_needed()); write("/palm-jebel-ali-beach-vs-coral-resale-prices", beach_vs_coral()); write("/about-mark-darsy", about())
     write("/palm-jebel-ali-master-plan", master_plan()); write("/palm-jebel-ali-frond-e-beach-villa", frond_e())
     write("/palm-jebel-ali-beachfront-villas", beachfront()); write("/palm-jebel-ali-vs-palm-jumeirah", vs_jumeirah()); write("/dubai-prime-villa-market-report", market_report()); write("/nakheel-palm-jebel-ali", nakheel_pja()); write("/palm-jebel-ali-construction-update", construction()); write(KIT, toolkit())
     for f in FRONDS_ALL: write(f"/palm-jebel-ali-fronds/frond-{f.lower()}", frond_page(f))

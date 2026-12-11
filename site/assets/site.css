@@ -440,3 +440,17 @@ table.sortable th::after{content:" ↕";opacity:.35;font-size:10px}
 .strip .ph video{aspect-ratio:3/4}
 .sec-bgv{position:relative;overflow:hidden;isolation:isolate}
 .sec-bgv>video.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none}
+/* Pre-filled WhatsApp on table rows */
+.wa-cell{text-align:right;white-space:nowrap}.wa-row{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:#1f8f55;color:#fff!important;font-size:.78rem;font-weight:600;text-decoration:none}.wa-row:hover{background:#18784a}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.wa-row{font-size:0;width:38px;height:38px;padding:0;justify-content:center}.wa-row:before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z'/%3E%3C/svg%3E") center/contain no-repeat}}
+/* Cash-needed calculator */
+.calc2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start}
+.cash-out{background:#1f1d1a;color:#f6f1e7;border-radius:18px;padding:28px;position:sticky;top:90px}
+.cash-out .eyebrow{color:#cdb48a}.cash-big{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:6px 0 16px;font-variant-numeric:tabular-nums}
+.cash-mid{font-size:26px;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.cash-out dl{margin:0;display:grid;gap:8px}.cash-out dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff1f;padding-bottom:8px}
+.cash-out dt{color:#d6cfc2}.cash-out dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cash-steps{margin:0;padding-left:20px;color:#e7e0d3;font-size:15px;display:grid;gap:4px}
+.cash-out .small{color:#bdb5a7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:860px){.calc2,.grid2{grid-template-columns:1fr}.cash-out{position:static}}
