@@ -455,7 +455,7 @@ def page(lang, path, title, desc, body, schema=None, alt=True, active=""):
     css = CSS.replace("FONTS/", rel(path, "fonts/"))
     foot_comm = "".join(f'<li><a href="{rel(path, url(lang, "communities/" + c["slug"] + "/"))}">{esc(c["name"] if lang == "en" else c["ar"])}</a></li>' for c in COMMUNITIES[:6])
     return f"""<!doctype html>
-<html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{absu(path)}">{hreflang}
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{absu(path)}"><meta property="og:site_name" content="FindYourProperty.ae"><meta property="og:image" content="{absu(OG_IMG)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="{"ar_AE" if lang == "ar" else "en_AE"}">
