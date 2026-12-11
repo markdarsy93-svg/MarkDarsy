@@ -339,6 +339,8 @@ def build(p, inline=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{esc(p["short"] + " Landing Preview") if inline else esc(p["title"])}</title>
 <meta name="description" content="{esc(p["desc"])}">
 <meta name="robots" content="{p.get("robots", "noindex, follow")}">{p.get("head_extra", "")}
@@ -433,7 +435,7 @@ def build(p, inline=False):
  <p><b style="color:#fff">Mark Darsy, Villa Specialist</b> · BRN {BRN} · <a href="tel:{TEL}">{PHONE}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p>
  {("<p class=\"permit\">" + permit + "</p>") if permit else ""}
  <p>Independent broker marketing. {name} is developed by its master developer; this page is not affiliated with or endorsed by the developer. Availability, prices, specifications, payment plans and handover dates must be verified against the selected property's documents before any decision. {esc(p["img_note"])}</p>
- <p>Your details are used only to answer your enquiry and are never sold. Reply STOP on WhatsApp at any time to opt out. <a href="{p.get("privacy", "https://palmjebelali-resale.com/privacy")}">Privacy</a></p>
+ <p>Your details are used only to answer your enquiry and are never sold. Reply STOP on WhatsApp at any time to opt out. <a href="{p.get("privacy", "https://palmjebelali-resale.com/privacy/")}">Privacy</a></p>
  <p>© 2026 Mark Darsy</p>
 </div></footer>
 <nav class="cbar" aria-label="Contact Mark"><a class="btn btn-line" href="tel:{TEL}">Call Mark</a><a class="btn btn-wa" href="{wa_buy}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></nav>
