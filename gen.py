@@ -8,7 +8,7 @@ OUT = os.path.join(os.path.dirname(__file__), "site")
 PHONE = "+971 58 541 4999"
 TEL = "+971585414999"
 WA = "https://wa.me/971585414999"
-VER = "25"
+VER = "26"
 ADDRESS = "Regalia Tower, 1st Floor, Business Bay, Dubai, UAE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Regalia+Tower+Business+Bay+Dubai"
 
@@ -24,6 +24,7 @@ OG = {  # image: (w,h)
     "pja-fronds-masterplan.webp": (2200, 1133),
     "mark-darsy-authentic-advisor-v2.webp": (941, 1255),
     "pja-frond-e-crystal-springs-exterior-evening.webp": (1600, 898),
+    "pja-frond-j-cyan-sky-beach-side.webp": (1400, 901),
 }
 
 NAV = [
@@ -624,11 +625,14 @@ def coral():
 FRONDS_LISTED = sorted({l[1] for l in LISTINGS})
 # Frond letters follow Nakheel's frond locator on palmjebelali.ae: A to H run up one side of the spine
 # from the trunk, I to P down the other. Positions are % of pja-fronds-lettered-map.webp (1200x410).
-FROND_XY = {"A": (86.7, 48.8), "B": (75.8, 39.0), "C": (85.0, 30.2), "D": (67.5, 24.6), "E": (73.3, 14.6), "F": (60.8, 12.0), "K": (15.0, 52.0), "L": (19.2, 65.1), "M": (24.2, 71.2), "N": (33.3, 73.4), "O": (44.6, 72.4), "P": (53.1, 76.8)}
+FROND_XY = {"A": (86.7, 48.8), "B": (75.8, 39.0), "C": (85.0, 30.2), "D": (67.5, 24.6), "E": (73.3, 14.6), "F": (60.8, 12.0), "J": (13.0, 40.5), "K": (15.0, 52.0), "L": (19.2, 65.1), "M": (24.2, 71.2), "N": (33.3, 73.4), "O": (44.6, 72.4), "P": (53.1, 76.8)}
 
-def frond_map(link=True):
+def frond_map(link=True, focus=None):
     pins = ""
     for f, (x, y) in FROND_XY.items():
+        if f == "J":  # new release, own page, no resale listings yet
+            pins += f'<a class="pin pin-new{" pin-focus" if focus == "J" else ""}" href="/palm-jebel-ali-fronds/frond-j" style="left:{x}%;top:{y}%" aria-label="Frond J: new Nakheel release" title="Frond J: new Nakheel release">J</a>'
+            continue
         n = sum(1 for l in LISTINGS if l[1] == f)
         lab = f"Frond {f}: {n} listed villa{'s' if n != 1 else ''}" if link else f"Frond {f}"
         badge = f'<i aria-hidden="true">{n}</i>' if link and n else ""
@@ -1219,6 +1223,7 @@ def redirect(to):
 
 # ---------------------------------------------------------------- FRONDS
 FRONDS_ALL = list("ABCDEF") + list("KLMNOP")
+FRONDS_NAV = list("ABCDEF") + ["J"] + list("KLMNOP")  # Frond J has its own release page (frond_j)
 LATEST_BEACH = ["Cyan Sky", "Cobalt", "Baia Luna", "Wave Crest", "Ocean Whisper", "Bluejay", "Blue Horizon", "Indigo Ocean", "Pacific Breeze", "Crystal Springs"]
 LAUNCH1_BEACH = ["Blue Horizon", "Provence", "Indigo Ocean", "Sapphire", "Acquamarina", "Tropical Mist", "Azure Blue", "Mediterranean"]
 
@@ -1239,6 +1244,9 @@ def fronds():
         kp = f in "KLMNOP"
         stage = "Internal &amp; external finishing" if kp else "Under construction"
         rng = f"AED {min(prices)/1e6:.1f}M–{max(prices)/1e6:.1f}M" if len(prices) > 1 else (f"AED {prices[0]/1e6:.1f}M" if prices else "–")
+        if f == "K":
+            rows += (f'<tr><td data-v="J"><a href="{FJ_ROUTE}"><b>Frond J</b></a></td><td data-v="3">New release (expression of interest)</td>'
+                     f'<td data-v="0">–</td><td data-v="{FJ_ADS[6][0]}">Launch adverts {m(FJ_ADS[6][0])}–{m(FJ_ADS[5][1])}</td><td data-v="0">–</td></tr>')
         rows += (f'<tr><td data-v="{f}"><a href="/palm-jebel-ali-fronds/frond-{f.lower()}"><b>Frond {f}</b></a></td><td data-v="{1 if kp else 2}">{stage}</td>'
                  f'<td data-v="{len(ls)}">{len(ls) or "–"}</td><td data-v="{min(prices) if prices else 0}">{rng}</td>'
                  f'<td data-v="{mpsf or 0}">{f"AED {mpsf:,}" if mpsf else "–"}</td></tr>')
@@ -1281,6 +1289,9 @@ def fronds():
  <p class="note">Asking prices are advertised figures, not valuations or achieved sales, and a frond median from a few listings is only indicative. Price per sq ft uses the advertised built-up area where stated. Nakheel states a phased handover of the first villas from late 2026 through 2027; confirm the delivery date in each villa's contract.</p>
 </div></section>
 
+<section style="padding-top:0"><div class="wrap"><div class="card reveal"><span class="eyebrow">New release</span><h3><a href="{FJ_ROUTE}" style="color:inherit">Frond J: 33 Beach Collection villas</a></h3>
+ <p>Nakheel's Frond J release: five designs, five and six bedrooms, with floor plans, masterplan plot numbers and advertised launch prices.</p><a class="link" href="{FJ_ROUTE}">Frond J guide</a></div></div></section>
+
 <section class="sec-cream"><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">How to read a frond</span><h2>The frond is the start, not the answer.</h2></div>
  <div class="g3">
@@ -1317,7 +1328,7 @@ def frond_page(f):
     i = FRONDS_ALL.index(f)
     near = [x for x in (FRONDS_ALL[i - 1] if i else None, FRONDS_ALL[i + 1] if i + 1 < len(FRONDS_ALL) else None) if x]
     near_links = " · ".join(f'<a href="/palm-jebel-ali-fronds/frond-{x.lower()}">Frond {x}</a>' for x in near)
-    others = "".join(f'<a href="/palm-jebel-ali-fronds/frond-{x.lower()}"{" aria-current=page" if x == f else ""}>{x}</a>' for x in FRONDS_ALL)
+    others = "".join(f'<a href="/palm-jebel-ali-fronds/frond-{x.lower()}"{" aria-current=page" if x == f else ""}>{x}</a>' for x in FRONDS_NAV)
     msg = f"Hello Mark, I am interested in a villa on Frond {f} at Palm Jebel Ali. Please send me current resale options with price, orientation and payment position."
     if ls:
         rng = m(min(prices)) + ("–" + m(max(prices)) if len(prices) > 1 else "")
@@ -1396,6 +1407,9 @@ def master_plan():
         ls, prices, mpsf = frond_stats(f)
         kp = f in "KLMNOP"
         info = (f"{len(ls)} advertised · from {m(min(prices))}" if ls else "Ask for off-market villas")
+        if f == "K":
+            cards += (f'<a class="card reveal" href="{FJ_ROUTE}" style="text-decoration:none;color:inherit">'
+                      f'<span class="frond-l">J</span><h3>Frond J</h3><p class="small">New Nakheel release<br>33 Beach Collection villas</p></a>')
         cards += (f'<a class="card reveal" href="/palm-jebel-ali-fronds/frond-{f.lower()}" style="text-decoration:none;color:inherit">'
                   f'<span class="frond-l">{f}</span><h3>Frond {f}</h3><p class="small">{"Internal &amp; external finishing" if kp else "Under construction"}<br>{info}</p></a>')
     fq = [
@@ -1915,6 +1929,7 @@ PAGES = [  # route, name, summary (for llms.txt)
     ("/dubai-prime-villa-market-report", "Prime villa market report (Q3 2026)", "Q3 2026 Dubai prime villa data: Palm Jumeirah villa price per sq ft, deals and yields vs registered Palm Jebel Ali villa sales, with market context and investor risks."),
     ("/nakheel-palm-jebel-ali", "Nakheel Palm Jebel Ali", "Nakheel as developer of Palm Jebel Ali: construction status, Beach and Coral releases, the August 2026 Frond F launch, and buying direct vs resale."),
     ("/palm-jebel-ali-construction-update", "Completion date & construction update", "When Palm Jebel Ali will be finished: Nakheel's phased handover guidance, construction stage by frond group, milestones and what it means for resale buyers."),
+    ("/palm-jebel-ali-fronds/frond-j", "Frond J (new Nakheel release)", "Frond J Beach Collection release: 33 villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper, Bluejay), 5–6 bedrooms, 7,724–8,558 sq ft built-up, 7,372–7,682 sq ft plots, floor plans and masterplan plot numbers, advertised launch prices (AED 26.0M–26.8M, Dec 2026) and what Nakheel has not yet published (payment plan, handover)."),
     ("/palm-jebel-ali-fronds/frond-a", "Frond pages (A–F, K–P)", "One page per villa frond, e.g. /palm-jebel-ali-fronds/frond-a to /frond-p: current resale asking prices, construction status, designs and buying guidance for that frond."),
     ("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan", "The developer's brochure, Beach and Coral floor plans, master plan, gallery and payment plan, explained for resale buyers, with a design index and the villa documents to check."),
     ("/beach-collection-resale", "Beach Collection", "Beach Collection design library with Nakheel brochure built-up and floor-by-floor areas, architects and resale guidance."),
@@ -2012,6 +2027,210 @@ def frond_e():
                 "Five-bedroom + family room Beach Collection villa on Palm Jebel Ali Frond E: Crystal Springs design, 8,465 sq ft BUA, 7,563 sq ft plot, 45% paid on the Nakheel plan. AED 19,699,000.",
                 "pja-frond-e-crystal-springs-exterior-evening.webp", body, crumb="Frond E beach villa", parent=("/dubai-property-atlas", "Property Atlas"))
 
+# ---------------------------------------------------------------- FROND J (new Nakheel Beach Collection release, Dec 2026)
+FJ_ROUTE = "/palm-jebel-ali-fronds/frond-j"
+FJ_CHECKED, FJ_CHECKED_TXT = "2026-12-13", "13 December 2026"
+FJ_SRC = {
+    "brochure": "https://dubaiholding.box.com/s/4yz59rpf6qstmgqxhazazlsc8ex2a4ca",
+    "plans": "https://dubaiholding.box.com/s/615zfq9tj25p9my7lq3gd9ojrq6btlu4",
+    "page": "https://www.palmjebelali.ae/beach-villas/beach-villas-frond-j",
+    "eoi": "https://www.palmjebelali.ae/eoi/palm-jebel-ali-frond-j",
+}
+# name, Nakheel villa type, bedrooms, layout, architect,
+# (GF, GF terrace/porch, FF, FF terraces, SF, SF terraces, covered garage, total BUA) sq ft, plot range sq ft, plot numbers on the Frond J masterplan
+# Source: Nakheel "Palm Jebel Ali - Frond J - The Beach Collection" floor plans (PDF dated 25 Nov 2026) and brochure (11 Dec 2026)
+FJ_DESIGNS = [
+    ("Cyan Sky", "I", 6, "6 bedrooms, family room, show garage, roof lounge and terrace", "NAGA Architects",
+     (2285.82, 0, 2750.07, 334.97, 1405.87, 475.98, 471.03, 7723.75), (7383.06, 7682.19), [3, 6, 13, 16, 19, 22, 29, 32]),
+    ("Baia Luna", "M", 5, "5 bedrooms, family room, show garage, roof lounge and terrace", "WATG Architects",
+     (2413.91, 98.06, 2794.31, 240.79, 1374.77, 734.85, 540.57, 8197.26), (7372.30, 7620.30), [1, 8, 15, 18, 25, 28]),
+    ("Wave Crest", "P", 5, "5 bedrooms, family room, roof lounge and terrace", "LW Design",
+     (2810.03, 24.54, 2664.39, 286.43, 1652.80, 392.56, 498.58, 8329.33), (7384.03, 7591.13), [2, 9, 12, 17, 31]),
+    ("Ocean Whisper", "Q", 6, "6 bedrooms, family room, study, roof lounge and terrace", "SAOTA",
+     (2779.35, 31.00, 2808.63, 581.90, 1320.84, 496.75, 539.27, 8557.74), (7383.71, 7620.41), [4, 7, 10, 21, 24, 27, 30]),
+    ("Bluejay", "R", 6, "6 bedrooms, family room, roof lounge and terrace", "SAOTA",
+     (2694.64, 0, 2694.74, 245.31, 1589.18, 519.04, 543.15, 8286.06), (7383.38, 7652.91), [5, 11, 14, 20, 23, 26, 33]),
+]
+# Launch adverts on Property Finder and Bayut, 13 Dec 2026, all marked off-plan / initial sale (developer stock offered by brokers):
+# bedrooms -> (lowest, highest) asking price
+FJ_ADS = {6: (26_000_000, 26_030_000), 5: (26_800_000, 26_810_000)}
+
+def frond_j():
+    S = stats()
+    D = FJ_DESIGNS
+    n = sum(len(d[7]) for d in D)
+    bua_lo, bua_hi = min(d[5][7] for d in D), max(d[5][7] for d in D)
+    plot_lo, plot_hi = min(d[6][0] for d in D), max(d[6][1] for d in D)
+    ad_lo, ad_hi = min(v[0] for v in FJ_ADS.values()), max(v[1] for v in FJ_ADS.values())
+    psf = [FJ_ADS[d[2]][i] / d[5][7] for d in D for i in (0, 1)]
+    psf_lo, psf_hi = round(min(psf) / 10) * 10, round(max(psf) / 10) * 10
+    rs = [l for l in LISTINGS if l[2] in (5, 6) and l[6]]
+    rs_psf = median([round(l[4] / l[6]) for l in rs])
+    rs_lo, rs_hi = min(l[4] for l in rs), max(l[4] for l in rs)
+    msg = "Hello Mark, I am interested in Frond J at Palm Jebel Ali. Please send me the available villas, prices, payment plan and how Frond J compares with resale villas on other fronds."
+    msg_own = "Hello Mark, I have a reservation or villa on Frond J at Palm Jebel Ali and would like to discuss my options."
+    def f(v): return f"{v:,.2f}"
+    def lazy(name, alt): return f'<img src="/images/{name}" alt="{esc(alt)}" loading="lazy" decoding="async">'
+
+    facts = [
+        ("What it is", f"A new Beach Collection release by Nakheel: {n} beachfront villas in five designs on Frond J."),
+        ("Bedrooms", "Five or six bedrooms, every design with a family room and a roof lounge and terrace; G+2 with a lift."),
+        ("Built-up area", f"{bua_lo:,.0f} to {bua_hi:,.0f} sq ft, including terraces and covered garage."),
+        ("Plot sizes", f"{plot_lo:,.0f} to {plot_hi:,.0f} sq ft."),
+        ("Architects", "NAGA Architects, WATG, LW Design and SAOTA."),
+        ("Where it sits", "On the left side of the palm near the crown, between Fronds I and K."),
+        ("Sales status", "Sold through an expression of interest with an AED 50,000 deposit. The development is still being registered with the Dubai authorities, and an expression of interest cannot be transferred."),
+        ("Asking prices", f"Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)} as off-plan initial sale."),
+        ("Payment plan", "<b>Not yet published by Nakheel.</b> A 70/30 plan is being quoted in the market; confirm it with the booking form."),
+        ("Handover", "<b>Not yet published by Nakheel for Frond J.</b> December 2028 to December 2029 is being quoted but is unconfirmed. Nakheel's late 2026 to 2027 handover guidance covers Fronds A–F and K–P."),
+        ("Construction", "Frond J is not yet part of Nakheel's construction updates, which report on Fronds A–F and K–P."),
+    ]
+    fact_rows = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a, b in facts)
+
+    cards = ""
+    for name, typ, beds, lay, arch_, a, (plo, phi), ps in D:
+        s = slug(name)
+        floors = [("Ground floor", a[0]), ("Ground floor terrace / porch", a[1]), ("First floor", a[2]), ("First floor terraces", a[3]),
+                  ("Second floor", a[4]), ("Second floor terraces", a[5]), ("Covered garage", a[6])]
+        frows = "".join(f'<tr><td>{k}</td><td style="text-align:right;white-space:nowrap">{f(v)} sq ft</td></tr>' for k, v in floors if v)
+        frows += f'<tr style="font-weight:600"><td>Total built-up area</td><td style="text-align:right;white-space:nowrap">{f(a[7])} sq ft</td></tr>'
+        cards += f'''<article class="card reveal fj-design" id="{s}">
+ <div class="ph">{lazy(f"pja-frond-j-{s}-beach-side.webp", f"Developer CGI: {name} villa on Frond J, Palm Jebel Ali, seen from the beach")}</div>
+ <div class="fj-body"><span class="eyebrow">Villa {typ} · {len(ps)} of {n} plots</span><h3>{name}</h3>
+ <p>{lay}. Architect: {arch_}.</p>
+ <p class="fj-nums"><span><b>{a[7]:,.0f}</b> sq ft built-up</span><span><b>{plo:,.0f}–{phi:,.0f}</b> sq ft plot</span></p>
+ <details class="more"><summary>Floor plan and areas</summary>
+ <table class="fj-area">{frows}</table>
+ <p class="small">Plot numbers on the Frond J masterplan: {", ".join(f"{typ}{p:03d}" for p in ps)}.</p>
+ <a href="/images/pja-frond-j-{s}-floor-plan.webp" target="_blank" rel="noopener">{lazy(f"pja-frond-j-{s}-floor-plan.webp", f"Nakheel floor plan of the {name} villa (Beach Villa {typ}), Frond J")}</a>
+ <p class="small">Tap the plan to open it full size.</p></details></div>
+</article>'''
+
+    design_rows = "".join(
+        f'<tr><td><a href="#{slug(d[0])}"><b>{d[0]}</b></a><br><span class="small">Villa {d[1]}</span></td><td>{d[2]}</td><td>{d[4]}</td>'
+        f'<td>{d[5][7]:,.0f} sq ft</td><td>{d[6][0]:,.0f}–{d[6][1]:,.0f} sq ft</td><td>{len(d[7])}</td></tr>' for d in D)
+
+    plot_map = {p: d[1] for d in D for p in d[7]}
+    def plot_row(nums): return "".join(f'<li class="fj-c fj-{plot_map[p].lower()}" title="Plot {plot_map[p]}{p:03d}">{plot_map[p]}{p:03d}</li>' for p in nums)
+    legend = "".join(f'<li><i class="fj-sw fj-{d[1].lower()}"></i>{d[1]} · {d[0]} ({d[2]} bed)</li>' for d in D)
+
+    same = []
+    for d in D:
+        for l in design_listings(d[0]):
+            same.append((d[0], l))
+    if same:
+        same_rows = "".join(f'<tr><td><b>{nm}</b></td><td><a href="/palm-jebel-ali-fronds/frond-{l[1].lower()}">Frond {l[1]}</a></td><td>{l[2]}</td><td>AED {l[4]:,}</td></tr>'
+                            for nm, l in sorted(same, key=lambda x: x[1][4]))
+        same_html = f'''<h3 style="margin-top:34px">The same designs, already on resale</h3>
+ <p>These villas use designs that are also released on Frond J, on fronds that are further along in construction.</p>
+ <div class="table-wrap"><table><thead><tr><th>Design</th><th>Frond</th><th>Beds</th><th>Resale asking price</th></tr></thead><tbody>{same_rows}</tbody></table></div>'''
+    else:
+        same_html = ""
+
+    fq = [
+        ("What is Frond J at Palm Jebel Ali?",
+         f"Frond J is a Palm Jebel Ali frond on the left side of the palm near the crown, between Fronds I and K. Nakheel's Frond J release is part of the Beach Collection: {n} beachfront villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper and Bluejay), with five or six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots."),
+        ("How much is a villa on Frond J?",
+         f"As of {FJ_CHECKED_TXT}, Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)}: six-bedroom villas at about AED 26.0M and five-bedroom villas at about AED 26.8M, marked as off-plan initial sale. That is roughly AED {psf_lo:,}–{psf_hi:,} per sq ft of Nakheel's built-up area. Nakheel has not published a Frond J price list."),
+        ("When will Frond J be handed over?",
+         "Nakheel has not published a handover date for Frond J. Portal data shows December 2028 or December 2029, which is unconfirmed. Nakheel's phased handover from late 2026 through 2027 refers to the villas on Fronds A–F and K–P."),
+        ("What is the Frond J payment plan?",
+         "Nakheel has not published the Frond J payment plan. Broker adverts mention a 70/30 plan and one portal shows 20/60/20. Nakheel's expression of interest requires an AED 50,000 deposit; the payment schedule is set in the booking form and SPA."),
+        ("Can I buy a Frond J villa on resale?",
+         "Not in the usual way yet. Frond J is at the expression of interest and booking stage, and an expression of interest cannot be transferred. A resale becomes possible once a buyer holds an SPA and Nakheel issues its no-objection certificate. Until then, resale villas on Fronds A–F and K–P are the alternative, often with earlier handover."),
+        ("Which side of Frond J is sunrise or sunset?",
+         "Like every frond, Frond J has two shores. On the Frond J masterplan, odd-numbered plots line one shore and even-numbered plots the other. Nakheel marks orientation as indicative, so check the compass direction on the plot plan of the exact villa."),
+    ]
+
+    body = f'''
+<section class="phero"><div class="wrap phero-grid">
+ <div class="reveal"><span class="eyebrow"><a href="/palm-jebel-ali-fronds" style="color:inherit">Fronds A–P</a> · New release · Checked {FJ_CHECKED_TXT}</span>
+  <h1>Frond J, Palm Jebel Ali.</h1>
+  <p class="lead">Nakheel's newest Beach Collection release: {n} beachfront villas in five designs, five and six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots. Everything confirmed so far, what is still unconfirmed, and how it compares with resale.</p>
+  <div class="btns"><a class="btn btn-gold" href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp Mark about Frond J</a><a class="btn btn-line" href="tel:{TEL}">Call {PHONE}</a></div></div>
+ <figure class="reveal" style="margin:0"><div class="ph">{img("pja-frond-j-cyan-sky-beach-side.webp", "Developer CGI: Cyan Sky villa on Frond J, Palm Jebel Ali, from the beach", eager=True)}</div>
+  <figcaption class="small" style="padding-top:10px">Cyan Sky, from the beach. Developer CGI.</figcaption></figure>
+</div></section>
+
+<section class="sec-dark"><div class="wrap">
+ <div class="kpis reveal light"><div><b>{n} villas</b><span>Five designs on the Frond J masterplan</span></div><div><b>{bua_lo:,.0f}–{bua_hi:,.0f}</b><span>Sq ft built-up · plots {plot_lo:,.0f}–{plot_hi:,.0f} sq ft</span></div><div><b>{m(ad_lo)}–{m(ad_hi)}</b><span>Advertised launch prices, {FJ_CHECKED_TXT}</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">The facts</span><h2>What is confirmed, and what is not.</h2>
+ <p class="lead">Where Nakheel has not yet published something, it says so.</p></div>
+ <div class="table-wrap reveal"><table class="fj-facts"><thead><tr><th>Item</th><th>Frond J</th></tr></thead><tbody>{fact_rows}</tbody></table></div>
+</div></section>
+
+<section class="sec-cream"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Masterplan</span><h2>{n} plots, two shores.</h2>
+ <p class="lead">Nakheel's Frond J masterplan places the villas in two rows along the frond road. Odd-numbered plots line one shore, even-numbered plots the other, and each villa faces its own beach.</p></div>
+ <div class="fj-mp reveal"><figure style="margin:0"><a href="/images/pja-frond-j-masterplan-plots.webp" target="_blank" rel="noopener">{lazy("pja-frond-j-masterplan-plots.webp", "Close-up of the Frond J plots on Nakheel's masterplan, numbered by villa type")}</a>
+ <figcaption class="small" style="padding-top:10px">The {n} plots, close up.</figcaption></figure>
+ <figure style="margin:0"><a href="/images/pja-frond-j-masterplan.webp" target="_blank" rel="noopener">{lazy("pja-frond-j-masterplan.webp", "Nakheel masterplan of Frond J, Palm Jebel Ali, with plot numbers by villa type")}</a>
+ <figcaption class="small" style="padding-top:10px">The Frond J masterplan. Tap either image to open it full size.</figcaption></figure></div>
+ <div class="reveal fj-plots">
+  <div><span class="eyebrow">Even-numbered shore</span><ul>{plot_row(range(2, 33, 2))}</ul></div>
+  <div><span class="eyebrow">Odd-numbered shore</span><ul>{plot_row(range(1, 34, 2))}</ul></div>
+  <ul class="fj-legend">{legend}</ul>
+ </div>
+ <p class="note">Plot numbers and villa types as drawn on the masterplan. Nakheel states plans, areas and orientation are indicative and refers buyers to the SPA. Ask Mark which plots are still available and which way each faces.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Five designs</span><h2>The Frond J villas.</h2>
+ <p class="lead">Areas from the Frond J floor plans. They can differ slightly from the same design on other fronds.</p></div>
+ <div class="table-wrap reveal"><table><thead><tr><th>Design</th><th>Beds</th><th>Architect</th><th>Built-up</th><th>Plot</th><th>Plots</th></tr></thead><tbody>{design_rows}</tbody></table></div>
+ <div class="fj-grid">{cards}<div class="card reveal fj-cta"><span class="eyebrow">Brochure, plans and availability</span><h3>Get the Frond J pack.</h3>
+ <p>Mark sends Nakheel's Frond J brochure, floor plans, the plots still available and the latest prices, with a comparison against resale villas of the same design.</p>
+ <div class="btns"><a class="btn btn-gold" href="{wa("Hello Mark, please send me the Frond J brochure, floor plans, available plots and prices.")}" target="_blank" rel="noopener">Request on WhatsApp</a></div></div></div>
+ <p class="note">Images are developer CGIs and floor plans, shown for illustration. Swimming pools and landscaping are not included in Nakheel's specification and are the owner's responsibility.</p>
+</div></section>
+
+<section class="sec-cream"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Prices</span><h2>Frond J launch prices against resale.</h2></div>
+ <div class="g2" style="align-items:start">
+  <div class="reveal"><div class="table-wrap"><table><thead><tr><th>Bedrooms</th><th>Advertised asking price</th></tr></thead><tbody>
+   {"".join(f"<tr><td>{b} bedrooms</td><td>AED {lo:,} – {hi:,}</td></tr>" for b, (lo, hi) in sorted(FJ_ADS.items()))}
+  </tbody></table></div>
+  <p class="small">Advertised {FJ_CHECKED_TXT}, off-plan initial sale. That is about AED {psf_lo:,}–{psf_hi:,} per sq ft of built-up area.</p></div>
+  <div class="reveal"><h3>Resale on the other fronds</h3>
+  <p>Five- and six-bedroom resale villas in the <a href="/dubai-property-atlas">Property Atlas</a> ask {m(rs_lo)}–{m(rs_hi)}, a median of AED {rs_psf:,} per sq ft, on fronds Nakheel reports at an advanced construction stage. On a resale, part of the price is already paid to Nakheel and handover is closer.</p>
+  <div class="btns"><a class="btn btn-line" href="/palm-jebel-ali-resale-cash-calculator">Work out the cash needed on a resale</a></div></div>
+ </div>
+ {same_html}
+ <p class="note">Asking prices are advertised figures, not valuations or achieved sales. Launch prices, payment plan and availability are set by Nakheel and can change.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Deciding</span><h2>Frond J or a resale villa?</h2></div>
+ <div class="g3">
+  <div class="card reveal"><h3>Newest release</h3><p>Frond J offers first choice of plot in a new release and the latest versions of five designs, with the developer payment plan from the start.</p></div>
+  <div class="card reveal"><h3>Timing</h3><p>Frond J is at the expression of interest stage with no published handover date. Villas on Fronds A–F and K–P are under construction, with Nakheel guiding a phased handover from late 2026 through 2027.</p></div>
+  <div class="card reveal"><h3>Up to three options</h3><p>Mark compares Frond J plots with resale villas of the same design on other fronds: position, outlook, price and the payments still due.</p></div>
+ </div>
+ <div class="btns"><a class="btn btn-gold" href="{wa(msg)}" target="_blank" rel="noopener">Compare Frond J with resale</a><a class="btn btn-line" href="/palm-jebel-ali-position-guide">Read the Position Guide</a></div>
+</div></section>
+
+<section class="sec-dark"><div class="wrap narrow center reveal">
+ <span class="eyebrow">Frond J owners</span><h2>Reserved a villa on Frond J?</h2>
+ <p class="lead" style="margin:0 auto">An expression of interest cannot be transferred. Once you hold an SPA, a resale needs Nakheel's no-objection certificate. Mark can review your position confidentially and tell you when and how a resale could work.</p>
+ <div class="btns" style="justify-content:center"><a class="btn btn-gold" href="{wa(msg_own)}" target="_blank" rel="noopener">Speak to Mark in confidence</a><a class="btn btn-line" href="/sell-your-palm-jebel-ali-villa" style="color:inherit">Selling a villa</a></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Location</span><h2>Where Frond J sits.</h2></div>
+ <div class="reveal">{frond_map(link=False, focus="J")}<p class="note center">Frond J is marked in gold, on the left side near the crown between Fronds I and K.</p></div>
+ <p class="note">Palm Jebel Ali and Nakheel names and imagery remain their owners' property.</p> <nav class="names" aria-label="All fronds" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">{"".join(f'<a href="/palm-jebel-ali-fronds/frond-{x.lower()}"{" aria-current=page" if x == "J" else ""}>{x}</a>' for x in FRONDS_NAV)}</nav>
+</div></section>
+<!--FAQ-->
+{cta_band("Looking at Frond J?", "Tell Mark your budget, bedrooms and preferred shore. You receive up to three options, Frond J plots and resale villas, compared on position, design and payments.", msg)}
+'''
+    return page(FJ_ROUTE, f"Frond J Palm Jebel Ali: {n} Beach Villas, Floor Plans & Prices | Mark Darsy",
+                f"Frond J Palm Jebel Ali: Nakheel's new Beach Collection release of {n} villas in five designs, 5–6 bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft. Floor plans, masterplan, advertised prices and what is unconfirmed.",
+                "pja-frond-j-cyan-sky-beach-side.webp", body, faq=fq, crumb="Frond J", parent=("/palm-jebel-ali-fronds", "Fronds A–P"))
+
+
 ROUTES = ["/", "/dubai-property-atlas", "/palm-jebel-ali-resale-cash-calculator", "/palm-jebel-ali-beach-vs-coral-resale-prices", "/palm-jebel-ali-fronds", "/beach-collection-resale", "/coral-collection-resale",
           "/palm-jebel-ali-villa-prices", "/palm-jebel-ali-position-guide", "/sell-your-palm-jebel-ali-villa", "/palm-jebel-ali-resale-guide",
           "/about-mark-darsy", "/privacy", "/palm-jebel-ali-master-plan",
@@ -2019,7 +2238,7 @@ ROUTES = ["/", "/dubai-property-atlas", "/palm-jebel-ali-resale-cash-calculator"
           "/palm-jebel-ali-fronds/frond-a", "/palm-jebel-ali-fronds/frond-b", "/palm-jebel-ali-fronds/frond-c",
           "/palm-jebel-ali-fronds/frond-d", "/palm-jebel-ali-fronds/frond-e", "/palm-jebel-ali-fronds/frond-f",
           "/palm-jebel-ali-fronds/frond-k", "/palm-jebel-ali-fronds/frond-l", "/palm-jebel-ali-fronds/frond-m",
-          "/palm-jebel-ali-fronds/frond-n", "/palm-jebel-ali-fronds/frond-o", "/palm-jebel-ali-fronds/frond-p", "/palm-jebel-ali-frond-e-beach-villa"]
+          "/palm-jebel-ali-fronds/frond-n", "/palm-jebel-ali-fronds/frond-o", "/palm-jebel-ali-fronds/frond-p", "/palm-jebel-ali-frond-e-beach-villa", FJ_ROUTE]
 
 if __name__ == "__main__":
     write("/", home()); write("/beach-collection-resale", beach()); write("/coral-collection-resale", coral())
@@ -2029,6 +2248,7 @@ if __name__ == "__main__":
     write("/palm-jebel-ali-master-plan", master_plan()); write("/palm-jebel-ali-frond-e-beach-villa", frond_e())
     write("/palm-jebel-ali-beachfront-villas", beachfront()); write("/palm-jebel-ali-vs-palm-jumeirah", vs_jumeirah()); write("/dubai-prime-villa-market-report", market_report()); write("/nakheel-palm-jebel-ali", nakheel_pja()); write("/palm-jebel-ali-construction-update", construction()); write(KIT, toolkit())
     for f in FRONDS_ALL: write(f"/palm-jebel-ali-fronds/frond-{f.lower()}", frond_page(f))
+    write(FJ_ROUTE, frond_j())
     with open(os.path.join(OUT, "404.html"), "w") as f: f.write(notfound())
     for src, to in [("/dubai-property-atlas/designs/coral-dune", "/coral-collection-resale#coral-dune"),
                     ("/dubai-property-atlas/designs/sunset-mirage", "/coral-collection-resale#sunset-mirage"),
@@ -2040,7 +2260,7 @@ if __name__ == "__main__":
         f.write("# Search engines and AI assistants are welcome to read and cite this site.\n"
                 + "".join(f"User-agent: {b}\n" for b in ai_bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
                 + f"Sitemap: {SITE}/sitemap.xml\n")
-    sm = "".join(f"<url><loc>{SITE}{r}</loc><lastmod>{UPDATED}</lastmod><changefreq>{'weekly' if r in ('/', '/dubai-property-atlas', '/palm-jebel-ali-villa-prices', '/palm-jebel-ali-fronds') else 'monthly'}</changefreq><priority>{'1.0' if r == '/' else '0.3' if r == '/privacy' else '0.8'}</priority></url>" for r in ROUTES)
+    sm = "".join(f"<url><loc>{SITE}{r}</loc><lastmod>{FJ_CHECKED if r == FJ_ROUTE else UPDATED}</lastmod><changefreq>{'weekly' if r in ('/', '/dubai-property-atlas', '/palm-jebel-ali-villa-prices', '/palm-jebel-ali-fronds') else 'monthly'}</changefreq><priority>{'1.0' if r == '/' else '0.3' if r == '/privacy' else '0.8'}</priority></url>" for r in ROUTES)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     with open(os.path.join(OUT, f"{INDEXNOW_KEY}.txt"), "w") as f: f.write(INDEXNOW_KEY)

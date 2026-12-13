@@ -454,3 +454,34 @@ table.sortable th::after{content:" ↕";opacity:.35;font-size:10px}
 .cash-out .small{color:#bdb5a7}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 @media(max-width:860px){.calc2,.grid2{grid-template-columns:1fr}.cash-out{position:static}}
+/* Frond J release page */
+.mp .pin-new{background:var(--ink);color:var(--gold-lt);box-shadow:0 0 0 2px var(--gold),0 2px 8px rgba(0,0,0,.35)}
+.mp .pin-focus{width:40px;height:40px;font-size:18px;background:var(--gold);color:#fff;box-shadow:0 0 0 6px rgba(169,135,79,.45),0 2px 10px rgba(0,0,0,.4)}
+.fj-facts td{vertical-align:top}
+.fj-facts td:first-child{white-space:nowrap}
+.fj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,2.6vw,32px);margin-top:34px}
+.fj-grid>*{min-width:0}
+.fj-design{padding:0;overflow:hidden}
+.fj-design .ph img{aspect-ratio:3/2}
+.fj-body{padding:22px clamp(18px,2.4vw,28px) 24px}
+.fj-body h3{margin:6px 0 8px}
+.fj-nums{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+.fj-nums b{font:500 22px var(--serif);color:var(--ink);margin-right:4px}
+.fj-area{width:100%;min-width:0;margin:6px 0 12px;font-size:14px}
+.fj-area td{padding:6px 0;border-bottom:1px solid var(--line)}
+.fj-design details img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.fj-plots{display:grid;gap:18px}
+.fj-plots ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fj-c{font:600 12px/1 var(--sans);letter-spacing:.04em;padding:8px 7px;min-width:48px;text-align:center;border:1px solid var(--line)}
+.fj-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+.fj-legend li{display:flex;align-items:center;gap:8px}
+.fj-sw{display:inline-block;width:16px;height:16px;border:1px solid var(--line)}
+.fj-i{background:#1F2A30;color:#F3ECDF}.fj-m{background:#3E4A50;color:#F3ECDF}.fj-p{background:#A9874F;color:#fff}
+.fj-q{background:#D9C7A3;color:#1D1B18}.fj-r{background:#FBF8F2;color:#1D1B18}
+@media (max-width:760px){.fj-grid{grid-template-columns:1fr}.fj-facts td:first-child{white-space:normal}}
+.table-wrap{position:relative} /* keeps the visually hidden WhatsApp column label inside the scroll box on mobile */
+@media (max-width:640px){.fj-facts{min-width:0}.fj-facts thead{display:none}.fj-facts tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.fj-facts td{display:block;border:0;padding:2px 0}.fj-facts td:first-child{font-size:13px;letter-spacing:.08em;text-transform:uppercase}}
+.fj-mp{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(16px,2.4vw,28px);margin:0 0 26px;align-items:start}
+.fj-mp>*{min-width:0}.fj-mp img{display:block;width:100%;height:auto}
+@media (max-width:760px){.fj-mp{grid-template-columns:1fr}}
+.fj-cta{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,40px)}
