@@ -1,0 +1,514 @@
+[
+ {
+  "slug": "ocean-house",
+  "name": "Ocean House",
+  "ar": "أوشن هاوس",
+  "area": "Palm Jumeirah",
+  "area_ar": "نخلة جميرا",
+  "ll": "25.1332222,55.1518909",
+  "ho": "Q2 2027",
+  "ho_ar": "الربع الثاني 2027",
+  "sc": 25,
+  "beds": [
+   [
+    "2 BR",
+    1630,
+    1642,
+    10561828
+   ],
+   [
+    "4 BR",
+    8717,
+    8717,
+    49284828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "A boutique beachfront residence on Palm Jumeirah with large terraces, a wellness spa, club room and private pools on the top floors.",
+  "about_ar": "مبنى سكني فاخر على شاطئ نخلة جميرا بشرفات واسعة ونادٍ صحي ومسابح خاصة في الطوابق العليا.",
+  "imgs": [
+   [
+    "ell-ocean-house-1.webp",
+    "Ocean House, balcony view"
+   ],
+   [
+    "ell-ocean-house-2.webp",
+    "Ocean House, balcony view day"
+   ],
+   [
+    "ell-ocean-house-3.webp",
+    "Ocean House, balcony view night"
+   ]
+  ],
+  "bro": "ellington-ocean-house-brochure.pdf",
+  "bro_pages": 43,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 10561828
+ },
+ {
+  "slug": "the-meriva-collection",
+  "name": "The Meriva Collection",
+  "ar": "مجموعة ميريفا",
+  "area": "Dubai Islands",
+  "area_ar": "جزر دبي",
+  "ll": "25.3133056,55.3205278",
+  "ho": "Q2 2030",
+  "ho_ar": "الربع الثاني 2030",
+  "sc": 18,
+  "beds": [
+   [
+    "1 BR",
+    834,
+    922,
+    2964828
+   ],
+   [
+    "2 BR",
+    1272,
+    1550,
+    4307828
+   ],
+   [
+    "3 BR",
+    2328,
+    2341,
+    8657828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "Four buildings on the Dubai Islands waterfront (Meriva Gardens, Meriva Shores, Meriva Sunset and Meriva Signature) with beach access, pools and landscaped gardens.",
+  "about_ar": "أربعة مبانٍ على واجهة جزر دبي البحرية مع وصول إلى الشاطئ ومسابح وحدائق.",
+  "imgs": [
+   [
+    "ell-the-meriva-collection-1.webp",
+    "The Meriva Collection, hero shot 1"
+   ],
+   [
+    "ell-the-meriva-collection-2.webp",
+    "The Meriva Collection, hero shot 3"
+   ],
+   [
+    "ell-the-meriva-collection-3.webp",
+    "The Meriva Collection, 12th floor pool"
+   ],
+   [
+    "ell-the-meriva-collection-4.webp",
+    "The Meriva Collection, adult pool"
+   ],
+   [
+    "ell-the-meriva-collection-5.webp",
+    "The Meriva Collection, penthouse"
+   ]
+  ],
+  "bro": "ellington-the-meriva-collection-brochure.pdf",
+  "bro_pages": 34,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 2964828
+ },
+ {
+  "slug": "mercer-house",
+  "name": "Mercer House",
+  "ar": "ميرسر هاوس",
+  "area": "Jumeirah Lake Towers (Uptown)",
+  "area_ar": "أبراج بحيرات جميرا (أب تاون)",
+  "ll": "25.061232,55.139493",
+  "ho": "Q3 2028",
+  "ho_ar": "الربع الثالث 2028",
+  "sc": 22,
+  "beds": [
+   [
+    "2 BR",
+    1477,
+    1598,
+    4640828
+   ],
+   [
+    "3 BR",
+    2569,
+    2590,
+    7239828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "Two towers in the Uptown district next to JLT, with a beach club, skyline pool, family pool and retail podium.",
+  "about_ar": "برجان في منطقة أب تاون بجوار أبراج بحيرات جميرا مع نادٍ شاطئي ومسبح مطل على الأفق.",
+  "imgs": [
+   [
+    "ell-mercer-house-1.webp",
+    "Mercer House, hero shot - looking up"
+   ],
+   [
+    "ell-mercer-house-2.webp",
+    "Mercer House, hero shot 2"
+   ],
+   [
+    "ell-mercer-house-3.webp",
+    "Mercer House, outdoor terrace"
+   ],
+   [
+    "ell-mercer-house-4.webp",
+    "Mercer House, balcony view"
+   ],
+   [
+    "ell-mercer-house-5.webp",
+    "Mercer House, sklyline pool"
+   ]
+  ],
+  "bro": "ellington-mercer-house-brochure.pdf",
+  "bro_pages": 54,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 4640828
+ },
+ {
+  "slug": "eltiera-views",
+  "name": "Eltiera Views",
+  "ar": "إلتييرا فيوز",
+  "area": "Al Thanyah Fifth, near Jumeirah Islands",
+  "area_ar": "الثنية الخامسة، قرب جزر جميرا",
+  "ll": "25.10427855885161,55.192287025253094",
+  "ho": "Q4 2029",
+  "ho_ar": "الربع الرابع 2029",
+  "sc": 21,
+  "beds": [
+   [
+    "1 BR",
+    796,
+    834,
+    2116828
+   ],
+   [
+    "2 BR",
+    1221,
+    1259,
+    3054828
+   ],
+   [
+    "3 BR",
+    1672,
+    1672,
+    4222828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "Two towers with a clubhouse, adults and family pools and a podium of outdoor amenities, close to Jumeirah Islands and the Emirates Hills area.",
+  "about_ar": "برجان مع نادٍ ومسابح للبالغين والعائلات قرب جزر جميرا.",
+  "imgs": [
+   [
+    "ell-eltiera-views-1.webp",
+    "Eltiera Views, hero shot night 2"
+   ],
+   [
+    "ell-eltiera-views-2.webp",
+    "Eltiera Views, hero shot night 2"
+   ],
+   [
+    "ell-eltiera-views-3.webp",
+    "Eltiera Views, adult pool"
+   ],
+   [
+    "ell-eltiera-views-4.webp",
+    "Eltiera Views, entrance"
+   ],
+   [
+    "ell-eltiera-views-5.webp",
+    "Eltiera Views, view"
+   ]
+  ],
+  "bro": "ellington-eltiera-views-brochure.pdf",
+  "bro_pages": 45,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 2116828
+ },
+ {
+  "slug": "everly-place",
+  "name": "Everly Place",
+  "ar": "إيفرلي بليس",
+  "area": "Ras Al Khor Industrial 1, near Dubai Creek",
+  "area_ar": "رأس الخور الصناعية 1، قرب خور دبي",
+  "ll": "25.1818333,55.3299722",
+  "ho": "Q2 2029",
+  "ho_ar": "الربع الثاني 2029",
+  "sc": null,
+  "beds": [
+   [
+    "1 BR",
+    795,
+    977,
+    2051828
+   ],
+   [
+    "2 BR",
+    1176,
+    1336,
+    3121828
+   ],
+   [
+    "3 BR",
+    1729,
+    1729,
+    4842828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "A residence overlooking the lagoon, with adults and kids pools, an outdoor cinema and a spa floor.",
+  "about_ar": "مبنى سكني يطل على البحيرة مع مسابح وسينما خارجية وطابق سبا.",
+  "imgs": [
+   [
+    "ell-everly-place-1.webp",
+    "Everly Place, everly place exterior lagoon view 1"
+   ],
+   [
+    "ell-everly-place-2.webp",
+    "Everly Place, everly place exterior lagoon view 2"
+   ],
+   [
+    "ell-everly-place-3.webp",
+    "Everly Place, everly place exterior road view 1"
+   ]
+  ],
+  "bro": "ellington-everly-place-brochure.pdf",
+  "bro_pages": 42,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 2051828
+ },
+ {
+  "slug": "portside-square",
+  "name": "Portside Square",
+  "ar": "بورت سايد سكوير",
+  "area": "Mina Rashid (Rashid Yachts & Marina)",
+  "area_ar": "ميناء راشد (راشد لليخوت والمارينا)",
+  "ll": "25.2602576,55.2817403",
+  "ho": "Q4 2029",
+  "ho_ar": "الربع الرابع 2029",
+  "sc": 17,
+  "beds": [
+   [
+    "1 BR",
+    771,
+    803,
+    2467828
+   ],
+   [
+    "2 BR",
+    1173,
+    1522,
+    3416828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "Three residential towers at the marina in Mina Rashid, with marina and yacht views, a pool deck and a running track.",
+  "about_ar": "ثلاثة أبراج سكنية في مارينا ميناء راشد مع إطلالات على اليخوت ومسبح ومسار للجري.",
+  "imgs": [
+   [
+    "ell-portside-square-1.webp",
+    "Portside Square, heroshot 2"
+   ],
+   [
+    "ell-portside-square-2.webp",
+    "Portside Square, heroshot 3"
+   ],
+   [
+    "ell-portside-square-3.webp",
+    "Portside Square, close-up shot"
+   ],
+   [
+    "ell-portside-square-4.webp",
+    "Portside Square, running track"
+   ],
+   [
+    "ell-portside-square-5.webp",
+    "Portside Square, yacht view"
+   ]
+  ],
+  "bro": "ellington-portside-square-brochure.pdf",
+  "bro_pages": 27,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 2467828
+ },
+ {
+  "slug": "costa-mare",
+  "name": "Costa Mare",
+  "ar": "كوستا ماري",
+  "area": "Al Marjan Island, Ras Al Khaimah",
+  "area_ar": "جزيرة المرجان، رأس الخيمة",
+  "ll": "25.6804654,55.7445853",
+  "ho": "Q3 2028",
+  "ho_ar": "الربع الثالث 2028",
+  "sc": 19,
+  "beds": [
+   [
+    "1 BR",
+    718,
+    744,
+    2632828
+   ],
+   [
+    "2 BR",
+    1098,
+    1447,
+    3595828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "Beachfront towers on Al Marjan Island with a private beach, ground floor and high floor pools and a wellness floor.",
+  "about_ar": "أبراج على الشاطئ في جزيرة المرجان مع شاطئ خاص ومسابح وطابق للعافية.",
+  "imgs": [
+   [
+    "ell-costa-mare-1.webp",
+    "Costa Mare, hero shot 5"
+   ],
+   [
+    "ell-costa-mare-2.webp",
+    "Costa Mare, hero shot 6"
+   ],
+   [
+    "ell-costa-mare-3.webp",
+    "Costa Mare, balcony view"
+   ],
+   [
+    "ell-costa-mare-4.webp",
+    "Costa Mare, facade 3"
+   ],
+   [
+    "ell-costa-mare-5.webp",
+    "Costa Mare, high floor pool 1"
+   ]
+  ],
+  "bro": "ellington-costa-mare-brochure.pdf",
+  "bro_pages": 44,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 2632828
+ },
+ {
+  "slug": "playa-del-sol",
+  "name": "Playa Del Sol",
+  "ar": "بلايا ديل سول",
+  "area": "Al Marjan Island, Ras Al Khaimah",
+  "area_ar": "جزيرة المرجان، رأس الخيمة",
+  "ll": "25.6810625,55.7404375",
+  "ho": "Q4 2027",
+  "ho_ar": "الربع الرابع 2027",
+  "sc": 16,
+  "beds": [
+   [
+    "2 BR",
+    1264,
+    1264,
+    3601828
+   ],
+   [
+    "3 BR",
+    1907,
+    2264,
+    5287828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "A seafront residence on Al Marjan Island with a sunken garden, pool deck and family amenities.",
+  "about_ar": "مبنى على البحر في جزيرة المرجان مع حديقة غائرة ومسبح ومرافق عائلية.",
+  "imgs": [
+   [
+    "ell-playa-del-sol-1.webp",
+    "Playa Del Sol, hero shot 2"
+   ],
+   [
+    "ell-playa-del-sol-2.webp",
+    "Playa Del Sol, hero shot 3"
+   ],
+   [
+    "ell-playa-del-sol-3.webp",
+    "Playa Del Sol, balcony"
+   ],
+   [
+    "ell-playa-del-sol-4.webp",
+    "Playa Del Sol, entrance"
+   ],
+   [
+    "ell-playa-del-sol-5.webp",
+    "Playa Del Sol, facade"
+   ]
+  ],
+  "bro": "ellington-playa-del-sol-brochure.pdf",
+  "bro_pages": 21,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 3601828
+ },
+ {
+  "slug": "soto-grande",
+  "name": "Soto Grande",
+  "ar": "سوتو غراندي",
+  "area": "Al Hamra Village, Ras Al Khaimah",
+  "area_ar": "قرية الحمراء، رأس الخيمة",
+  "ll": "25.70451,55.786115",
+  "ho": "Q4 2029",
+  "ho_ar": "الربع الرابع 2029",
+  "sc": 16,
+  "beds": [
+   [
+    "1 BR",
+    748,
+    778,
+    1696828
+   ],
+   [
+    "2 BR",
+    1110,
+    1276,
+    2388828
+   ],
+   [
+    "3 BR",
+    1745,
+    1762,
+    4120828
+   ]
+  ],
+  "plan": "70/30: 70% during construction, 30% on completion",
+  "plan_ar": "70/30: ‏70% أثناء البناء و30% عند الإنجاز",
+  "about": "Two towers linked by a sky bridge in Al Hamra Village, with lagoon and beach views and upper level pools.",
+  "about_ar": "برجان يربطهما جسر علوي في قرية الحمراء مع إطلالات على البحيرة والشاطئ.",
+  "imgs": [
+   [
+    "ell-soto-grande-1.webp",
+    "Soto Grande, hero shot 1"
+   ],
+   [
+    "ell-soto-grande-2.webp",
+    "Soto Grande, hero shot 2"
+   ],
+   [
+    "ell-soto-grande-3.webp",
+    "Soto Grande, beach view"
+   ],
+   [
+    "ell-soto-grande-4.webp",
+    "Soto Grande, balcony view"
+   ],
+   [
+    "ell-soto-grande-5.webp",
+    "Soto Grande, upper level pool"
+   ]
+  ],
+  "bro": "ellington-soto-grande-brochure.pdf",
+  "bro_pages": 23,
+  "dev": "Ellington Properties",
+  "src": "Ellington Properties availability, 14 Dec 2026; handover per GenieMap / developer brochure",
+  "price_from": 1696828
+ }
+]

@@ -35,6 +35,8 @@ for _l in STOCK:
     if not _l.get("op_date"): _l["op"] = None  # OP without a date = unclear, leave it out
 _HO_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fyp_handover.json")
 HANDOVER = json.load(open(_HO_F, encoding="utf-8")) if os.path.exists(_HO_F) else {}
+_DEV_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fyp_ellington.json")
+DEVPROJ = json.load(open(_DEV_F, encoding="utf-8")) if os.path.exists(_DEV_F) else []
 for _l in STOCK:
     if _l["id"] in HANDOVER: _l.update(HANDOVER[_l["id"]])
 LISTINGS = [l for l in LISTINGS if l["id"] == "FYP-1001"] + STOCK
@@ -279,7 +281,7 @@ def rel(cur, target):
 def absu(path): return f"https://{DOMAIN}/{path}"
 
 # ---------------------------------------------------------------- layout
-CSS = r""".opl{font-size:13px;color:var(--ink2);margin:2px 0 4px}.opl b{color:var(--ink)}.opl.big{font-size:15px;margin:6px 0 2px}.gal.two{grid-template-columns:1fr 1fr!important}.gal.two img{grid-row:span 2!important;grid-column:auto!important}.hero1{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r);display:block}
+CSS = r""".opl{font-size:13px;color:var(--ink2);margin:2px 0 4px}.opl b{color:var(--ink)}.opl.big{font-size:15px;margin:6px 0 2px}.gal.g3{grid-template-columns:2fr 1fr}.gal.two{grid-template-columns:1fr 1fr!important}.gal.two img{grid-row:span 2!important;grid-column:auto!important}.hero1{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r);display:block}
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin:8px 0 6px}.gal a{display:block;overflow:hidden;border-radius:12px}.gal a:first-child{grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal a:hover img{transform:scale(1.04)}
 .brl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.br{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--sh);cursor:pointer}.br:hover{border-color:var(--teal)}.br .ic{flex:0 0 42px;height:52px;border-radius:6px;background:#fbe9e7;color:#c0392b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}.br b{display:block;line-height:1.3}.br small{color:var(--mute)}
 dialog.dl{border:0;border-radius:var(--r);padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}dialog.dl::backdrop{background:rgba(10,20,30,.55)}dialog.dl form{padding:24px;margin:0}dialog.dl .x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--mute)}
@@ -819,6 +821,58 @@ def p_404():
     return page("en", "404.html", "Not found | FindYourProperty.ae", "Page not found.", body, alt=False)
 
 
+DL = {"en": dict(dev_h="Ellington Properties projects", dev_p="Off-plan homes with units available from the developer now. Prices are the developer's current starting prices.",
+                 from_="From", ho="Handover", plan="Payment plan", sc="Service charge", per="AED per sq ft a year", types="Available homes", beds="Type", size="Size (sq ft)",
+                 price="Price from", loc="Location", map="Open in Google Maps", about="About the project", src="Source", cta="Ask about", more="View project",
+                 br="Brochure", note="Prices and availability change daily. Ask for the current list and floor plans on WhatsApp.", dev="Developer", na="Ask"),
+      "ar": dict(dev_h="مشاريع إلينغتون العقارية", dev_p="منازل على الخارطة بوحدات متاحة من المطور الآن. الأسعار هي أسعار البداية الحالية من المطور.",
+                 from_="من", ho="التسليم", plan="خطة الدفع", sc="رسوم الخدمة", per="درهم للقدم المربع سنوياً", types="المنازل المتاحة", beds="النوع", size="المساحة (قدم مربع)",
+                 price="السعر من", loc="الموقع", map="افتح في خرائط جوجل", about="عن المشروع", src="المصدر", cta="استفسر عن", more="عرض المشروع",
+                 br="الكتيب", note="الأسعار والتوفر تتغير يومياً. اطلب القائمة الحالية والمخططات عبر واتساب.", dev="المطور", na="اسأل")}
+
+def amil(n): return f"AED {n/1e6:.2f}M".replace(".00M", "M")
+
+def dev_cards(lang, cur):
+    d = DL[lang]
+    return '<div class="lst">' + "".join(
+        f'<a class="card" href="{rel(cur, url(lang, "new-projects/" + p["slug"] + "/"))}" style="padding:0;overflow:hidden;color:inherit;text-decoration:none">'
+        f'<img src="{rel(cur, "img/" + p["imgs"][0][0])}" alt="{esc(p["name"])}, {esc(p["area"])}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">'
+        f'<div style="padding:16px"><span class="mute sm">{esc(p["dev"])}</span><h3 style="margin:4px 0">{esc(p["name"] if lang == "en" else p["ar"])}</h3>'
+        f'<p class="sm mute" style="margin:0 0 8px">{esc(p["area"] if lang == "en" else p["area_ar"])}</p>'
+        f'<div class="kv"><span>{esc(d["price"])}</span><b dir="ltr">{amil(p["price_from"])}</b></div><div class="kv"><span>{esc(d["ho"])}</span><b>{esc(p["ho"] if lang == "en" else p["ho_ar"])}</b></div>'
+        f'<div class="kv"><span>{esc(d["types"])}</span><b dir="ltr">{esc(", ".join(b[0] for b in p["beds"]))}</b></div></div></a>' for p in DEVPROJ) + '</div>'
+
+def p_devproject(lang, p):
+    t = S[lang]; d = DL[lang]; cur = url(lang, "new-projects/" + p["slug"] + "/")
+    nm = p["name"] if lang == "en" else p["ar"]; area = p["area"] if lang == "en" else p["area_ar"]
+    gal = f'<div class="gal{" g3" if len(p["imgs"]) == 3 else ""}">' + "".join(f'<a href="{rel(cur, "img/" + f)}"><img src="{rel(cur, "img/" + f)}" alt="{esc(a)}" loading="lazy"></a>' for f, a in p["imgs"]) + '</div>'
+    rows = "".join(f'<tr><td dir="ltr">{esc(b)}</td><td dir="ltr">{lo:,}{"" if lo == hi else " to " + f"{hi:,}"}</td><td dir="ltr">{aed(pr)}</td></tr>' for b, lo, hi, pr in p["beds"])
+    msg = f'{d["cta"]} {p["name"]} ({DOMAIN})'
+    sc = f'AED {p["sc"]} / sq ft' if p.get("sc") else d["na"]
+    br = (f'<a class="br" href="{rel(cur, "brochures/" + p["bro"])}" data-br="{esc(p["bro"])}" download><span class="ic">PDF</span><span><b>{esc(nm)} · {esc(d["br"])}</b>'
+          f'<small>{esc(t["br_pages"].format(n=p["bro_pages"], mb=br_size(p["bro"])))} · {esc(t["br_dl"])}</small></span></a>')
+    body = f"""<section style="padding-top:28px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["projects"], url(lang, "new-projects/")), (nm, cur)])}
+<span class="mute sm">{esc(d["dev"])}: {esc(p["dev"])}</span><h1 style="font-size:clamp(28px,4vw,44px);margin:4px 0">{esc(nm)}</h1><p class="lead" style="margin-top:0">{esc(area)}</p>
+{gal}
+<div class="g2" style="margin-top:24px;align-items:start"><div><h2>{esc(d["about"])}</h2><p>{esc(p["about"] if lang == "en" else p["about_ar"])}</p>
+<h2 style="margin-top:28px">{esc(d["types"])}</h2><div class="tw"><table class="t"><thead><tr><th>{esc(d["beds"])}</th><th>{esc(d["size"])}</th><th>{esc(d["price"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="sm mute">{esc(d["note"])}</p>
+<h2 style="margin-top:28px">{esc(d["br"])}</h2><div class="brl">{br}</div></div>
+<div class="card"><div class="kv"><span>{esc(d["price"])}</span><b dir="ltr">{aed(p["price_from"])}</b></div><div class="kv"><span>{esc(d["ho"])}</span><b>{esc(p["ho"] if lang == "en" else p["ho_ar"])}</b></div>
+<div class="kv"><span>{esc(d["plan"])}</span><b>{esc(p["plan"] if lang == "en" else p["plan_ar"])}</b></div><div class="kv"><span>{esc(d["sc"])}</span><b dir="ltr">{esc(sc)}</b></div>
+<div class="kv"><span>{esc(d["loc"])}</span><b><a href="https://www.google.com/maps/search/?api=1&amp;query={p["ll"].replace(" ", "")}" target="_blank" rel="noopener">{esc(d["map"])}</a></b></div>
+<a class="btn wa" style="width:100%;margin-top:14px;text-align:center" href="{WA}?text={quote(msg)}">{esc(d["cta"])} {esc(nm)}</a>
+<p class="sm mute" style="margin:10px 0 0">{esc(d["src"])}: {esc(p["src"])}</p></div></div></div></section>
+<section class="alt"><div class="w"><h2>{esc(d["dev_h"])}</h2>{dev_cards(lang, cur)}</div></section>"""
+    sch = {"@context": "https://schema.org", "@type": "Residence", "name": p["name"], "description": p["about"], "url": absu(cur),
+           "address": {"@type": "PostalAddress", "addressLocality": p["area"], "addressCountry": "AE"},
+           "geo": {"@type": "GeoCoordinates", "latitude": float(p["ll"].split(",")[0]), "longitude": float(p["ll"].split(",")[1])},
+           "image": [absu("img/" + f) for f, _ in p["imgs"]]}
+    title = f'{p["name"]}, {p["area"]} by Ellington · from {amil(p["price_from"])} | FindYourProperty.ae' if lang == "en" else f'{p["ar"]} من إلينغتون · من {amil(p["price_from"])} | FindYourProperty.ae'
+    desc = (f'{p["name"]} by Ellington Properties in {p["area"]}: {", ".join(b[0] for b in p["beds"])}, from {amil(p["price_from"])}, handover {p["ho"]}, {p["plan"].split(":")[0]} plan. Brochure and WhatsApp enquiry.'
+            if lang == "en" else f'{p["ar"]} من إلينغتون في {p["area_ar"]}: من {amil(p["price_from"])}، التسليم {p["ho_ar"]}.')
+    return page(lang, cur, title, desc, body, [sch, crumbs_schema([(t["home"], url(lang, "")), (t["projects"], url(lang, "new-projects/")), (nm, cur)])], active="projects")
+
 def p_projects(lang):
     t = S[lang]; cur = url(lang, "new-projects/")
     cards = ""
@@ -834,7 +888,8 @@ def p_projects(lang):
                   f'<p><b>{esc(t["insight_l"])}:</b> {esc(L("insight"))}</p><p class="sm mute">{esc(t["proj_price"])} {esc(t["source"])}: {esc(pr["src"])}</p>'
                   f'<a class="btn wa" href="{WA}?text={quote(msg)}">{esc(t["proj_cta"])}</a></div></div></article>')
     body = f"""<section style="padding-top:34px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["projects"], cur)])}
-<h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["proj_h"])}</h1><p class="lead">{esc(t["proj_p"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p><div style="display:grid;gap:20px;margin-top:20px">{cards}</div></div></section>
+<h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["proj_h"])}</h1><p class="lead">{esc(t["proj_p"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p><div style="display:grid;gap:20px;margin-top:20px">{cards}</div>
+{('<h2 style="margin-top:44px">' + esc(DL[lang]["dev_h"]) + '</h2><p class="lead">' + esc(DL[lang]["dev_p"]) + '</p>' + dev_cards(lang, cur)) if DEVPROJ else ""}</div></section>
 <section class="alt"><div class="w g2"><div><h2>{esc(t["req_h"])}</h2><p class="lead">{esc(t["req_p"])}</p></div>{lead_form(lang, "req")}</div></section>"""
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": t["proj_h"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": pr["name"], "url": absu(cur) + "#" + pr["slug"]} for i, pr in enumerate(PROJECTS)]}
     return page(lang, cur, t["proj_title"], t["proj_desc"], body, [il, crumbs_schema([(t["home"], url(lang, "")), (t["projects"], cur)])], active="projects")
@@ -911,6 +966,7 @@ def all_pages():
                 (url(lang, "new-projects/"), p_projects(lang)), (url(lang, "dubai-villa-prices/"), p_prices(lang)), (url(lang, "brochures/"), p_brochures(lang))]
         out += [(url(lang, f'communities/{c["slug"]}/'), p_community(lang, c)) for c in COMMUNITIES]
         out += [(url(lang, f"property/{lslug(l)}/"), p_listing(lang, l)) for l in LISTINGS]
+        out += [(url(lang, f"new-projects/{p['slug']}/"), p_devproject(lang, p)) for p in DEVPROJ]
     out += [("privacy/", p_privacy()), ("guides/buying-a-villa-in-dubai/", p_guide())]
     return out
 
@@ -928,8 +984,9 @@ def build(out):
     need = {c["img"] for c in COMMUNITIES if c.get("img")} | {p["img"] for p in PROJECTS} | {OG_IMG[4:], AGENT_IMG}
     for l in LISTINGS: need.update(l["photos"]); need.add(l["permit_qr"]) if l.get("permit_qr") else None
     for g in GALLERY.values(): need.update(f for f, _ in g)
+    for p in DEVPROJ: need.update(f for f, _ in p["imgs"])
     os.makedirs(os.path.join(out, "brochures"), exist_ok=True)
-    for bl in BROCHURES.values():
+    for bl in list(BROCHURES.values()) + [[(p["bro"],)] for p in DEVPROJ]:
         for f, *_ in bl:
             src = os.path.join(BROCHURE_SRC, f)
             if not os.path.exists(src): raise SystemExit(f"missing brochure {src}")
@@ -956,6 +1013,7 @@ def build(out):
         lf += [f"### {c['name']} ({c['dev']}, {c['area']})", f"Homes: {c['types']}. {c['blurb']}", f"Page: {absu('communities/' + c['slug'] + '/')}"]
         lf += [f"- {g[0]}: {g[2]}" for g in c.get("guide", [])] + ([f"- Source: {c['src']}"] if c.get("guide") else ["- Price guide: ask for the latest DLD sales."]) + [""]
     lf += ["## New projects"] + [f"- {p['name']} ({p['dev']}, {CBY[p['community']]['name']}): {p['units']}, {p['beds']}; {p['size']}; {p['plan']}. {p['insight']}" for p in PROJECTS]
+    lf += ["", "## Ellington Properties projects (developer availability)"] + [f"- {p['name']} ({p['area']}): {', '.join(b[0] for b in p['beds'])}, from {aed(p['price_from'])}, handover {p['ho']}, {p['plan']}. {absu('new-projects/' + p['slug'] + '/')}" for p in DEVPROJ]
     lf += ["", "## Homes for sale"] + [f"- {l['title']}, {CBY[l['community']]['name']}" + (f": {l['beds']} beds" if l.get('beds') else "") + (f", {l['bua']:,} sq ft" if l['bua'] else "") + f", {aed(l['price'])}. {absu('property/' + lslug(l) + '/')}" for l in LISTINGS if show_price(l)]
     lf += ["", "## Buying a villa in Dubai"] + [f"- {h}: {b}" for h, b in GUIDE_EN]
     write(os.path.join(out, "llms-full.txt"), "\n".join(lf) + "\n")
