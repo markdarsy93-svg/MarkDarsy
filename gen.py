@@ -1929,7 +1929,7 @@ PAGES = [  # route, name, summary (for llms.txt)
     ("/dubai-prime-villa-market-report", "Prime villa market report (Q3 2026)", "Q3 2026 Dubai prime villa data: Palm Jumeirah villa price per sq ft, deals and yields vs registered Palm Jebel Ali villa sales, with market context and investor risks."),
     ("/nakheel-palm-jebel-ali", "Nakheel Palm Jebel Ali", "Nakheel as developer of Palm Jebel Ali: construction status, Beach and Coral releases, the August 2026 Frond F launch, and buying direct vs resale."),
     ("/palm-jebel-ali-construction-update", "Completion date & construction update", "When Palm Jebel Ali will be finished: Nakheel's phased handover guidance, construction stage by frond group, milestones and what it means for resale buyers."),
-    ("/palm-jebel-ali-fronds/frond-j", "Frond J (new Nakheel release)", "Frond J Beach Collection release: 33 villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper, Bluejay), 5–6 bedrooms, 7,724–8,558 sq ft built-up, 7,372–7,682 sq ft plots, Nakheel floor plans and masterplan plot numbers, advertised launch prices (AED 26.0M–26.8M, Dec 2026) and what Nakheel has not yet published (payment plan, handover)."),
+    ("/palm-jebel-ali-fronds/frond-j", "Frond J (new Nakheel release)", "Frond J Beach Collection release: 33 villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper, Bluejay), 5–6 bedrooms, 7,724–8,558 sq ft built-up, 7,372–7,682 sq ft plots, floor plans and masterplan plot numbers, advertised launch prices (AED 26.0M–26.8M, Dec 2026) and what Nakheel has not yet published (payment plan, handover)."),
     ("/palm-jebel-ali-fronds/frond-a", "Frond pages (A–F, K–P)", "One page per villa frond, e.g. /palm-jebel-ali-fronds/frond-a to /frond-p: current resale asking prices, construction status, designs and buying guidance for that frond."),
     ("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan", "The developer's brochure, Beach and Coral floor plans, master plan, gallery and payment plan, explained for resale buyers, with a design index and the villa documents to check."),
     ("/beach-collection-resale", "Beach Collection", "Beach Collection design library with Nakheel brochure built-up and floor-by-floor areas, architects and resale guidance."),
@@ -2073,19 +2073,19 @@ def frond_j():
     def lazy(name, alt): return f'<img src="/images/{name}" alt="{esc(alt)}" loading="lazy" decoding="async">'
 
     facts = [
-        ("What it is", f"A new Beach Collection release by Nakheel: {n} beachfront villas in five designs on Frond J.", f'Nakheel Frond J brochure and masterplan (<a href="{FJ_SRC["brochure"]}" target="_blank" rel="noopener">PDF</a>)'),
-        ("Bedrooms", "Five or six bedrooms, every design with a family room and a roof lounge and terrace; G+2 with a lift.", f'Nakheel Frond J floor plans (<a href="{FJ_SRC["plans"]}" target="_blank" rel="noopener">PDF</a>)'),
-        ("Built-up area", f"{bua_lo:,.0f} to {bua_hi:,.0f} sq ft, including terraces and covered garage.", "Nakheel Frond J floor plans"),
-        ("Plot sizes", f"{plot_lo:,.0f} to {plot_hi:,.0f} sq ft.", "Nakheel Frond J floor plans"),
-        ("Architects", "NAGA Architects, WATG, LW Design and SAOTA.", "Nakheel Frond J brochure"),
-        ("Where it sits", "On the left side of the palm near the crown, between Fronds I and K, on Nakheel's frond locator.", "palmjebelali.ae frond locator"),
-        ("Sales status", "Sold through an expression of interest with an AED 50,000 deposit. Nakheel's EOI terms say the development is still being registered with the Dubai authorities, and an EOI cannot be transferred.", f'<a href="{FJ_SRC["eoi"]}" target="_blank" rel="noopener">Nakheel Frond J EOI terms</a>'),
-        ("Asking prices", f"Brokers advertise Frond J villas at {m(ad_lo)}–{m(ad_hi)}, marked as off-plan initial sale.", f"Property Finder and Bayut, {FJ_CHECKED_TXT}"),
-        ("Payment plan", "<b>Not published by Nakheel.</b> Broker adverts mention a 70/30 plan; one portal project page shows 20/60/20. Confirm with the booking form.", "Unconfirmed"),
-        ("Handover", "<b>Not published by Nakheel for Frond J.</b> Portal data shows December 2028 or December 2029. Nakheel's late 2026 to 2027 handover guidance covers Fronds A–F and K–P.", "Unconfirmed"),
-        ("Construction", "Frond J is not part of Nakheel's construction updates, which report on Fronds A–F and K–P.", '<a href="/palm-jebel-ali-construction-update">Construction update</a>'),
+        ("What it is", f"A new Beach Collection release by Nakheel: {n} beachfront villas in five designs on Frond J."),
+        ("Bedrooms", "Five or six bedrooms, every design with a family room and a roof lounge and terrace; G+2 with a lift."),
+        ("Built-up area", f"{bua_lo:,.0f} to {bua_hi:,.0f} sq ft, including terraces and covered garage."),
+        ("Plot sizes", f"{plot_lo:,.0f} to {plot_hi:,.0f} sq ft."),
+        ("Architects", "NAGA Architects, WATG, LW Design and SAOTA."),
+        ("Where it sits", "On the left side of the palm near the crown, between Fronds I and K."),
+        ("Sales status", "Sold through an expression of interest with an AED 50,000 deposit. The development is still being registered with the Dubai authorities, and an expression of interest cannot be transferred."),
+        ("Asking prices", f"Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)} as off-plan initial sale."),
+        ("Payment plan", "<b>Not yet published by Nakheel.</b> A 70/30 plan is being quoted in the market; confirm it with the booking form."),
+        ("Handover", "<b>Not yet published by Nakheel for Frond J.</b> December 2028 to December 2029 is being quoted but is unconfirmed. Nakheel's late 2026 to 2027 handover guidance covers Fronds A–F and K–P."),
+        ("Construction", "Frond J is not yet part of Nakheel's construction updates, which report on Fronds A–F and K–P."),
     ]
-    fact_rows = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td class="small">{c}</td></tr>' for a, b, c in facts)
+    fact_rows = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a, b in facts)
 
     cards = ""
     for name, typ, beds, lay, arch_, a, (plo, phi), ps in D:
@@ -2099,7 +2099,7 @@ def frond_j():
  <div class="fj-body"><span class="eyebrow">Villa {typ} · {len(ps)} of {n} plots</span><h3>{name}</h3>
  <p>{lay}. Architect: {arch_}.</p>
  <p class="fj-nums"><span><b>{a[7]:,.0f}</b> sq ft built-up</span><span><b>{plo:,.0f}–{phi:,.0f}</b> sq ft plot</span></p>
- <details class="more"><summary>Floor plan and areas <span>Nakheel</span></summary>
+ <details class="more"><summary>Floor plan and areas</summary>
  <table class="fj-area">{frows}</table>
  <p class="small">Plot numbers on the Frond J masterplan: {", ".join(f"{typ}{p:03d}" for p in ps)}.</p>
  <a href="/images/pja-frond-j-{s}-floor-plan.webp" target="_blank" rel="noopener">{lazy(f"pja-frond-j-{s}-floor-plan.webp", f"Nakheel floor plan of the {name} villa (Beach Villa {typ}), Frond J")}</a>
@@ -2131,13 +2131,13 @@ def frond_j():
         ("What is Frond J at Palm Jebel Ali?",
          f"Frond J is a Palm Jebel Ali frond on the left side of the palm near the crown, between Fronds I and K. Nakheel's Frond J release is part of the Beach Collection: {n} beachfront villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper and Bluejay), with five or six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots."),
         ("How much is a villa on Frond J?",
-         f"As of {FJ_CHECKED_TXT}, brokers advertise Frond J villas on Property Finder and Bayut at {m(ad_lo)}–{m(ad_hi)}: six-bedroom villas at about AED 26.0M and five-bedroom villas at about AED 26.8M, marked as off-plan initial sale. That is roughly AED {psf_lo:,}–{psf_hi:,} per sq ft of Nakheel's built-up area. Nakheel has not published a Frond J price list."),
+         f"As of {FJ_CHECKED_TXT}, Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)}: six-bedroom villas at about AED 26.0M and five-bedroom villas at about AED 26.8M, marked as off-plan initial sale. That is roughly AED {psf_lo:,}–{psf_hi:,} per sq ft of Nakheel's built-up area. Nakheel has not published a Frond J price list."),
         ("When will Frond J be handed over?",
          "Nakheel has not published a handover date for Frond J. Portal data shows December 2028 or December 2029, which is unconfirmed. Nakheel's phased handover from late 2026 through 2027 refers to the villas on Fronds A–F and K–P."),
         ("What is the Frond J payment plan?",
          "Nakheel has not published the Frond J payment plan. Broker adverts mention a 70/30 plan and one portal shows 20/60/20. Nakheel's expression of interest requires an AED 50,000 deposit; the payment schedule is set in the booking form and SPA."),
         ("Can I buy a Frond J villa on resale?",
-         "Not in the usual way yet. Frond J is at the expression of interest and booking stage, and Nakheel's EOI terms say an EOI cannot be transferred. A resale becomes possible once a buyer holds an SPA and Nakheel issues its no-objection certificate. Until then, resale villas on Fronds A–F and K–P are the alternative, often with earlier handover."),
+         "Not in the usual way yet. Frond J is at the expression of interest and booking stage, and an expression of interest cannot be transferred. A resale becomes possible once a buyer holds an SPA and Nakheel issues its no-objection certificate. Until then, resale villas on Fronds A–F and K–P are the alternative, often with earlier handover."),
         ("Which side of Frond J is sunrise or sunset?",
          "Like every frond, Frond J has two shores. On the Frond J masterplan, odd-numbered plots line one shore and even-numbered plots the other. Nakheel marks orientation as indicative, so check the compass direction on the plot plan of the exact villa."),
     ]
@@ -2149,7 +2149,7 @@ def frond_j():
   <p class="lead">Nakheel's newest Beach Collection release: {n} beachfront villas in five designs, five and six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots. Everything confirmed so far, what is still unconfirmed, and how it compares with resale.</p>
   <div class="btns"><a class="btn btn-gold" href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp Mark about Frond J</a><a class="btn btn-line" href="tel:{TEL}">Call {PHONE}</a></div></div>
  <figure class="reveal" style="margin:0"><div class="ph">{img("pja-frond-j-cyan-sky-beach-side.webp", "Developer CGI: Cyan Sky villa on Frond J, Palm Jebel Ali, from the beach", eager=True)}</div>
-  <figcaption class="small" style="padding-top:10px">Cyan Sky, from the beach. Developer CGI from Nakheel's Frond J brochure.</figcaption></figure>
+  <figcaption class="small" style="padding-top:10px">Cyan Sky, from the beach. Developer CGI.</figcaption></figure>
 </div></section>
 
 <section class="sec-dark"><div class="wrap">
@@ -2158,8 +2158,8 @@ def frond_j():
 
 <section><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">The facts</span><h2>What is confirmed, and what is not.</h2>
- <p class="lead">Each line names its source. Where Nakheel has not published something, it says so.</p></div>
- <div class="table-wrap reveal"><table class="fj-facts"><thead><tr><th>Item</th><th>Frond J</th><th>Source</th></tr></thead><tbody>{fact_rows}</tbody></table></div>
+ <p class="lead">Where Nakheel has not yet published something, it says so.</p></div>
+ <div class="table-wrap reveal"><table class="fj-facts"><thead><tr><th>Item</th><th>Frond J</th></tr></thead><tbody>{fact_rows}</tbody></table></div>
 </div></section>
 
 <section class="sec-cream"><div class="wrap">
@@ -2168,23 +2168,23 @@ def frond_j():
  <div class="fj-mp reveal"><figure style="margin:0"><a href="/images/pja-frond-j-masterplan-plots.webp" target="_blank" rel="noopener">{lazy("pja-frond-j-masterplan-plots.webp", "Close-up of the Frond J plots on Nakheel's masterplan, numbered by villa type")}</a>
  <figcaption class="small" style="padding-top:10px">The {n} plots, close up.</figcaption></figure>
  <figure style="margin:0"><a href="/images/pja-frond-j-masterplan.webp" target="_blank" rel="noopener">{lazy("pja-frond-j-masterplan.webp", "Nakheel masterplan of Frond J, Palm Jebel Ali, with plot numbers by villa type")}</a>
- <figcaption class="small" style="padding-top:10px">Nakheel's Frond J masterplan (brochure, December 2026). Tap either image to open it full size.</figcaption></figure></div>
+ <figcaption class="small" style="padding-top:10px">The Frond J masterplan. Tap either image to open it full size.</figcaption></figure></div>
  <div class="reveal fj-plots">
   <div><span class="eyebrow">Even-numbered shore</span><ul>{plot_row(range(2, 33, 2))}</ul></div>
   <div><span class="eyebrow">Odd-numbered shore</span><ul>{plot_row(range(1, 34, 2))}</ul></div>
   <ul class="fj-legend">{legend}</ul>
  </div>
- <p class="note">Plot numbers and villa types as drawn on Nakheel's masterplan. Nakheel states plans, areas and orientation are indicative and refers buyers to the SPA. Ask Mark which plots are still available and which way each faces.</p>
+ <p class="note">Plot numbers and villa types as drawn on the masterplan. Nakheel states plans, areas and orientation are indicative and refers buyers to the SPA. Ask Mark which plots are still available and which way each faces.</p>
 </div></section>
 
 <section><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">Five designs</span><h2>The Frond J villas.</h2>
- <p class="lead">Areas from Nakheel's Frond J floor plans. They can differ slightly from the same design on other fronds.</p></div>
+ <p class="lead">Areas from the Frond J floor plans. They can differ slightly from the same design on other fronds.</p></div>
  <div class="table-wrap reveal"><table><thead><tr><th>Design</th><th>Beds</th><th>Architect</th><th>Built-up</th><th>Plot</th><th>Plots</th></tr></thead><tbody>{design_rows}</tbody></table></div>
  <div class="fj-grid">{cards}<div class="card reveal fj-cta"><span class="eyebrow">Brochure, plans and availability</span><h3>Get the Frond J pack.</h3>
  <p>Mark sends Nakheel's Frond J brochure, floor plans, the plots still available and the latest prices, with a comparison against resale villas of the same design.</p>
  <div class="btns"><a class="btn btn-gold" href="{wa("Hello Mark, please send me the Frond J brochure, floor plans, available plots and prices.")}" target="_blank" rel="noopener">Request on WhatsApp</a></div></div></div>
- <p class="note">Images are developer CGIs and floor plans from Nakheel's Frond J brochure, shown for illustration. Swimming pools and landscaping are not included in Nakheel's specification and are the owner's responsibility.</p>
+ <p class="note">Images are developer CGIs and floor plans, shown for illustration. Swimming pools and landscaping are not included in Nakheel's specification and are the owner's responsibility.</p>
 </div></section>
 
 <section class="sec-cream"><div class="wrap">
@@ -2193,7 +2193,7 @@ def frond_j():
   <div class="reveal"><div class="table-wrap"><table><thead><tr><th>Bedrooms</th><th>Advertised asking price</th></tr></thead><tbody>
    {"".join(f"<tr><td>{b} bedrooms</td><td>AED {lo:,} – {hi:,}</td></tr>" for b, (lo, hi) in sorted(FJ_ADS.items()))}
   </tbody></table></div>
-  <p class="small">Adverts on Property Finder and Bayut, {FJ_CHECKED_TXT}, all marked off-plan initial sale. That is about AED {psf_lo:,}–{psf_hi:,} per sq ft of Nakheel's built-up area. Portals mix plot and built-up figures, so areas here come from Nakheel's floor plans.</p></div>
+  <p class="small">Advertised {FJ_CHECKED_TXT}, off-plan initial sale. That is about AED {psf_lo:,}–{psf_hi:,} per sq ft of built-up area.</p></div>
   <div class="reveal"><h3>Resale on the other fronds</h3>
   <p>Five- and six-bedroom resale villas in the <a href="/dubai-property-atlas">Property Atlas</a> ask {m(rs_lo)}–{m(rs_hi)}, a median of AED {rs_psf:,} per sq ft, on fronds Nakheel reports at an advanced construction stage. On a resale, part of the price is already paid to Nakheel and handover is closer.</p>
   <div class="btns"><a class="btn btn-line" href="/palm-jebel-ali-resale-cash-calculator">Work out the cash needed on a resale</a></div></div>
@@ -2214,15 +2214,14 @@ def frond_j():
 
 <section class="sec-dark"><div class="wrap narrow center reveal">
  <span class="eyebrow">Frond J owners</span><h2>Reserved a villa on Frond J?</h2>
- <p class="lead" style="margin:0 auto">Nakheel's EOI terms say an expression of interest cannot be transferred. Once you hold an SPA, a resale needs Nakheel's no-objection certificate. Mark can review your position confidentially and tell you when and how a resale could work.</p>
+ <p class="lead" style="margin:0 auto">An expression of interest cannot be transferred. Once you hold an SPA, a resale needs Nakheel's no-objection certificate. Mark can review your position confidentially and tell you when and how a resale could work.</p>
  <div class="btns" style="justify-content:center"><a class="btn btn-gold" href="{wa(msg_own)}" target="_blank" rel="noopener">Speak to Mark in confidence</a><a class="btn btn-line" href="/sell-your-palm-jebel-ali-villa" style="color:inherit">Selling a villa</a></div>
 </div></section>
 
 <section><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">Location</span><h2>Where Frond J sits.</h2></div>
- <div class="reveal">{frond_map(link=False, focus="J")}<p class="note center">Frond J is marked in gold, on the left side near the crown between Fronds I and K, lettered from Nakheel's frond locator.</p></div>
- <p class="note">Sources: Nakheel, <a href="{FJ_SRC["page"]}" target="_blank" rel="noopener">Palm Jebel Ali Frond J</a>, <a href="{FJ_SRC["brochure"]}" target="_blank" rel="noopener">Frond J brochure</a>, <a href="{FJ_SRC["plans"]}" target="_blank" rel="noopener">Frond J floor plans</a> and <a href="{FJ_SRC["eoi"]}" target="_blank" rel="noopener">EOI terms</a>; Property Finder and Bayut adverts checked {FJ_CHECKED_TXT}. Palm Jebel Ali and Nakheel names and imagery remain their owners' property.</p>
- <nav class="names" aria-label="All fronds" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">{"".join(f'<a href="/palm-jebel-ali-fronds/frond-{x.lower()}"{" aria-current=page" if x == "J" else ""}>{x}</a>' for x in FRONDS_NAV)}</nav>
+ <div class="reveal">{frond_map(link=False, focus="J")}<p class="note center">Frond J is marked in gold, on the left side near the crown between Fronds I and K.</p></div>
+ <p class="note">Palm Jebel Ali and Nakheel names and imagery remain their owners' property.</p> <nav class="names" aria-label="All fronds" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">{"".join(f'<a href="/palm-jebel-ali-fronds/frond-{x.lower()}"{" aria-current=page" if x == "J" else ""}>{x}</a>' for x in FRONDS_NAV)}</nav>
 </div></section>
 <!--FAQ-->
 {cta_band("Looking at Frond J?", "Tell Mark your budget, bedrooms and preferred shore. You receive up to three options, Frond J plots and resale villas, compared on position, design and payments.", msg)}
