@@ -885,7 +885,7 @@ def p_projects(lang):
                   f'<h2 style="font-size:26px;margin-top:6px">{esc(pr["name"] if lang == "en" else pr["ar"])}</h2>'
                   f'<div class="kv"><span>{esc(t["status_l"])}</span><b>{esc(L("status"))}</b></div><div class="kv"><span>{esc(t["units_l"])}</span><b>{esc(L("units"))}, {esc(L("beds"))}</b></div>'
                   f'<div class="kv"><span>{esc(t["size_l"])}</span><b>{esc(L("size"))}</b></div><div class="kv"><span>{esc(t["plan_l"])}</span><b>{esc(L("plan"))}</b></div>'
-                  f'<p><b>{esc(t["insight_l"])}:</b> {esc(L("insight"))}</p><p class="sm mute">{esc(t["proj_price"])} {esc(t["source"])}: {esc(pr["src"])}</p>'
+                  f'<p><b>{esc(t["insight_l"])}:</b> {esc(L("insight"))}</p>'
                   f'<a class="btn wa" href="{WA}?text={quote(msg)}">{esc(t["proj_cta"])}</a></div></div></article>')
     body = f"""<section style="padding-top:34px"><div class="w">{crumbs(lang, cur, [(t["home"], url(lang, "")), (t["projects"], cur)])}
 <h1 style="font-size:clamp(28px,4vw,42px)">{esc(t["proj_h"])}</h1><p class="lead">{esc(t["proj_p"])}</p><p class="sm mute">{UPDATED_TXT[lang]}</p><div style="display:grid;gap:20px;margin-top:20px">{cards}</div>
