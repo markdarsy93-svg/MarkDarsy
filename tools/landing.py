@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Lead-generation landing pages (ads destinations) for Mark Darsy.
 
-Builds site/lp/<slug>/index.html for Athlon, Palm Jebel Ali and Nad Al Sheba Gardens.
+Builds site/lp/<slug>/index.html for Palm Jebel Ali.
+(Athlon and Nad Al Sheba Gardens pages removed 13 Dec 2026 at Mark's request; see git history.)
 Pages are noindex (paid/social traffic only) and are not linked from the main site nav.
 
   python3 tools/landing.py            -> writes into site/lp/
@@ -38,35 +39,6 @@ def esc(s): return html.escape(s, quote=True)
 
 PAGES = [
   dict(
-    slug="athlon",
-    name="Athlon by Aldar",
-    short="Athlon",
-    title="Athlon by Aldar | Villas & Townhouses | Mark Darsy, Villa Specialist",
-    desc="Athlon by Aldar in Dubailand: 3 and 4-bed townhouses, 3 to 6-bed villas. Ask Mark Darsy for floor plans, prices and payment plan, or a free valuation of your Athlon home.",
-    eyebrow="Aldar · Dubailand, Dubai",
-    h1="Athlon by Aldar.<br><em>Homes made for movement.</em>",
-    hero="athlon-clubhouse.webp",
-    hero_alt="Athlon Signature Clubhouse at dusk, developer render",
-    facts=[("4.6 km", "trail-running loop"), ("3.7 km", "cycling loop, linked to Al Qudra"), ("7", "clubhouses"), ("25 min", "to DXB airport (developer figure)")],
-    about_h="The first community in Dubai built around active living.",
-    about=("Aldar designed Athlon with wellbeing experts so that every home is never more than 5 minutes from the next activity. "
-           "A 2.2 km family loop, padel courts, a pump track, splash pads, lap and family pools, a skate park and a Signature Clubhouse you can cycle through. "
-           "Athlon is set within one of the largest green spaces in Dubai, about 30 minutes from Jumeirah Beach (developer figure)."),
-    units=[("Townhouses", "3 and 4 bedrooms", "4-plex cluster townhouses, Type 1 and Type 2."),
-           ("Standard villas", "3, 4 and 5 bedrooms", "Detached villas, Type 1 and Type 2 designs."),
-           ("Premium villas", "4, 5 and 6 bedrooms", "Horizon and Pillar designs on larger footprints.")],
-    gallery=[("athlon-townhouses.webp", "Athlon 4-plex townhouses, front, developer render"),
-             ("athlon-premium-villa.webp", "Athlon premium villa, developer render"),
-             ("athlon-interior.webp", "Athlon villa living room, light scheme, developer render"),
-             ("athlon-loop.webp", "Athlon cycling and running loop, developer render")],
-    split=("athlon-masterplan.webp", "Athlon master plan aerial view, developer render"),
-    types=["3-bed townhouse", "4-bed townhouse", "3-bed villa", "4-bed villa", "5-bed villa", "6-bed premium villa", "Not sure yet"],
-    budgets=["Under AED 3M", "AED 3M – 4M", "AED 4M – 5M", "AED 5M – 7M", "AED 7M+"],
-    owner_h="Own a home in Athlon?",
-    creds=None,
-    img_note="Images: Aldar's Athlon brochure, developer renders.",
-  ),
-  dict(
     slug="palm-jebel-ali",
     name="Palm Jebel Ali",
     short="Palm Jebel Ali",
@@ -94,31 +66,6 @@ PAGES = [
     owner_h="Own a villa on Palm Jebel Ali?",
     creds=["AED 200M+ in Palm Jebel Ali transactions", "Direct purchase experience with Nakheel", "VIP access to selected developer stock"],
     img_note="Villa images are developer conceptual imagery, not a specific resale villa; aerial photograph supplied by Mark Darsy.",
-  ),
-  dict(
-    slug="nad-al-sheba-gardens",
-    name="Nad Al Sheba Gardens",
-    short="Nad Al Sheba Gardens",
-    title="Nad Al Sheba Gardens Villas | Meraas | Mark Darsy, Villa Specialist",
-    desc="Nad Al Sheba Gardens by Meraas: townhouses and 4 to 7-bed villas around a swimmable lagoon. Ask Mark Darsy for floor plans, prices and payment plan, or a free valuation.",
-    eyebrow="Meraas · Nad Al Sheba, Dubai",
-    h1="Nad Al Sheba Gardens.<br><em>Family villas around a lagoon.</em>",
-    hero=None,
-    hero_alt="",
-    facts=[("Meraas", "master developer"), ("3–7", "bedrooms, townhouses and villas"), ("Lagoon", "swimmable, with beach-style shores"), ("Gated", "family community")],
-    about_h="A gated Meraas community close to Meydan and Downtown.",
-    about=("Nad Al Sheba Gardens is a gated villa community by Meraas, built in phases around landscaped parks and a swimmable lagoon. "
-           "Homes range from 3-bedroom townhouses to 4 to 7-bedroom villas with open-plan layouts, and the newer phases add larger villas facing the water and green spaces. "
-           "Phases, layouts and availability differ, so tell Mark which phase or size you want and he will send what is available now."),
-    units=[("Townhouses", "3 bedrooms", "Family townhouses in the earlier and newer phases."),
-           ("Villas", "4 and 5 bedrooms", "Detached villas, open-plan with double-height living in newer designs."),
-           ("Large villas", "6 and 7 bedrooms", "Selected larger villas on the lagoon and parks. Ask for what is available now.")],
-    gallery=[],
-    types=["3-bed townhouse", "4-bed villa", "5-bed villa", "6-bed villa", "7-bed villa", "Not sure yet"],
-    budgets=["Under AED 5M", "AED 5M – 8M", "AED 8M – 12M", "AED 12M – 20M", "AED 20M+"],
-    owner_h="Own a home in Nad Al Sheba Gardens?",
-    creds=None,
-    img_note="",
   ),
 ]
 

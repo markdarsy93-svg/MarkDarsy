@@ -9,7 +9,7 @@
  *    Execute as: Me.  Who has access: Anyone.  Click Deploy, then Allow.
  * 4. Copy the Web app URL (ends in /exec) and set SHEET_URL in tools/landing.py.
  *
- * Each enquiry from /lp/athlon, /lp/palm-jebel-ali and /lp/nad-al-sheba-gardens appends one row.
+ * Each enquiry from /lp/palm-jebel-ali appends one row.
  */
 var HEADERS = ['Received (Dubai)', 'Page', 'Intent', 'Name', 'Phone', 'Email', 'Property type', 'Budget',
   'Unit / plot', 'Timeline', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid', 'URL', 'Status', 'Notes'];
