@@ -513,7 +513,7 @@ def home():
   <div class="direct"><span class="small">Email</span><p style="margin:6px 0 18px;font:500 22px/1.35 var(--serif)"><a href="mailto:mark@palmjebelali-resale.com" style="font:inherit;display:inline;margin:0">mark@palmjebelali-resale.com</a></p></div>
   <div class="direct"><span class="small">Office</span><p style="margin:6px 0 4px;font:500 22px/1.35 var(--serif)">Regalia Tower, 1st Floor<br>Business Bay, Dubai, UAE</p><a class="link" href="{MAPS}" target="_blank" rel="noopener" style="font:600 13px var(--sans);display:inline-block;margin:6px 0 0">Get directions</a></div>
   <div class="btns" style="margin-top:26px"><a class="btn btn-line" href="tel:{TEL}">Call Mark</a><a class="btn btn-gold" href="{VCF}" download>Save Mark's contact</a></div>
-  <figure class="vqr"><img src="/images/mark-darsy-contact-qr.svg" alt="QR code with Mark Darsy's contact card" loading="lazy" width="120" height="120"><figcaption class="small">On a computer? Scan with your phone camera to save Mark's number.</figcaption></figure>
+  <figure class="vqr"><img src="/images/mark-darsy-contact-qr.svg" alt="QR code with Mark Darsy's contact card" width="120" height="120"><figcaption class="small">On a computer? Scan with your phone camera to save Mark's number.</figcaption></figure>
  </div>
  <form class="form reveal" data-wa="Hello Mark, here is my Palm Jebel Ali brief:">
   {field("Your name", '<input name="name" autocomplete="name" required>')}
