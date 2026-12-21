@@ -485,3 +485,9 @@ table.sortable th::after{content:" ↕";opacity:.35;font-size:10px}
 .fj-mp>*{min-width:0}.fj-mp img{display:block;width:100%;height:auto}
 @media (max-width:760px){.fj-mp{grid-template-columns:1fr}}
 .fj-cta{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,40px)}
+
+/* Save-contact QR (desktop only) */
+.vqr{display:flex;align-items:center;gap:16px;margin:22px 0 0}
+.vqr img{width:120px;height:120px;background:#fff;padding:8px;border:1px solid var(--line,#ddd)}
+.vqr figcaption{max-width:240px}
+@media (max-width:720px){.vqr{display:none}}
