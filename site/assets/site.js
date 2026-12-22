@@ -60,6 +60,20 @@
     });
   });
 
+  /* short lead form: emails Mark the request, no WhatsApp needed (Mark 22 Dec) */
+  $$('form[data-lead]').forEach(function(fm){
+    fm.addEventListener('submit',function(e){e.preventDefault();
+      var lines=[fm.getAttribute('data-lead')];
+      $$('.field',fm).forEach(function(fl){var l=$('label',fl),i=$('input,select',fl);if(!l||!i)return;var val=(i.value||'').trim();if(val)lines.push(l.textContent+': '+val)});
+      var msg=lines.join('\n');
+      sendLead(fm,msg);lead('lead_form');
+      try{if(window.gtag)gtag('event','resale_list_request',{page_path:location.pathname})}catch(err){}
+      var ok=fm.querySelector('.sent');
+      if(ok){ok.innerHTML='Thank you. Mark will send you the list on WhatsApp shortly. <a href="'+WA+encodeURIComponent('Hello Mark, I just asked for the Palm Jebel Ali resale list on your website.\n'+msg)+'" target="_blank" rel="noopener">Message him now</a>'}
+      var btn=fm.querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Request sent'}
+    });
+  });
+
   /* frond map: start scrolled to the centre on narrow screens */
   $$('.mp-scroll').forEach(function(m){if(m.scrollWidth>m.clientWidth)m.scrollLeft=(m.scrollWidth-m.clientWidth)/2});
   /* listings */
