@@ -9,7 +9,7 @@ PHONE = "+971 58 541 4999"
 TEL = "+971585414999"
 VCF = "/mark-darsy.vcf"
 WA = "https://wa.me/971585414999"
-VER = "27"
+VER = "28"
 ADDRESS = "Regalia Tower, 1st Floor, Business Bay, Dubai, UAE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Regalia+Tower+Business+Bay+Dubai"
 
@@ -226,8 +226,24 @@ def _wa_rows(html):
         return t.replace(body.group(1), nb, 1)
     return _re.sub(r"<table(?![^>]*\bcmp\b)[^>]*>.*?</table>", one, html, flags=_re.S)
 
+def lead_box():
+    """Short email lead form on every page without its own form (Mark 22 Dec: "we are not getting leads")."""
+    return f'''<section class="sec-cream leadbox" id="get-list"><div class="wrap leadbox-grid">
+ <div><span class="eyebrow">Palm Jebel Ali resale list</span><h2>Get the current resale list.</h2>
+  <p class="lead">Leave your name, WhatsApp number and budget. Mark sends you the villas for sale now, with asking prices and payment position.</p></div>
+ <form class="form" data-lead="Palm Jebel Ali resale list request">
+  {field("Your name", '<input name="name" autocomplete="name" required>')}
+  {field("WhatsApp number", '<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+971 or your country code" required><input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">')}
+  {field("Budget", sel("budget", ["Below AED 20M", "AED 20M–25M", "AED 25M–30M", "AED 30M–40M", "AED 40M+", "To discuss"]), True)}
+  <div class="full"><button class="btn btn-gold" type="submit" style="width:100%">Send me the list</button></div>
+ </form>
+</div></section>
+'''
+
 def write(route, content):
     content = _wa_rows(content)
+    if "data-wa=" not in content and "data-lead=" not in content and route != "/404" and "</main>" in content:
+        content = content.replace("</main>", lead_box() + "</main>", 1)
     d = OUT if route == "/" else os.path.join(OUT, route.strip("/"))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
@@ -1931,7 +1947,7 @@ PAGES = [  # route, name, summary (for llms.txt)
     ("/dubai-prime-villa-market-report", "Prime villa market report (Q3 2026)", "Q3 2026 Dubai prime villa data: Palm Jumeirah villa price per sq ft, deals and yields vs registered Palm Jebel Ali villa sales, with market context and investor risks."),
     ("/nakheel-palm-jebel-ali", "Nakheel Palm Jebel Ali", "Nakheel as developer of Palm Jebel Ali: construction status, Beach and Coral releases, the August 2026 Frond F launch, and buying direct vs resale."),
     ("/palm-jebel-ali-construction-update", "Completion date & construction update", "When Palm Jebel Ali will be finished: Nakheel's phased handover guidance, construction stage by frond group, milestones and what it means for resale buyers."),
-    ("/palm-jebel-ali-fronds/frond-j", "Frond J (new Nakheel release)", "Frond J Beach Collection release: 33 villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper, Bluejay), 5–6 bedrooms, 7,724–8,558 sq ft built-up, 7,372–7,682 sq ft plots, floor plans and masterplan plot numbers, advertised launch prices (AED 26.0M–26.8M, Dec 2026) and what Nakheel has not yet published (payment plan, handover)."),
+    ("/palm-jebel-ali-fronds/frond-j", "Frond J (new Nakheel release)", "Frond J Beach Collection release: 33 villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper, Bluejay), 5–6 bedrooms, 7,724–8,558 sq ft built-up, 7,372–7,682 sq ft plots, floor plans and masterplan plot numbers, advertised launch prices (AED 26.0M–26.8M, Dec 2026) and Nakheel's price sheet: 20% at booking, 50% in 8 instalments April 2027 to August 2029, 30% on completion, estimated March 2030."),
     ("/palm-jebel-ali-fronds/frond-a", "Frond pages (A–F, K–P)", "One page per villa frond, e.g. /palm-jebel-ali-fronds/frond-a to /frond-p: current resale asking prices, construction status, designs and buying guidance for that frond."),
     ("/palm-jebel-ali-brochure-floor-plans", "Brochure, floor plans & payment plan", "The developer's brochure, Beach and Coral floor plans, master plan, gallery and payment plan, explained for resale buyers, with a design index and the villa documents to check."),
     ("/beach-collection-resale", "Beach Collection", "Beach Collection design library with Nakheel brochure built-up and floor-by-floor areas, architects and resale guidance."),
@@ -2082,9 +2098,9 @@ def frond_j():
         ("Architects", "NAGA Architects, WATG, LW Design and SAOTA."),
         ("Where it sits", "On the left side of the palm near the crown, between Fronds I and K."),
         ("Sales status", "Sold through an expression of interest with an AED 50,000 deposit. The development is still being registered with the Dubai authorities, and an expression of interest cannot be transferred."),
-        ("Asking prices", f"Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)} as off-plan initial sale."),
-        ("Payment plan", "<b>Not yet published by Nakheel.</b> A 70/30 plan is being quoted in the market; confirm it with the booking form."),
-        ("Handover", "<b>Not yet published by Nakheel for Frond J.</b> December 2028 to December 2029 is being quoted but is unconfirmed. Nakheel's late 2026 to 2027 handover guidance covers Fronds A–F and K–P."),
+        ("Prices", "Nakheel's Frond J price sheet: five-bedroom villas from AED 26.81M, six-bedroom villas from AED 26.03M."),
+        ("Payment plan", "20% at booking, then 50% in 8 instalments from April 2027 to August 2029, and the final 30% in March 2030 (Nakheel price sheet)."),
+        ("Completion", "Estimated March 2030 on Nakheel's price sheet. Nakheel's late 2026 to 2027 handover guidance covers Fronds A–F and K–P, not Frond J."),
         ("Construction", "Frond J is not yet part of Nakheel's construction updates, which report on Fronds A–F and K–P."),
     ]
     fact_rows = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a, b in facts)
@@ -2133,11 +2149,11 @@ def frond_j():
         ("What is Frond J at Palm Jebel Ali?",
          f"Frond J is a Palm Jebel Ali frond on the left side of the palm near the crown, between Fronds I and K. Nakheel's Frond J release is part of the Beach Collection: {n} beachfront villas in five designs (Cyan Sky, Baia Luna, Wave Crest, Ocean Whisper and Bluejay), with five or six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots."),
         ("How much is a villa on Frond J?",
-         f"As of {FJ_CHECKED_TXT}, Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)}: six-bedroom villas at about AED 26.0M and five-bedroom villas at about AED 26.8M, marked as off-plan initial sale. That is roughly AED {psf_lo:,}–{psf_hi:,} per sq ft of Nakheel's built-up area. Nakheel has not published a Frond J price list."),
+         f"As of {FJ_CHECKED_TXT}, Frond J villas are advertised at {m(ad_lo)}–{m(ad_hi)}: six-bedroom villas at about AED 26.0M and five-bedroom villas at about AED 26.8M, in line with Nakheel's price sheet (five bedrooms from AED 26.81M, six bedrooms from AED 26.03M). That is roughly AED {psf_lo:,}–{psf_hi:,} per sq ft of Nakheel's built-up area."),
         ("When will Frond J be handed over?",
-         "Nakheel has not published a handover date for Frond J. Portal data shows December 2028 or December 2029, which is unconfirmed. Nakheel's phased handover from late 2026 through 2027 refers to the villas on Fronds A–F and K–P."),
+         "Nakheel's Frond J price sheet gives an estimated completion of March 2030, when the final 30% is due. Nakheel's phased handover from late 2026 through 2027 refers to the villas on Fronds A–F and K–P, not Frond J."),
         ("What is the Frond J payment plan?",
-         "Nakheel has not published the Frond J payment plan. Broker adverts mention a 70/30 plan and one portal shows 20/60/20. Nakheel's expression of interest requires an AED 50,000 deposit; the payment schedule is set in the booking form and SPA."),
+         "Nakheel's Frond J price sheet sets 20% at booking, 50% in 8 instalments from April 2027 to August 2029, and 30% on completion in March 2030. The expression of interest requires an AED 50,000 deposit; the booking form and SPA confirm each due date."),
         ("Can I buy a Frond J villa on resale?",
          "Not in the usual way yet. Frond J is at the expression of interest and booking stage, and an expression of interest cannot be transferred. A resale becomes possible once a buyer holds an SPA and Nakheel issues its no-objection certificate. Until then, resale villas on Fronds A–F and K–P are the alternative, often with earlier handover."),
         ("Which side of Frond J is sunrise or sunset?",
@@ -2148,7 +2164,7 @@ def frond_j():
 <section class="phero"><div class="wrap phero-grid">
  <div class="reveal"><span class="eyebrow"><a href="/palm-jebel-ali-fronds" style="color:inherit">Fronds A–P</a> · New release · Checked {FJ_CHECKED_TXT}</span>
   <h1>Frond J, Palm Jebel Ali.</h1>
-  <p class="lead">Nakheel's newest Beach Collection release: {n} beachfront villas in five designs, five and six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots. Everything confirmed so far, what is still unconfirmed, and how it compares with resale.</p>
+  <p class="lead">Nakheel's newest Beach Collection release: {n} beachfront villas in five designs, five and six bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft built-up on {plot_lo:,.0f}–{plot_hi:,.0f} sq ft plots. Prices, payment plan, floor plans and how it compares with resale.</p>
   <div class="btns"><a class="btn btn-gold" href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp Mark about Frond J</a><a class="btn btn-line" href="tel:{TEL}">Call {PHONE}</a></div></div>
  <figure class="reveal" style="margin:0"><div class="ph">{img("pja-frond-j-cyan-sky-beach-side.webp", "Developer CGI: Cyan Sky villa on Frond J, Palm Jebel Ali, from the beach", eager=True)}</div>
   <figcaption class="small" style="padding-top:10px">Cyan Sky, from the beach. Developer CGI.</figcaption></figure>
@@ -2160,7 +2176,7 @@ def frond_j():
 
 <section><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">The facts</span><h2>What is confirmed, and what is not.</h2>
- <p class="lead">Where Nakheel has not yet published something, it says so.</p></div>
+ <p class="lead">From Nakheel's brochure, floor plans and price sheet.</p></div>
  <div class="table-wrap reveal"><table class="fj-facts"><thead><tr><th>Item</th><th>Frond J</th></tr></thead><tbody>{fact_rows}</tbody></table></div>
 </div></section>
 
@@ -2229,7 +2245,7 @@ def frond_j():
 {cta_band("Looking at Frond J?", "Tell Mark your budget, bedrooms and preferred shore. You receive up to three options, Frond J plots and resale villas, compared on position, design and payments.", msg)}
 '''
     return page(FJ_ROUTE, f"Frond J Palm Jebel Ali: {n} Beach Villas, Floor Plans & Prices | Mark Darsy",
-                f"Frond J Palm Jebel Ali: Nakheel's new Beach Collection release of {n} villas in five designs, 5–6 bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft. Floor plans, masterplan, advertised prices and what is unconfirmed.",
+                f"Frond J Palm Jebel Ali: Nakheel's new Beach Collection release of {n} villas in five designs, 5–6 bedrooms, {bua_lo:,.0f}–{bua_hi:,.0f} sq ft. Floor plans, masterplan, Nakheel prices and payment plan.",
                 "pja-frond-j-cyan-sky-beach-side.webp", body, faq=fq, crumb="Frond J", parent=("/palm-jebel-ali-fronds", "Fronds A–P"))
 
 

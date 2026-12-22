@@ -491,3 +491,9 @@ table.sortable th::after{content:" ↕";opacity:.35;font-size:10px}
 .vqr img{width:120px;height:120px;background:#fff;padding:8px;border:1px solid var(--line,#ddd)}
 .vqr figcaption{max-width:240px}
 @media (max-width:720px){.vqr{display:none}}
+
+/* lead box (22 Dec) */
+.leadbox-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.leadbox-grid{grid-template-columns:1fr 1fr;gap:56px}}
+.leadbox h2{margin:.2em 0 .4em}
+.leadbox .sent a{color:inherit;text-decoration:underline}
