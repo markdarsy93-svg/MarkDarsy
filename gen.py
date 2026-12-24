@@ -9,7 +9,7 @@ PHONE = "+971 58 541 4999"
 TEL = "+971585414999"
 VCF = "/mark-darsy.vcf"
 WA = "https://wa.me/971585414999"
-VER = "27"
+VER = "29"
 ADDRESS = "Regalia Tower, 1st Floor, Business Bay, Dubai, UAE"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Regalia+Tower+Business+Bay+Dubai"
 
@@ -164,7 +164,7 @@ def footer(extra=""):
     <p style="margin-top:22px">Broker registration (BRN) {BRN}<br>{ADDRESS}<br><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></p>
     <p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:mark@palmjebelali-resale.com">mark@palmjebelali-resale.com</a><br><a href="{WA}" target="_blank" rel="noopener">WhatsApp Mark</a><br><a href="{INSTAGRAM}" target="_blank" rel="noopener me">Instagram</a><br><a href="{YOUTUBE}" target="_blank" rel="noopener me">YouTube</a><br><a href="{VCF}" download>Save contact to your phone</a></p>
    </div>
-   <nav aria-label="Villas"><a href="/dubai-property-atlas">Property Atlas</a><a href="/palm-jebel-ali-beachfront-villas">Beachfront villas &amp; mansions</a><a href="/palm-jebel-ali-master-plan">Master plan</a><a href="/palm-jebel-ali-construction-update">Construction update</a><a href="/palm-jebel-ali-fronds">Frond by frond</a><a href="/beach-collection-resale">Beach Villas</a><a href="/coral-collection-resale">Coral Villas</a><a href="/palm-jebel-ali-brochure-floor-plans">Brochure &amp; floor plans</a><a href="/palm-jebel-ali-position-guide">Position Guide</a><a href="/palm-jebel-ali-villa-prices">Villa prices</a></nav>
+   <nav aria-label="Villas"><a href="/dubai-property-atlas">Property Atlas</a><a href="/palm-jebel-ali-beachfront-villas">Beachfront villas &amp; mansions</a><a href="/palm-jebel-ali-3d-map">3D map</a><a href="/palm-jebel-ali-master-plan">Master plan</a><a href="/palm-jebel-ali-construction-update">Construction update</a><a href="/palm-jebel-ali-fronds">Frond by frond</a><a href="/beach-collection-resale">Beach Villas</a><a href="/coral-collection-resale">Coral Villas</a><a href="/palm-jebel-ali-brochure-floor-plans">Brochure &amp; floor plans</a><a href="/palm-jebel-ali-position-guide">Position Guide</a><a href="/palm-jebel-ali-villa-prices">Villa prices</a></nav>
    <nav aria-label="Services"><a href="/sell-your-palm-jebel-ali-villa">Sell a Villa</a><a href="/palm-jebel-ali-resale-guide">Buyer Guide</a><a href="/palm-jebel-ali-vs-palm-jumeirah">Palm Jebel Ali vs Palm Jumeirah</a><a href="/dubai-prime-villa-market-report">Prime villa market report</a><a href="/nakheel-palm-jebel-ali">Nakheel Palm Jebel Ali</a><a href="/about-mark-darsy">About Mark Darsy</a><a href="/#contact">Request a shortlist</a><a href="/privacy">Privacy</a></nav>
   </div>
   <p class="disc">Independent broker marketing. Availability, specifications, payment obligations and market figures must be verified against the selected property's documents before any decision. Sales figure based on Mark Darsy's transaction records. Villa and lifestyle images are developer conceptual imagery, not a specific resale villa; aerial photographs supplied by Mark Darsy. Drive times, construction and planned figures as published by <a href="https://www.nakheel.com/en/media-centre/press-releases/news-detail/2026/08/20/nakheel-unveils-limited-collection-of-44-beachfront-villas-on-palm-jebel-ali-s-frond-f" target="_blank" rel="noopener">Nakheel, 20 August 2026</a>, subject to change. Palm Jebel Ali and Nakheel names, trademarks and project imagery remain their owners' property.</p>
@@ -424,6 +424,11 @@ def home():
  <p class="small feat-note">Collection imagery shown. Villa-specific plans and photographs are shared on request.</p>
 </div></section>
 
+<section class="map3d-home"><div class="wrap">
+ <div class="sec-head row reveal"><div><span class="eyebrow">Palm Jebel Ali in 3D</span><h2>Fly over it. <em>Tap a frond.</em></h2></div><a class="link" href="{MAP3D}">Open the full 3D map</a></div>
+ {map3d_box()}
+</div></section>
+
 <section><div class="wrap">
  <div class="sec-head reveal"><span class="eyebrow">What decides value</span><h2>Position before floor plan.</h2>
  <p class="lead">Two villas of the same design can differ sharply in privacy, outlook and resale appeal. Every option is compared on the same four checks.</p></div>
@@ -535,7 +540,7 @@ def home():
 '''
     return page("/", "Palm Jebel Ali Resale Villas: Prices, Fronds & Listings | Mark Darsy",
                 "Palm Jebel Ali resale villas compared by frond, orientation, plot, outlook and remaining developer payments. A private shortlist of up to three options with Mark Darsy.",
-                "palm-jebel-ali-villa.webp", body, home=True, faq=faqs()["home"])
+                "palm-jebel-ali-villa.webp", body, home=True, extra=MAP3D_JS, faq=faqs()["home"])
 
 # ---------------------------------------------------------------- BEACH
 def beach():
@@ -1402,6 +1407,71 @@ def frond_page(f):
                 desc, "pja-aerial-progress-overview-v1.webp", body, faq=fq, crumb=f"Frond {f}",
                 parent=("/palm-jebel-ali-fronds", "Fronds A–P"))
 
+# ---- 3D map (viewer source: tools/map3d/, files served from site/map3d/) ----
+MAP3D = "/palm-jebel-ali-3d-map"
+# Villas per frond, bedrooms and built-up range: Property Monitor, read 4 Dec 2026 (Fronds G, H and J are not in that table)
+FROND_SIZES = {
+    "A": (104, "5 to 7", "7,308 to 12,010"), "B": (122, "5 to 7", "7,308 to 12,010"), "C": (144, "5 to 7", "7,308 to 12,010"),
+    "D": (160, "5 to 7", "7,308 to 12,010"), "E": (150, "5 to 7", "7,308 to 12,430"), "F": (124, "5 to 7", "7,308 to 12,430"),
+    "I": (20, "7", "11,222 to 12,165"), "K": (114, "5 to 7", "7,316 to 12,165"), "L": (140, "5 to 7", "7,316 to 12,165"),
+    "M": (146, "5 to 7", "7,316 to 12,165"), "N": (130, "5 to 7", "7,316 to 12,165"), "O": (108, "5 to 7", "7,316 to 12,165"),
+    "P": (90, "5 to 7", "7,316 to 12,165"),
+}
+
+def map3d_config():
+    cards = {}
+    for f in "ABCDEFGHIJKLMNOP":
+        ask = {"t": "Ask on WhatsApp", "wa": 1, "href": wa(f"Hello Mark, I am looking at Frond {f} on your Palm Jebel Ali 3D map. Please send me the current resale options.")}
+        if f == "J":
+            cards[f] = {"sub": "New Nakheel release", "links": [{"t": "Frond J villas", "href": FJ_ROUTE + "/"}, ask]}
+            continue
+        if f not in FROND_SIZES:
+            cards[f] = {"sub": "Ask Mark for the latest on this frond.", "links": [ask]}
+            continue
+        n, beds, bua = FROND_SIZES[f]
+        ls, prices, _ = frond_stats(f) if f in FRONDS_ALL else ([], [], None)
+        rows = [["Villas on this frond", n], ["Bedrooms", beds], ["Built-up area", bua + " sq ft"]]
+        if ls:
+            rows += [["Advertised resales", len(ls)], ["Asking", m(min(prices)) + (" to " + m(max(prices)).replace("AED ", "") if len(prices) > 1 else "")]]
+        links = [{"t": f"Frond {f} villas", "href": f"/palm-jebel-ali-fronds/frond-{f.lower()}/"}] if f in FRONDS_ALL else []
+        cards[f] = {"rows": rows, "links": links + [ask], "note": "Sizes: Property Monitor, 4 Dec 2026." + (f" Asking prices: adverts checked {UPDATED_TXT}." if ls else "")}
+        if ls: cards[f]["tag"] = len(ls)
+    return {"start": "pja", "fronds": cards, "t": {"fly": "Fly along the frond"}, "credits": {"pja": "Based on Nakheel's official aerial image. Villa shapes are simplified."}}
+
+def map3d_box(tall=False):
+    return (f'<div class="map3d-box{" tall" if tall else ""}" data-map3d="/map3d/config.json?v={VER}"><img src="/map3d/poster-pja.webp" width="1600" height="900" '
+            f'alt="Palm Jebel Ali in 3D with every villa frond raised from Nakheel\'s aerial" loading="eager"></div>')
+
+MAP3D_JS = f'<script type="module" src="/map3d/load.js?v={VER}"></script>'
+
+def map3d_page():
+    rows = ""
+    for f, (n, beds, bua) in FROND_SIZES.items():
+        name = f'<a href="/palm-jebel-ali-fronds/frond-{f.lower()}"><b>Frond {f}</b></a>' if f in FRONDS_ALL else f"<b>Frond {f}</b>"
+        rows += f"<tr><td>{name}</td><td>{n}</td><td>{beds}</td><td>{bua} sq ft</td></tr>"
+    faq = [
+        ("How do I use the Palm Jebel Ali 3D map?", "Drag to turn the island through 360 degrees, pinch or use the plus and minus buttons to zoom, and tap a frond letter to fly in. Each frond opens a card with the number of villas, bedrooms, built-up range and any advertised resale villas."),
+        ("Is the 3D map accurate?", "The layout is built from Nakheel's official aerial image of Palm Jebel Ali, so fronds, plots, roads and beaches sit where Nakheel shows them. Villa shapes are simplified and are not a drawing of a specific villa. Exact position, plot and orientation must be checked against the villa documents."),
+        ("Which side of a frond gets sunrise or sunset?", "It depends on the frond and the row. Turn the map to see which way each row faces, use the sunset view, and ask Mark to confirm the orientation of a specific villa."),
+    ]
+    body = f'''
+<section class="map3d-head"><div class="wrap">
+ <span class="eyebrow">Palm Jebel Ali in 3D</span>
+ <h1>See every frond <em>before you choose.</em></h1>
+ <p class="lead">Turn the island through 360°, fly along a frond and see which villas face the open water. Tap a letter for villa numbers, sizes and advertised resale prices.</p>
+</div></section>
+<section class="map3d-sec">{map3d_box(tall=True)}</section>
+<section><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Frond by frond</span><h2>Villas and sizes on each frond.</h2></div>
+ <div class="table-wrap"><table><thead><tr><th>Frond</th><th>Villas</th><th>Bedrooms</th><th>Built-up area</th></tr></thead><tbody>{rows}</tbody></table></div>
+ <p class="small">Source: Property Monitor, read 4 December 2026. Fronds G, H and J are not in that table. <a href="{FJ_ROUTE}">Frond J</a> is a new Nakheel release with its own page.</p>
+ <div class="btns"><a class="btn btn-gold" href="{wa("Hello Mark, I was looking at your Palm Jebel Ali 3D map. Please help me choose a villa position.")}" target="_blank" rel="noopener">Ask Mark which position fits</a><a class="btn btn-line" href="/dubai-property-atlas">Browse villa listings</a></div>
+</div></section>
+'''
+    return page(MAP3D, "Palm Jebel Ali 3D Map: See Every Villa Frond in 360°", "Interactive 3D map of Palm Jebel Ali. Turn the island 360°, fly along Fronds A to P and see villa numbers, sizes and advertised resale prices on each frond.",
+                "pja-fronds-masterplan.webp", body, faq=faq, crumb="3D map", extra=MAP3D_JS)
+
+
 def master_plan():
     S = stats(); F = faqs()
     cards = ""
@@ -1924,6 +1994,7 @@ PAGES = [  # route, name, summary (for llms.txt)
     ("/palm-jebel-ali-frond-e-beach-villa", "Featured listing: Frond E beach villa, AED 19,699,000", "Palm Jebel Ali Frond E Beach Collection villa (Crystal Springs, 5 bedrooms + family room, 8,465 sq ft BUA, 7,563 sq ft plot), off-plan resale with 45% paid on the Nakheel plan, asking AED 19,699,000, below the original Nakheel price. Contact Mark Darsy on WhatsApp +971 58 541 4999."),
     ("/palm-jebel-ali-beach-vs-coral-resale-prices", "Beach vs Coral resale prices", "Registered (DLD) Palm Jebel Ali villa resale prices, Beach vs Coral Collection: median price, AED per sq ft, by bedrooms and latest sales, from Property Monitor."),
     ("/palm-jebel-ali-villa-prices", "Villa prices", "Current Palm Jebel Ali resale asking prices by bedrooms, frond and price per square foot, with method notes."),
+    ("/palm-jebel-ali-3d-map", "3D map", "Interactive 3D map of Palm Jebel Ali built from Nakheel's official aerial: turn 360 degrees, fly along Fronds A to P, villa numbers and built-up ranges per frond."),
     ("/palm-jebel-ali-fronds", "Fronds A–P", "Frond-by-frond study: construction stage, resale asking prices, median price per sq ft and released designs for the twelve villa fronds."),
     ("/palm-jebel-ali-master-plan", "Master plan", "The Palm Jebel Ali master plan explained: spine, twelve villa fronds, villa counts, construction status by frond group, location and drive times."),
     ("/palm-jebel-ali-beachfront-villas", "Beachfront villas & mansions", "Every advertised Palm Jebel Ali resale villa, split into seven-bedroom mansions and Coral villas and five- to six-bedroom beachfront villas, with prices and areas."),
@@ -2233,7 +2304,7 @@ def frond_j():
                 "pja-frond-j-cyan-sky-beach-side.webp", body, faq=fq, crumb="Frond J", parent=("/palm-jebel-ali-fronds", "Fronds A–P"))
 
 
-ROUTES = ["/", "/dubai-property-atlas", "/palm-jebel-ali-resale-cash-calculator", "/palm-jebel-ali-beach-vs-coral-resale-prices", "/palm-jebel-ali-fronds", "/beach-collection-resale", "/coral-collection-resale",
+ROUTES = ["/", "/palm-jebel-ali-3d-map", "/dubai-property-atlas", "/palm-jebel-ali-resale-cash-calculator", "/palm-jebel-ali-beach-vs-coral-resale-prices", "/palm-jebel-ali-fronds", "/beach-collection-resale", "/coral-collection-resale",
           "/palm-jebel-ali-villa-prices", "/palm-jebel-ali-position-guide", "/sell-your-palm-jebel-ali-villa", "/palm-jebel-ali-resale-guide",
           "/about-mark-darsy", "/privacy", "/palm-jebel-ali-master-plan",
           "/palm-jebel-ali-beachfront-villas", "/palm-jebel-ali-vs-palm-jumeirah", "/dubai-prime-villa-market-report", "/nakheel-palm-jebel-ali", "/palm-jebel-ali-construction-update", "/palm-jebel-ali-brochure-floor-plans",
@@ -2251,6 +2322,9 @@ if __name__ == "__main__":
     write("/palm-jebel-ali-beachfront-villas", beachfront()); write("/palm-jebel-ali-vs-palm-jumeirah", vs_jumeirah()); write("/dubai-prime-villa-market-report", market_report()); write("/nakheel-palm-jebel-ali", nakheel_pja()); write("/palm-jebel-ali-construction-update", construction()); write(KIT, toolkit())
     for f in FRONDS_ALL: write(f"/palm-jebel-ali-fronds/frond-{f.lower()}", frond_page(f))
     write(FJ_ROUTE, frond_j())
+    write(MAP3D, map3d_page())
+    os.makedirs(os.path.join(OUT, "map3d"), exist_ok=True)
+    with open(os.path.join(OUT, "map3d", "config.json"), "w", encoding="utf-8") as f: json.dump(map3d_config(), f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "404.html"), "w") as f: f.write(notfound())
     for src, to in [("/dubai-property-atlas/designs/coral-dune", "/coral-collection-resale#coral-dune"),
                     ("/dubai-property-atlas/designs/sunset-mirage", "/coral-collection-resale#sunset-mirage"),
