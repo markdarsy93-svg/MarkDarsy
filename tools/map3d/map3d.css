@@ -1,0 +1,35 @@
+.m3d{position:relative;width:100%;height:100%;overflow:hidden;background:#cfdfe8;color:#1d1b18;font-family:inherit;direction:ltr;isolation:isolate;-webkit-user-select:none;user-select:none;--g:var(--m3d-gold,#a9874f)}
+.m3d *{box-sizing:border-box}.m3d [hidden]{display:none!important}
+.m3d button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;text-transform:none;letter-spacing:normal;min-height:0}
+.m3d svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.m3d-c{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y;cursor:grab;outline:0}.m3d-c:active{cursor:grabbing}
+.m3d-fs{position:fixed!important;inset:0;z-index:2147483000;width:100vw!important;height:100dvh!important;border-radius:0!important}.m3d-fs .m3d-c{touch-action:none}.m3d-lock,.m3d-lock body{overflow:hidden!important}
+.m3d-pins,.m3d-ui{position:absolute;inset:0;pointer-events:none}.m3d-ui>*{pointer-events:auto}
+.m3d-pin{position:absolute;left:0;top:0;pointer-events:auto;padding:0 0 9px!important;background:none!important;will-change:transform;transition:opacity .25s;white-space:nowrap;line-height:1}
+.m3d-pin::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:10px;margin-left:-1px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.25)}
+.m3d-pin b{display:inline-flex;align-items:center;font-size:13px;font-weight:600;line-height:1;padding:8px 11px;border-radius:999px;background:#fff;color:#1d1b18;box-shadow:0 2px 10px rgba(12,20,30,.28)}
+.m3d-pin i{position:absolute;right:-5px;top:-7px;font-style:normal;font-size:11px;font-weight:700;line-height:18px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--g);color:#fff;text-align:center}
+.m3d-pin.rd b{width:30px;height:30px;padding:0;justify-content:center;font-size:14px}
+.m3d-pin.hot b{background:var(--g);color:#fff}.m3d-pin.on b,.m3d-pin:hover b{background:#1d1b18;color:#fff}.m3d-pin.on{z-index:3}
+.m3d-pin.dot{padding:14px!important;margin-top:20px}.m3d-pin.dot b,.m3d-pin.dot i{display:none}.m3d-pin.dot::after{width:12px;height:12px;margin:0;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid #1d1b18}.m3d-pin.dot:hover::after{background:var(--g)}
+.m3d-pin.hid{opacity:0;pointer-events:none}.m3d-pin:focus-visible b,.m3d-btn:focus-visible,.m3d-seg button:focus-visible,.m3d-a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.m3d-top{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none!important}.m3d-top>*{pointer-events:auto}
+.m3d-seg{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 12px rgba(12,20,30,.2)}
+.m3d-seg button{height:38px;padding:0 14px;border-radius:999px;background:none;font-size:14px;font-weight:600;color:#4a453d}.m3d-seg button.on{background:#1d1b18;color:#fff}
+.m3d-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0!important;border-radius:50%;background:rgba(255,255,255,.94);color:#1d1b18!important;box-shadow:0 2px 12px rgba(12,20,30,.2)}
+.m3d-btn:hover{background:#fff}.m3d-btn.on{background:#1d1b18;color:#fff!important}.m3d-back{width:auto;padding:0 16px 0 10px!important;border-radius:999px;font-size:14px!important;font-weight:600!important}
+.m3d-rail{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
+.m3d-card{position:absolute;left:12px;bottom:12px;width:min(340px,calc(100% - 24px));padding:18px 18px 16px;border-radius:14px;background:#fffdf9;color:#1d1b18;box-shadow:0 10px 40px rgba(12,20,30,.32);font-size:14.5px;line-height:1.45;animation:m3din .35s ease-out;-webkit-user-select:text;user-select:text}
+@keyframes m3din{from{opacity:0;transform:translateY(14px)}}
+.m3d-card h3{margin:0 40px 4px 0!important;font-size:22px!important;line-height:1.15!important;font-weight:600;color:inherit}
+.m3d-card p{margin:0 0 10px!important;color:#5c554a;font-size:14.5px}
+.m3d-card dl{margin:0 0 12px;display:grid;gap:0}.m3d-card dl div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-top:1px solid #ebe3d4}.m3d-card dt{color:#655e53;margin:0}.m3d-card dd{margin:0;font-weight:600;text-align:right}
+.m3d-card small{display:block;margin-top:10px;font-size:12px;line-height:1.4;color:#655e53}
+.m3d-cta{display:flex;flex-wrap:wrap;gap:8px}.m3d-a,.m3d button.m3d-a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #1d1b18;background:none;color:#1d1b18!important;font-size:14px;font-weight:600;text-decoration:none!important;white-space:nowrap}
+.m3d-a.m3d-wa{background:#1d1b18;color:#fff!important}.m3d-x{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;background:none!important;border-radius:50%}
+.m3d-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:9px 15px;border-radius:999px;background:rgba(21,20,18,.72);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none!important;transition:opacity .4s}.m3d-hint.off,.has-card .m3d-hint{opacity:0}
+.m3d-cred{position:absolute;right:8px;bottom:5px;max-width:calc(100% - 16px);font-size:10.5px;line-height:1.3;color:#1d1b18;background:rgba(255,255,255,.62);padding:2px 7px;border-radius:6px;text-align:right}
+.m3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(207,223,232,.75);font-size:15px;opacity:0;pointer-events:none;transition:opacity .4s}.m3d-load.on{opacity:1}.m3d-load i{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(29,27,24,.2);border-top-color:#1d1b18;animation:m3dsp 1s linear infinite}@keyframes m3dsp{to{transform:rotate(1turn)}}
+@media(max-width:640px){.m3d-pin b{font-size:12px;padding:7px 9px}.m3d-pin.rd b{width:28px;height:28px}.m3d-seg button{padding:0 11px;font-size:13px}.m3d-back{padding:0 13px 0 7px!important}.m3d-card{padding:14px 14px 13px}.m3d-card h3{font-size:20px!important}.m3d-card dl div{padding:4px 0}.has-card .m3d-cred{display:none}.m3d-hint{bottom:44px}}
+@media(prefers-reduced-motion:reduce){.m3d *{animation:none!important;transition:none!important}}
+.m3d-card[dir=rtl] h3{margin:0 0 4px 40px!important}.m3d-card[dir=rtl] .m3d-x{right:auto;left:8px}.m3d-card[dir=rtl] dd{text-align:left}
